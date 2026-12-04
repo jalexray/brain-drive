@@ -6,24 +6,26 @@ Whether this routine runs, which agent runs it, how often, and whether it may ac
 
 ## Purpose
 
-What this routine is for and who uses what it produces.
+[What this routine is for and who uses what it produces.]
 
 ## Inputs
 
-Where to look on each run: links, searches, sheets, accounts and tools.
+[Where to look on each run: links, searches, sheets, accounts and tools.]
 
 ## Steps
 
-What to do on each run, in order.
+[What to do on each run, in order.]
 
 ## Output
 
-What each run produces, where to put it, and how to name it.
+[What each run produces, where to put it, and how to name it.]
 
 ## Limits
 
-What this routine must not do. Anything outside this folder, such as posting, sending, buying or changing other systems, is allowed only if the Routines tab says so, and then only as described here.
+[What this routine must not do.]
+
+Anything outside this folder, such as posting, sending, buying or changing other systems, is allowed only if the Routines tab says so, and then only as described here.
 
 ## Done when
 
-How to tell that a run succeeded.
+[How to tell that a run succeeded.]

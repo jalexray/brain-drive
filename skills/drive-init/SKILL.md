@@ -52,7 +52,9 @@ Work out your own stable name, such as "Claude Code (for Dana)": your product na
 
 Create a folder named `<Company> BrainDrive` in the place the user chose. Inside it create seven folders: `Strategy`, `Decisions`, `Projects`, `Routines`, `Metrics`, `Shared`, `Templates`. Inside `Routines` create `Weekly review`.
 
-Keep the link to every folder. You need them in step 6.
+Keep the link to every folder and file you create, in every step. START HERE and the Tracker are built from them.
+
+Store clean links only: `https://drive.google.com/drive/folders/<id>`, `https://docs.google.com/document/d/<id>/edit` and `https://docs.google.com/spreadsheets/d/<id>/edit`. Drop any query string your tool adds after the ID. It can carry an account identifier, and these links end up in documents other people read.
 
 ### 3. Create the Tracker
 
@@ -75,9 +77,11 @@ In `Templates`, create one Google Doc per file in `assets/templates/`, convertin
 | `spec.md` | Template: Spec |
 | `routine-playbook.md` | Template: Routine Playbook |
 
+Text in square brackets in a template is guidance for whoever fills it in. Keep it as it is.
+
 ### 5. Create the Company Brief and the first playbook
 
-- In `Strategy`, create a Google Doc titled `Company Brief` from `assets/templates/brief.md`. Fill in the header line and "What this is" from the user's answers. Leave the guidance text in any section you have no facts for; do not invent goals, people or status.
+- In `Strategy`, create a Google Doc titled `Company Brief` from `assets/templates/brief.md`. Fill in the header line and "What this is" from the user's answers. In every section you have no facts for, leave the guidance in its square brackets, which tells readers the section is still empty. Do not invent goals, people or status.
 - In `Routines/Weekly review`, create a Google Doc titled `Playbook: Weekly review` from `assets/weekly-review-playbook.md`, replacing `{{OWNER}}` with the user's name and `{{DATE}}` with today's date.
 
 ### 6. Create START HERE
@@ -88,8 +92,10 @@ Take `assets/START-HERE.md` and replace every placeholder:
 |---|---|
 | `{{COMPANY}}` | The company name |
 | `{{DATE}}` | Today's date, YYYY-MM-DD |
+| `{{ROOT_URL}}` | Link to the `<Company> BrainDrive` folder |
 | `{{TRACKER_URL}}` | Link to the Tracker |
 | `{{STRATEGY_URL}}`, `{{DECISIONS_URL}}`, `{{PROJECTS_URL}}`, `{{ROUTINES_URL}}`, `{{METRICS_URL}}`, `{{SHARED_URL}}`, `{{TEMPLATES_URL}}` | Link to each folder |
+| `{{TEMPLATE_BRIEF_URL}}`, `{{TEMPLATE_MEMO_URL}}`, `{{TEMPLATE_PLAN_URL}}`, `{{TEMPLATE_DECISION_URL}}`, `{{TEMPLATE_SPEC_URL}}`, `{{TEMPLATE_PLAYBOOK_URL}}` | Link to each template doc from step 4. The last is Template: Routine Playbook. |
 
 Create the result in the root folder as a Google Doc titled `START HERE`. Check that no `{{` is left in it.
 
@@ -99,29 +105,36 @@ Every tab needs one real row before anyone appends to it. Some Sheets tools appe
 
 Dates are YYYY-MM-DD and times are YYYY-MM-DD HH:MM, both in UTC.
 
-**Roster**, row 2: the user's name, `Person`, `Owner`, `Internal`, `All`, and an empty Notes cell.
+**Roster**, rows 2 and 3:
+
+| Name | Kind | Role | Access | Approves | Notes |
+|---|---|---|---|---|---|
+| the user | Person | Owner | Internal | All | |
+| your name | Agent | A few words, such as "Dana's coding agent" | Internal | | Set up this BrainDrive. |
 
 **Projects**, row 2: `Company`, `Active`, the user's name, the root folder link, the Company Brief link, an empty Repos cell, and "Work that belongs to no single project."
 
-**Documents**, row 2: `Company Brief`, `Brief`, `Company`, `Draft`, the user's name, two empty approval cells, the Company Brief link, today's date, and a one-sentence summary of the company.
+**Documents**, row 2: `Company Brief`, `Brief`, `Company`, `In Review`, the user's name, two empty approval cells, the Company Brief link, today's date, and a one-sentence summary of the company.
 
 **Work Items**, rows 2 and 3:
 
 | ID | Title | Type | Status | Priority | Project | Owner | Requested by | Spec | Created | Updated | Blocked by | Notes |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| WI-0001 | Review and approve the Company Brief | Review | Ready | P1 | Company | the user | your name | | today | today | | Fill in the gaps, then set its Status to Approved in the Documents tab. Followed by the Company Brief link. |
+| WI-0001 | Complete and approve the Company Brief | Review | Ready | P1 | Company | the user | your name | | today | today | | Replace the guidance in square brackets, then set its Status to Approved in the Documents tab. Followed by the Company Brief link. |
 | WI-0002 | Add the team to the Roster | Task | Ready | P2 | Company | the user | your name | | today | today | | List each person and agent, mark outsiders External, and say who approves what. |
 
 **Routines**, row 2: `RT-0001`, `Weekly review`, then Status, `Any`, `Weekly on Monday`, then Next due, two empty cells for Last run and Last result, `None`, the playbook link, the `Weekly review` folder link, `Company`, then Approved by.
 
-- If the user said to switch it on: Status is `Active`, Next due is the coming Monday at 00:00, and Approved by is the user's name followed by "(recorded by" and your name.
+- If the user said to switch it on: Status is `Active`, Next due is the coming Monday at 00:00, and Approved by is the user's name, then "recorded by" and your name, as in "Dana, recorded by Claude Code (for Dana)".
 - Otherwise: Status is `Draft`, and Next due and Approved by stay empty.
 
-**Activity Log**, row 2: the time now, your name, the user's name, `Company`, `Setup`, "Created the BrainDrive: folders, Tracker, templates, Company Brief and the Weekly review routine.", `WI-0001, WI-0002, RT-0001`, the START HERE link, and "Owner: review the Company Brief (WI-0001)."
+**Activity Log**, row 2: the time now, your name, the user's name, `Company`, `Setup`, "Created the BrainDrive: folders, Tracker, templates, Company Brief and the Weekly review routine.", `WI-0001, WI-0002, RT-0001`, the START HERE link, and "Owner: complete the Company Brief (WI-0001)."
+
+If the user switched the routine on, also write row 3: the time now, your name, the user's name, `Company`, `Approval`, "Dana switched on the Weekly review routine during setup." with the user's name in place of Dana, `RT-0001`, the playbook link, and an empty Next cell.
 
 ### 8. Add the first project
 
-If the user named a project, follow "Add a project" below.
+If the user named a project, follow "Add a project" below. From here on every tab has a real row, so new rows are added below the last one in the usual way.
 
 ### 9. Lock START HERE
 
@@ -134,10 +147,13 @@ Read back START HERE and one row from each Tracker tab. Confirm that the links i
 Then tell the user, with links:
 
 - The BrainDrive folder, START HERE and the Tracker.
-- Their two first work items.
-- Whether the Weekly review routine is on.
+- The work items waiting on them.
+- Whether the Weekly review routine is on, and that its Next due is in UTC and theirs to change.
 - How to bring in another agent: give it the START HERE link and say "read this and follow it".
-- How to start the loop: schedule any agent with Drive access to run "Open START HERE at <link> and run the routines that are due", daily or more often.
+- How to start the loop: schedule any agent with Drive access, daily or more often, with a prompt that carries the agent's name and the link:
+
+  > You are "Claude (for Dana)". Open START HERE at <link>, read it, and run the routines that are due.
+
 - That sharing is theirs to set up. Nothing was shared, and outside collaborators should be given access to subfolders of `Shared` only.
 
 If you are working in a code repository, offer to connect it (see "Connect a repository").
@@ -148,10 +164,11 @@ Use this on an existing BrainDrive. Read its START HERE first and follow its "Ad
 
 1. Check the user is listed in the Roster with something under Approves. Projects are created at an approver's request.
 2. Create `Projects/<Project>` with `Plans`, `Decisions` and `Specs` folders inside.
-3. Create `<Project> Brief` in the project folder from the Brief template, filled in from what the user tells you.
+3. Create `<Project> Brief` in the project folder from the Brief template. Fill in the header line and what the user told you, and leave the bracketed guidance in the sections you have no facts for.
 4. Add a row to the Projects tab: the project name, `Active`, the lead, the folder link, the Brief link, any repository URLs, and a one-sentence summary.
-5. Add a row to the Documents tab for the Brief, with Status `Draft`.
-6. Add an Activity Log row with Event `Setup`.
+5. Add a row to the Documents tab for the Brief, with Status `In Review`.
+6. Add a Review work item owned by the project's lead: "Complete and approve the <Project> Brief", Status `Ready`, the project's name, your name in Requested by, and the Brief link in Notes.
+7. Add an Activity Log row with Event `Setup`.
 
 ## Connect a repository
 
@@ -177,7 +194,9 @@ Do this when the user wants a code repository's agents to find the BrainDrive.
 - Upload the Tracker: Drive `create_file` with `contentMimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"` and the file passed as a file reference in `base64Content`.
 - Write the first rows with Sheets `update_values` on ranges such as `'Roster'!A2:F2`. Do not use `append_values` on an empty tab.
 - Lock a file: Drive `update_file` with `readOnly: true` and a `readOnlyReason`.
-- Folder and file links come back as `viewUrl` when you create them.
+- Folder and file links come back as `viewUrl` when you create them. Cut everything from the `?` onwards before you store one.
+- `create_file` can report a `fileSize` of 1 for a converted Doc. That is not a failure. Read the Doc back if you want to be sure.
+- When you read a Doc back with Drive `read_file_content`, the text comes with Markdown escapes, so `_` in a link shows as `\_`. The Doc itself is right.
 
 ## Limits
 

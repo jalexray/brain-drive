@@ -1,0 +1,70 @@
+# BrainDrive
+
+Open source toolkit that turns a Google Drive folder into a company's shared working memory for people and AI agents. Sibling of Brain Implant, which does the same inside a code repository.
+
+## Commands
+
+- `npm test` — CLI tests plus consistency checks between START HERE, the Tracker schema, the skills and the manifests
+- `node scripts/build-tracker-xlsx.js` — rebuild `Tracker.xlsx` after editing `tracker.json`
+- `node bin/brain-drive.js init --dir /tmp/some-project` — run the installer against a scratch directory
+- `node bin/brain-drive.js list-skills` — check the skill registry
+
+## Architecture
+
+```
+skills/                        The product. Also the plugin's skills directory.
+  drive-init/                  Create a BrainDrive, add a project, connect a repo
+    assets/START-HERE.md       The protocol. Becomes the START HERE doc in Drive.
+    assets/tracker.json        Tracker schema: tabs, columns, allowed values
+    assets/Tracker.xlsx        Generated from tracker.json. Converts to the Sheet on upload.
+    assets/templates/          Six document templates
+    assets/weekly-review-playbook.md   Playbook of the routine every BrainDrive starts with
+  drive-checkin/               Load context at session start (read only)
+  drive-work/                  Work items and Specs
+  drive-checkout/              Record the session
+  drive-routine/               Define a routine; assets/starters/ holds starter playbooks
+  drive-run/                   Run due routines (the loop body)
+.claude-plugin/                plugin.json and marketplace.json (this repo is its own marketplace)
+bin/brain-drive.js             CLI entry point
+src/
+  cli.js                       Command router: init, link, update, list-skills
+  install.js                   init, link, update; CLAUDE.md and AGENTS.md section
+  pointer.js                   brain-drive.yaml reader and writer
+  skills.js                    Copy skills into .claude/skills, list them
+templates/                     brain-drive.yaml and the CLAUDE.md / AGENTS.md section
+scripts/build-tracker-xlsx.js  Dependency-free xlsx writer
+docs/PROTOCOL.md               Design reference
+tests/                         node:test suites
+```
+
+## Conventions
+
+- Pure Node.js ES modules, zero runtime dependencies
+- The CLI only touches local files. It never talks to Google. Drive is reached by an agent through its own tools.
+- START HERE is the source of truth. Skills are thin: find START HERE, read it, follow its procedure, add tool hints. Do not put a rule in a skill that is not in START HERE.
+- Skills must work unchanged as a plugin, in `.claude/skills/`, uploaded to the Claude app, and read as plain instructions by a non-Claude agent. Frontmatter is `name` and `description` only. No `$ARGUMENTS` or `${CLAUDE_...}` variables. Refer to bundled files with relative links.
+- Write for any agent first. Claude-specific tool names go in a "Tool notes" section at the end of a skill.
+- Never overwrite files a person wrote during `init`
+- Shipped templates use placeholder names (Acme, Dana) and no real Drive links
+
+## Protocol rules that shape everything
+
+- Status lives only in the Tracker, never in file names or folders. Connectors often cannot rename or move files they did not create.
+- Nothing is deleted. Retire by status.
+- Agents draft; approvers listed in the Roster approve.
+- Every Tracker tab is seeded with one real row at setup, because some Sheets tools append by copying the formatting of the row above.
+- Dropdowns and text formats do not constrain API writes. START HERE lists allowed values and tells agents to escape text beginning with `=` or `+`.
+- Requests to people are Review or Decision work items, Ready and owned by the person. Agents pick up only Ready items with no Owner.
+- Claims (work items, routine runs) are write, then read back. Sheets cannot lock a row, so keep claim steps short and never add a rule that depends on a claim being exclusive.
+- Guidance text in templates sits in square brackets. START HERE tells agents bracketed text is not content.
+
+## Changing the protocol
+
+1. Edit `skills/drive-init/assets/START-HERE.md`, and `tracker.json` if the Tracker changes
+2. `node scripts/build-tracker-xlsx.js`
+3. `npm test`
+4. Update the skills the change affects, and `docs/PROTOCOL.md`
+
+## Testing against real Drive
+
+The test suite does not reach Google. To test a change end to end, run `drive-init` in an agent with Drive access against a throwaway folder, then give a fresh agent only the START HERE link and the prompt "run the routines that are due" or "check in". A cold agent succeeding from START HERE alone is the bar.

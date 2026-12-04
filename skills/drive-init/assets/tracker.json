@@ -3,8 +3,8 @@
   "title": "Tracker",
   "notes": [
     "Row 1 of every tab is the header row, bold and frozen.",
-    "Columns with a format hold dates. Every other column is plain text, so nothing typed into it is parsed as a number, date or formula.",
-    "Columns with values accept only those values.",
+    "Columns with a format hold dates. Every other column is plain text, so numbers and dates typed into it stay as written.",
+    "Columns with values get a dropdown of those values. The dropdown guides people; a tool can still write another value, so agents must check their own.",
     "Widths are in pixels. 100 is the sheet default."
   ],
   "tabs": [

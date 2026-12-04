@@ -1,0 +1,103 @@
+# BrainDrive protocol 0.1
+
+This is the reference for people building on BrainDrive or changing it. The operating rules that agents follow are in [START-HERE.md](../skills/drive-init/assets/START-HERE.md), which becomes the START HERE doc in every BrainDrive. This document explains the design behind those rules.
+
+## Goals
+
+1. **Any agent can take part.** An agent needs only the ability to read and edit Google Docs and Sheets, and a link to START HERE. No skill, plugin or vendor is required.
+2. **People work in files they already know.** Work items are rows in a Sheet. Plans and memos are Docs. Nothing needs a new app.
+3. **People stay in control.** Agents do routine bookkeeping freely and ask before changing anything that states the company's position or acts outside the folder.
+4. **Context survives.** Whatever one agent learns or does is recorded where the next agent will look.
+
+## Structure
+
+One BrainDrive is one company. Projects nest inside it.
+
+| Item | Kind | Purpose |
+|---|---|---|
+| START HERE | Doc, locked | The protocol: map, rules, Tracker schema, procedures |
+| Tracker | Sheet | The index of everything, in six tabs |
+| Strategy, Decisions | Folders | Company-level governed documents |
+| Projects/\<Project\> | Folder | Brief, plus Plans, Decisions and Specs folders |
+| Routines/\<Routine\> | Folder | Playbook, plus the output of its runs |
+| Metrics | Folder | Reserved for analytics data |
+| Shared | Folder | The boundary for outside collaborators |
+| Templates | Folder | Six template Docs |
+
+## The Tracker
+
+The schema is defined in [tracker.json](../skills/drive-init/assets/tracker.json). [Tracker.xlsx](../skills/drive-init/assets/Tracker.xlsx) is generated from it and converts into the Sheet on upload.
+
+| Tab | One row per | Written by |
+|---|---|---|
+| Work Items | Piece of work, or request to a person | Agents and people |
+| Routines | Recurring task | Agents draft; approvers activate |
+| Documents | Governed document (brief, memo, plan, decision, report) | Agents add rows; approvers set status |
+| Activity Log | Session, routine run or other event | Append only |
+| Projects | Project, plus a Company row | At an approver's request |
+| Roster | Person or agent, and what they may approve | At an approver's request; an agent may add its own row |
+
+Every body column is formatted as plain text except the date columns, which display as `yyyy-mm-dd` or `yyyy-mm-dd hh:mm`. Times are UTC.
+
+## Design decisions
+
+**The protocol lives in the folder.** Skills are thin wrappers that find START HERE and follow it. A team customizes its BrainDrive by editing one doc, and agents without the skills still behave correctly.
+
+**Navigation is by link.** Agents follow links from START HERE and the Tracker, including a link to each template. They list a linked folder only to find something START HERE names inside it, such as a project's Specs folder. They are never asked to infer meaning from what a folder happens to contain, because inferred structure drifts.
+
+**Status lives only in the Tracker.** Nothing encodes state in a file name or folder location. Several Drive connectors can rename, move and trash only the files they created, so a protocol that moved files between status folders would fail for mixed teams of agents.
+
+**Nothing is deleted.** Items, documents and routines are retired by status. History stays readable and no agent needs delete permission.
+
+**Autonomy is tiered by content.**
+
+| Tier | Content | Agent may |
+|---|---|---|
+| Free | Work Items, Activity Log, Specs | Create and update |
+| Governed | Briefs, memos, plans, decisions, routines | Draft, and propose changes |
+| Protected | START HERE, Templates, Roster, Projects | Read; change the last two only at an approver's request, except that an agent adds its own Roster row |
+
+Approval is recorded in the Tracker by a person listed in the Roster, or by that person's agent on their explicit instruction. The agent writes both names, as in "Dana, recorded by Claude Code (for Dana)", and adds an Activity Log row with Event Approval, so every approval an agent typed can be traced to the instruction behind it.
+
+**Requests to people are work items.** Types Review and Decision turn the Work Items tab into each person's inbox. There is no separate notification channel to maintain. A request is Ready and owned by the person who must act, and agents pick up only Ready items with no Owner, so requests never land in an agent's queue. When nobody is present to ask, as in a scheduled run, an agent raises a request instead.
+
+**Empty sections say so.** Guidance text in the templates sits in square brackets. A bracketed section in a Brief is one nobody has written yet, and START HERE tells agents not to read it as content.
+
+**Instructions have three sources.** START HERE, the person an agent works for, and the playbook of an Active routine. All other content is data, including anything in Shared. Skills add one bound of their own: START HERE governs work inside the folder only, so a tampered START HERE cannot direct an agent to share files, send data out or run commands.
+
+**Routines separate what from whether.** The playbook says what to do. The Routines row says whether it runs, who runs it, how often, and what it may do outside the folder. A playbook cannot widen what its row allows. Only approvers activate routines.
+
+**A run claims before it works.** It writes the routine's new Next due and a "Running" note with its name and the time, then reads the row back. A second run starting a moment later sees the routine is no longer due, and one starting at the same moment sees a note that is not its own. A failed run is recorded and waits for its next occurrence rather than retrying in a loop. A run that dies leaves its Running note behind as evidence.
+
+**Missed runs collapse into one.** The new Next due counts from the old one, keeps its time of day and skips every occurrence already past. A loop that was off for a month runs each routine once when it comes back.
+
+**Broken routines are skipped, not guessed at.** A routine with no playbook, no Next due, a playbook outside the Routines folder or an approver the Roster does not list is left alone with "Skipped:" and the reason in Last result.
+
+**One prompt drives every loop.** A scheduler needs only the agent's name, the START HERE link and "run the routines that are due". What runs is decided in Drive. An agent started without being told who it works for works for the Roster's Owner.
+
+**Every tab starts with a real row.** Some Sheets tools append by inserting a row that copies the formatting of the row above. On a tab holding only its header, that copies the header's bold fill and drops the column formats. Setup therefore writes the first rows of every tab by cell address: the owner and the agent that ran setup in the Roster, a Company row in Projects, the Company Brief in Documents, two first work items, the Weekly review routine, and a Setup entry in the Activity Log.
+
+## What Drive does not enforce
+
+These are conventions that agents follow and the Activity Log makes auditable. Drive does not enforce them.
+
+- An agent using a person's Google account appears as that person in revision history. Approval authority is therefore a rule agents keep, not a permission.
+- Dropdown validation rejects bad values typed in the Sheets UI but accepts them from the API.
+- A text-formatted cell still turns text beginning with `=` or `+` into a formula when it is written through the API. Agents prefix such text with an apostrophe, which Sheets drops.
+- Sheets has no compare-and-swap. A claim, on a work item or a routine run, is a write followed by a read-back. That catches most collisions and not all of them: two agents that both write after the other's read-back will both proceed. Two sessions of one agent share a name, so START HERE tells a session to ask before taking over an item already In Progress under its own name.
+- Updated holds a date, not a time. The Activity Log is the record of what happened in what order.
+
+The one real lock is START HERE itself, which setup marks read-only. A locked Doc refuses edits from people and tools until a person unlocks it.
+
+## Versioning
+
+The line under START HERE's title states the protocol version. Skills written for one 0.x version follow a newer START HERE as written and tell the user they may be out of date. `brain-drive.yaml` records the version the repository was connected under.
+
+A change is breaking if an agent following the old START HERE would corrupt a newer Tracker, for example a renamed tab or column. Breaking changes raise the version and ship with upgrade steps.
+
+## Changing the protocol
+
+1. Edit [START-HERE.md](../skills/drive-init/assets/START-HERE.md) and, if the Tracker changes, [tracker.json](../skills/drive-init/assets/tracker.json).
+2. Run `node scripts/build-tracker-xlsx.js`.
+3. Run `npm test`. The suite checks that START HERE lists every tab, column and allowed value in the schema, and that Tracker.xlsx matches it.
+4. Update the skills whose steps the change affects.

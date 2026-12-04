@@ -6,24 +6,24 @@ Status and approval are recorded in the Documents tab of the Tracker, not in thi
 
 ## Decision
 
-What was decided, in one or two sentences.
+[What was decided, in one or two sentences.]
 
 ## Context
 
-The situation that forced a choice.
+[The situation that forced a choice.]
 
 ## Options considered
 
-Each option, with what speaks for it and against it.
+[Each option, with what speaks for it and against it.]
 
 ## Reasoning
 
-Why this option was chosen over the others.
+[Why this option was chosen over the others.]
 
 ## Consequences
 
-What changes because of this decision, including what becomes harder.
+[What changes because of this decision, including what becomes harder.]
 
 ## Revisit when
 
-The condition or date that should reopen this decision.
+[The condition or date that should reopen this decision.]

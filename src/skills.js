@@ -6,6 +6,15 @@ import { resolveProjectRoot } from './install.js';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 export const SKILLS_DIR = join(__dirname, '..', 'skills');
 
+const SUMMARIES = {
+  'drive-init': 'Create a BrainDrive, add a project, or connect a repository',
+  'drive-checkin': 'Load context at the start of a session',
+  'drive-work': 'List, add, claim and update work items',
+  'drive-checkout': 'Record the session for whoever comes next',
+  'drive-routine': 'Define a recurring task for an agent',
+  'drive-run': 'Run the routines that are due (the loop)',
+};
+
 /**
  * Names of the skills this package ships, in a stable order.
  */
@@ -49,17 +58,13 @@ export function listSkills(flags) {
 
   console.log(`\nBrainDrive skills (in ${projectRoot}):`);
   for (const name of availableSkills()) {
-    console.log(`  ${installed.has(name) ? '[x]' : '[ ]'} ${name}  ${describe(name)}`);
+    console.log(`  ${installed.has(name) ? '[x]' : '[ ]'} ${name.padEnd(15)} ${describe(name)}`);
   }
   console.log('');
 }
 
 function describe(name) {
-  const text = readFileSync(join(SKILLS_DIR, name, 'SKILL.md'), 'utf-8');
-  const match = text.match(/^description:\s*(.+)$/m);
-  if (!match) return '';
-  const first = match[1].split(/(?<=\.)\s/)[0];
-  return first.length > 90 ? first.slice(0, 87) + '...' : first;
+  return SUMMARIES[name] || '';
 }
 
 function copyDir(src, dest) {

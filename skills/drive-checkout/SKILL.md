@@ -19,20 +19,20 @@ Know your name (your product, then the person you work for, as in "Claude Code (
 
 From the conversation and your own actions, list:
 
-- The work items you touched, and where each one truly stands.
+- The work items you worked on or added, and where each one truly stands.
 - Work that was done with no item to track it.
 - Documents you created or changed in the BrainDrive.
-- Decisions the user made.
+- Decisions the user made, and choices you made without asking.
 - What is unfinished, and the first thing the next person or agent should do.
 
 If you worked in a code repository, include the branch, the commits and any open pull request, as links where you have them.
 
-## 3. Update the work items
+## 3. Check the work items
 
-Read the Work Items tab fresh. For each item you touched, find its row by ID and set its true Status and today's date in Updated:
+Read the Work Items tab fresh. For each item you worked on, find its row by ID and compare it with the truth. Write only what is wrong, and set Updated to today on each row you change:
 
 - `Done` if it is finished and checked.
-- `In Review` if a person must look. Make sure a Review item exists for that person.
+- `In Review` if a person must look. Make sure a Review item exists for that person, as START HERE's "Ask a person" procedure describes.
 - `Blocked` with the reason in Blocked by.
 - `Ready` with Owner cleared if you are releasing it unfinished, with a note on where you got to.
 
@@ -42,11 +42,15 @@ For work that had no item, add one now with the Status it reached, so the record
 
 ## 4. Register documents
 
-Every memo, plan, decision or brief you created needs a row in the Documents tab: Title, Type, Project, Status `Draft`, Owner, two empty approval cells, Link, today's date, and a one-sentence Summary. Specs are linked from their work item and are not listed here.
+Every memo, plan, decision, brief or report you created needs a row in the Documents tab: Title, Type, Project, Status `Draft`, Owner, two empty approval cells, Link, today's date, and a one-sentence Summary. Specs are linked from their work item and are not listed here.
 
 If the user made a decision worth keeping, offer to write it up as a Decision document from the template. It starts as Draft, and you add a Review item for an approver. Do not mark it Approved yourself.
 
-## 5. Add the Activity Log row
+## 5. Add yourself to the Roster
+
+If the Roster has no row with your name, add one: your name, `Agent`, a few words on what you do, `Internal`, and empty Approves and Notes cells.
+
+## 6. Add the Activity Log row
 
 Add one row directly below the last row:
 
@@ -57,26 +61,29 @@ Add one row directly below the last row:
 | For | The person you work for |
 | Project | The project |
 | Event | `Session` |
-| Summary | Two or three sentences on what was done and what was decided |
+| Summary | Two or three sentences: what was done, what was decided, and any choice you made without asking |
 | Items | The work item IDs, separated by commas |
-| Links | Documents you created, the branch or pull request |
+| Links | Documents you created, the branch or pull request, separated by commas |
 | Next | The first thing the next person or agent should do, specific enough to act on |
 
-Write the Summary and Next for a reader who has not seen this conversation. Never edit or delete an earlier row.
+Write the Summary and Next for a reader who has not seen this conversation.
 
-## 6. Confirm
+Never edit or delete a log row, including the one you just added. To correct one, add another row with Event `Note` that says what was wrong.
+
+## 7. Confirm
 
 Read back the row you added and the items you changed. Then tell the user what you recorded, with IDs and links, and ask whether anything is missing.
 
 ## Rules that are easy to break
 
 - Use only the values START HERE lists for Status and Event.
-- Never write a formula. Text that begins with `=`, `+` or `@` needs an apostrophe in front.
+- Never write a formula. Text that begins with `=` or `+` needs an apostrophe in front.
+- Store links in their short form, with nothing after the folder ID or `/edit`.
 - Do not put secrets, tokens or passwords in any cell or document.
-- You may record an approval only when an approver tells you to in this conversation, and then you write their name followed by "(recorded by" and your name.
+- You may record an approval only when an approver tells you to in this conversation. Then you write their name and yours, as in "Dana, recorded by Claude Code (for Dana)", and add an Activity Log row with Event `Approval`.
 
 ## Tool notes for Claude's Google connectors
 
-- Add the log row with Sheets `append_values` on the range `'Activity Log'!A1`.
-- Change work item cells with Sheets `update_values` on an exact range such as `'Work Items'!D7:K7`, after reading the tab to find the row.
-- Read back with Sheets `get_values`.
+- Read with Sheets `get_values`. Empty cells at the end of a row are dropped, so match cells to columns from the left.
+- Change work item cells with Sheets `update_values` on an exact range, after reading the tab to find the row. Pass `null` for a cell you want left alone, and an empty string to clear one. To set row 7 to Done, write `["Done", null, null, null, null, null, null, "<today>"]` to `'Work Items'!D7:K7`.
+- Add the log row with Sheets `append_values` on the range `'Activity Log'!A1`, and a Roster row on `'Roster'!A1`.

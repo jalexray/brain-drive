@@ -6,20 +6,20 @@ Status and approval are recorded in the Documents tab of the Tracker, not in thi
 
 ## What this is
 
-Two or three sentences: what it is, who it is for, and why it exists.
+[Two or three sentences: what it is, who it is for, and why it exists.]
 
 ## Goals
 
-What success looks like over the next few months, as outcomes that can be checked.
+[What success looks like over the next few months, as outcomes that can be checked.]
 
 ## Current status
 
-Where things stand today, and the date this section was last brought up to date.
+[Where things stand today, and the date this section was last brought up to date.]
 
 ## People
 
-Who leads, who decides, and who else is involved.
+[Who leads, who decides, and who else is involved.]
 
 ## Links
 
-Repositories, live sites, dashboards, and the documents a newcomer should read first.
+[Repositories, live sites, dashboards, and the documents a newcomer should read first.]
