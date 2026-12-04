@@ -1,0 +1,106 @@
+{
+  "protocol": "0.1",
+  "title": "Tracker",
+  "notes": [
+    "Row 1 of every tab is the header row, bold and frozen.",
+    "Columns with a format hold dates. Every other column is plain text, so nothing typed into it is parsed as a number, date or formula.",
+    "Columns with values accept only those values.",
+    "Widths are in pixels. 100 is the sheet default."
+  ],
+  "tabs": [
+    {
+      "name": "Work Items",
+      "purpose": "One row per piece of work.",
+      "columns": [
+        {"name": "ID", "width": 100},
+        {"name": "Title", "width": 320},
+        {"name": "Type", "width": 100, "values": ["Task", "Feature", "Bug", "Research", "Review", "Decision"]},
+        {"name": "Status", "width": 100, "values": ["Backlog", "Ready", "In Progress", "Blocked", "In Review", "Done", "Dropped"]},
+        {"name": "Priority", "width": 100, "values": ["P0", "P1", "P2", "P3"]},
+        {"name": "Project", "width": 180},
+        {"name": "Owner", "width": 180},
+        {"name": "Requested by", "width": 180},
+        {"name": "Spec", "width": 180},
+        {"name": "Created", "width": 100, "format": "yyyy-mm-dd"},
+        {"name": "Updated", "width": 100, "format": "yyyy-mm-dd"},
+        {"name": "Blocked by", "width": 180},
+        {"name": "Notes", "width": 420, "wrap": true}
+      ]
+    },
+    {
+      "name": "Routines",
+      "purpose": "One row per recurring task an agent runs on a schedule.",
+      "columns": [
+        {"name": "ID", "width": 100},
+        {"name": "Routine", "width": 180},
+        {"name": "Status", "width": 100, "values": ["Draft", "Active", "Paused", "Retired"]},
+        {"name": "Agent", "width": 180},
+        {"name": "Cadence", "width": 180},
+        {"name": "Next due", "width": 100, "format": "yyyy-mm-dd hh:mm"},
+        {"name": "Last run", "width": 100, "format": "yyyy-mm-dd hh:mm"},
+        {"name": "Last result", "width": 180},
+        {"name": "Outside actions", "width": 100, "values": ["None", "After review", "Allowed"]},
+        {"name": "Playbook", "width": 180},
+        {"name": "Output", "width": 180},
+        {"name": "Project", "width": 180},
+        {"name": "Approved by", "width": 180}
+      ]
+    },
+    {
+      "name": "Documents",
+      "purpose": "One row per memo, plan, decision, brief or report.",
+      "columns": [
+        {"name": "Title", "width": 320},
+        {"name": "Type", "width": 100, "values": ["Brief", "Memo", "Plan", "Decision", "Report"]},
+        {"name": "Project", "width": 180},
+        {"name": "Status", "width": 100, "values": ["Draft", "In Review", "Approved", "Superseded", "Archived"]},
+        {"name": "Owner", "width": 180},
+        {"name": "Approved by", "width": 180},
+        {"name": "Approved on", "width": 100, "format": "yyyy-mm-dd"},
+        {"name": "Link", "width": 180},
+        {"name": "Updated", "width": 100, "format": "yyyy-mm-dd"},
+        {"name": "Summary", "width": 420, "wrap": true}
+      ]
+    },
+    {
+      "name": "Activity Log",
+      "purpose": "What happened, newest at the bottom. Append only.",
+      "columns": [
+        {"name": "When", "width": 100, "format": "yyyy-mm-dd hh:mm"},
+        {"name": "Actor", "width": 180},
+        {"name": "For", "width": 100},
+        {"name": "Project", "width": 180},
+        {"name": "Event", "width": 100, "values": ["Session", "Routine", "Decision", "Approval", "Proposal", "Setup", "Note"]},
+        {"name": "Summary", "width": 420, "wrap": true},
+        {"name": "Items", "width": 180},
+        {"name": "Links", "width": 180},
+        {"name": "Next", "width": 320, "wrap": true}
+      ]
+    },
+    {
+      "name": "Projects",
+      "purpose": "One row per project.",
+      "columns": [
+        {"name": "Project", "width": 180},
+        {"name": "Status", "width": 100, "values": ["Active", "Paused", "Done"]},
+        {"name": "Lead", "width": 180},
+        {"name": "Folder", "width": 180},
+        {"name": "Brief", "width": 180},
+        {"name": "Repos", "width": 180},
+        {"name": "Summary", "width": 420, "wrap": true}
+      ]
+    },
+    {
+      "name": "Roster",
+      "purpose": "The people and agents who work here, and who may approve what.",
+      "columns": [
+        {"name": "Name", "width": 180},
+        {"name": "Kind", "width": 100, "values": ["Person", "Agent"]},
+        {"name": "Role", "width": 180},
+        {"name": "Access", "width": 100, "values": ["Internal", "External"]},
+        {"name": "Approves", "width": 180},
+        {"name": "Notes", "width": 420, "wrap": true}
+      ]
+    }
+  ]
+}

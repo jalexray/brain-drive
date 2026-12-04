@@ -1,0 +1,13 @@
+{
+  "name": "brain-drive",
+  "owner": {
+    "name": "Alex Ray"
+  },
+  "plugins": [
+    {
+      "name": "brain-drive",
+      "source": "./",
+      "description": "Skills for working in a BrainDrive: a Google Drive folder that people and AI agents share as a company's working memory."
+    }
+  ]
+}

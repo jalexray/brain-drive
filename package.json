@@ -1,0 +1,41 @@
+{
+  "name": "brain-drive",
+  "version": "0.1.0",
+  "description": "Run a company from a Google Drive folder that people and AI agents share. Installs the BrainDrive skills and points a repository at its Drive folder.",
+  "main": "src/cli.js",
+  "bin": {
+    "brain-drive": "bin/brain-drive.js"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "build": "node scripts/build-tracker-xlsx.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "templates",
+    ".claude-plugin"
+  ],
+  "keywords": [
+    "google-drive",
+    "knowledge-base",
+    "context-management",
+    "claude-code",
+    "agents",
+    "company-brain",
+    "work-tracking"
+  ],
+  "author": "Alex Ray",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jalexray/brain-drive.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

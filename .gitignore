@@ -1,0 +1,6 @@
+node_modules/
+
+# Local installs from running the CLI on this repo itself
+brain-drive.yaml
+.claude/skills/
+.claude/.brain-drive-manifest.json
