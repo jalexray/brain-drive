@@ -13,6 +13,7 @@ const SUMMARIES = {
   'drive-checkout': 'Record the session for whoever comes next',
   'drive-routine': 'Define a recurring task for an agent',
   'drive-run': 'Run the routines that are due (the loop)',
+  'drive-chief': 'Chief of staff: tie daily work to goals, brief the owner',
 };
 
 /**

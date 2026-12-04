@@ -10,7 +10,7 @@ Status and approval are recorded in the Documents tab of the Tracker, not in thi
 
 ## Goals
 
-[What success looks like over the next few months, as outcomes that can be checked.]
+[What success looks like over the next few months, and the reasoning behind it. The goals themselves are rows in the Goals tab of the Tracker, so name them here by ID.]
 
 ## Current status
 

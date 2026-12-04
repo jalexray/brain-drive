@@ -18,10 +18,12 @@ skills/                        The product. Also the plugin's skills directory.
     assets/tracker.json        Tracker schema: tabs, columns, allowed values
     assets/Tracker.xlsx        Generated from tracker.json. Converts to the Sheet on upload.
     assets/templates/          Six document templates
-    assets/weekly-review-playbook.md   Playbook of the routine every BrainDrive starts with
+    assets/daily-brief-playbook.md     Playbooks of the two routines every BrainDrive
+    assets/weekly-review-playbook.md   starts with
   drive-checkin/               Load context at session start (read only)
   drive-work/                  Work items and Specs
   drive-checkout/              Record the session
+  drive-chief/                 Chief of staff: goals, alignment, briefs
   drive-routine/               Define a routine; assets/starters/ holds starter playbooks
   drive-run/                   Run due routines (the loop body)
 .claude-plugin/                plugin.json and marketplace.json (this repo is its own marketplace)
@@ -50,6 +52,8 @@ tests/                         node:test suites
 ## Protocol rules that shape everything
 
 - Status lives only in the Tracker, never in file names or folders. Connectors often cannot rename or move files they did not create.
+- Rows are the state and the Activity Log is history. Sessions overlap and end in any order, so nothing may depend on being the latest writer or on reading only the newest log row.
+- Goals are rows in the Goals tab, and a work item's Goal cell points at one. The chief of staff (drive-chief, the Daily brief and Weekly review routines) advises and drafts; it does not reprioritize on its own.
 - Nothing is deleted. Retire by status.
 - Agents draft; approvers listed in the Roster approve.
 - Every Tracker tab is seeded with one real row at setup, because some Sheets tools append by copying the formatting of the row above.

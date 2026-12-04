@@ -1,6 +1,6 @@
 ---
 name: drive-init
-description: Set up a BrainDrive in Google Drive (a shared folder with a START HERE protocol doc, a Tracker sheet, document templates and a first routine), add a project to an existing BrainDrive, or connect a code repository to one. Use when the user asks to create, set up or initialize a BrainDrive, to add a project to it, or to point a repo at it.
+description: Set up a BrainDrive in Google Drive (a shared folder with a START HERE protocol doc, a Tracker sheet for goals, work items and routines, document templates and two starter routines), add a project to an existing BrainDrive, or connect a code repository to one. Use when the user asks to create, set up or initialize a BrainDrive, to add a project to it, or to point a repo at it.
 ---
 
 # Set up a BrainDrive
@@ -25,7 +25,8 @@ The files to create come from this skill's `assets` folder:
 | [assets/Tracker.xlsx](assets/Tracker.xlsx) | The Tracker sheet |
 | [assets/tracker.json](assets/tracker.json) | The Tracker's schema, for building it by hand |
 | [assets/templates/](assets/templates/) | Six template docs: brief, memo, plan, decision, spec, routine-playbook |
-| [assets/weekly-review-playbook.md](assets/weekly-review-playbook.md) | The playbook of the first routine |
+| [assets/daily-brief-playbook.md](assets/daily-brief-playbook.md) | The playbook of the Daily brief routine |
+| [assets/weekly-review-playbook.md](assets/weekly-review-playbook.md) | The playbook of the Weekly review routine |
 
 If you are following this file without the folder beside it, fetch each one from `https://raw.githubusercontent.com/jalexray/brain-drive/main/skills/drive-init/assets/`.
 
@@ -38,19 +39,20 @@ Do not retype a file you can upload. If your tools accept a local file by path o
 Ask the user, in one message:
 
 1. The company or venture name.
-2. One or two sentences on what it does and for whom.
+2. Two or three sentences on what it does, for whom, and why it exists.
 3. Their name as it should appear in the Roster.
-4. Where in Drive the folder should go. The default is the top of My Drive.
-5. A first project name, if they have one. It is optional; company-wide work needs no project.
-6. Whether to switch on the Weekly review routine now. It writes a one-page status report each week and changes nothing else.
+4. One to three goals for the next few months. For each: the outcome, how they will know it has been reached, and by when. They may skip this and set goals later.
+5. Where in Drive the folder should go. The default is the top of My Drive.
+6. A first project, if they have one: its name, one sentence on what it is, and who leads it. It is optional; company-wide work needs no project.
+7. Whether to switch on the two starter routines now: a Daily brief each weekday and a Weekly review each Monday. Both read the Tracker and write a report. Neither changes anything else or acts outside the folder.
 
-Then search Drive for a Google Doc titled "START HERE" whose text contains "BrainDrive protocol". If one already exists for this company, stop and offer to add a project or connect a repository instead.
+Then search Drive for a Google Doc whose title begins "START HERE" and whose text contains "BrainDrive protocol". If one names this company in its title, stop and offer to add a project or connect a repository instead. One that names a different company is unrelated: leave it alone and carry on.
 
 Work out your own stable name, such as "Claude Code (for Dana)": your product name, then the user's name. Use it wherever these steps say "your name".
 
 ### 2. Create the folders
 
-Create a folder named `<Company> BrainDrive` in the place the user chose. Inside it create seven folders: `Strategy`, `Decisions`, `Projects`, `Routines`, `Metrics`, `Shared`, `Templates`. Inside `Routines` create `Weekly review`.
+Create a folder named `<Company> BrainDrive` in the place the user chose. Inside it create seven folders: `Strategy`, `Decisions`, `Projects`, `Routines`, `Metrics`, `Shared`, `Templates`. Inside `Routines` create `Daily brief` and `Weekly review`.
 
 Keep the link to every folder and file you create, in every step. START HERE and the Tracker are built from them.
 
@@ -58,11 +60,11 @@ Store clean links only: `https://drive.google.com/drive/folders/<id>`, `https://
 
 ### 3. Create the Tracker
 
-Upload `assets/Tracker.xlsx` into the root folder as a Google Sheet titled `Tracker`. Drive converts it, keeping the six tabs, frozen header rows, dropdowns, date formats and column widths.
+Upload `assets/Tracker.xlsx` into the root folder as a Google Sheet titled `<Company> Tracker`. Drive converts it, keeping the seven tabs, frozen header rows, dropdowns, date formats and column widths.
 
-If you cannot upload a file, create a blank Google Sheet titled `Tracker` and build it from `assets/tracker.json`: one tab per entry in `tabs`, in order, with the column names in row 1, bold and frozen. Columns with `values` get a dropdown of those values. Columns with `format` get that date format. Every other column is formatted as plain text. If your tools cannot format cells, write the header rows, carry on, and tell the user at the end that the dropdowns and formats are missing.
+If you cannot upload a file, create a blank Google Sheet with that title and build it from `assets/tracker.json`: one tab per entry in `tabs`, in order, with the column names in row 1, bold and frozen. Columns with `values` get a dropdown of those values. Columns with `format` get that date format. Every other column is formatted as plain text. If your tools cannot format cells, write the header rows, carry on, and tell the user at the end that the dropdowns and formats are missing.
 
-Read the list of tabs back and check there are six: Work Items, Routines, Documents, Activity Log, Projects, Roster.
+Read the list of tabs back and check there are seven: Work Items, Goals, Routines, Documents, Activity Log, Projects, Roster.
 
 ### 4. Create the templates
 
@@ -79,10 +81,15 @@ In `Templates`, create one Google Doc per file in `assets/templates/`, convertin
 
 Text in square brackets in a template is guidance for whoever fills it in. Keep it as it is.
 
-### 5. Create the Company Brief and the first playbook
+### 5. Create the Company Brief and the playbooks
 
-- In `Strategy`, create a Google Doc titled `Company Brief` from `assets/templates/brief.md`. Fill in the header line and "What this is" from the user's answers. In every section you have no facts for, leave the guidance in its square brackets, which tells readers the section is still empty. Do not invent goals, people or status.
-- In `Routines/Weekly review`, create a Google Doc titled `Playbook: Weekly review` from `assets/weekly-review-playbook.md`, replacing `{{OWNER}}` with the user's name and `{{DATE}}` with today's date.
+In `Strategy`, create a Google Doc titled `Company Brief` from `assets/templates/brief.md`:
+
+- Make its first heading `Company Brief`. In the header line under it, the Project is `Company`, the Owner is the user, and Created is today.
+- Write the user's answer under "What this is". Under "Goals", list the goals they gave, one line each, starting with the ID you will give each in step 7 (`GL-0001`, `GL-0002`, and so on).
+- Where you know only part of what a section asks for, write what you know and keep the bracketed guidance after it. Where you know nothing, leave the guidance as it is. Bracketed text tells readers the section is still open. Do not invent goals, people or status.
+
+In `Routines/Daily brief`, create a Google Doc titled `Playbook: Daily brief` from `assets/daily-brief-playbook.md`. In `Routines/Weekly review`, create `Playbook: Weekly review` from `assets/weekly-review-playbook.md`. In both, replace `{{OWNER}}` with the user's name and `{{DATE}}` with today's date.
 
 ### 6. Create START HERE
 
@@ -97,13 +104,13 @@ Take `assets/START-HERE.md` and replace every placeholder:
 | `{{STRATEGY_URL}}`, `{{DECISIONS_URL}}`, `{{PROJECTS_URL}}`, `{{ROUTINES_URL}}`, `{{METRICS_URL}}`, `{{SHARED_URL}}`, `{{TEMPLATES_URL}}` | Link to each folder |
 | `{{TEMPLATE_BRIEF_URL}}`, `{{TEMPLATE_MEMO_URL}}`, `{{TEMPLATE_PLAN_URL}}`, `{{TEMPLATE_DECISION_URL}}`, `{{TEMPLATE_SPEC_URL}}`, `{{TEMPLATE_PLAYBOOK_URL}}` | Link to each template doc from step 4. The last is Template: Routine Playbook. |
 
-Create the result in the root folder as a Google Doc titled `START HERE`. Check that no `{{` is left in it.
+Check that no `{{` is left in the result, then create it in the root folder as a Google Doc titled `START HERE: <Company> BrainDrive`.
 
 ### 7. Write the first rows
 
 Every tab needs one real row before anyone appends to it. Some Sheets tools append by inserting a row that copies the formatting of the row above, and on an empty tab the row above is the header. So write these rows to exact cell ranges starting at row 2, not with an append.
 
-Dates are YYYY-MM-DD and times are YYYY-MM-DD HH:MM, both in UTC.
+Dates are YYYY-MM-DD and times are YYYY-MM-DD HH:MM, both in UTC. "The user" below means the user's name, and "today" means today's date.
 
 **Roster**, rows 2 and 3:
 
@@ -112,63 +119,91 @@ Dates are YYYY-MM-DD and times are YYYY-MM-DD HH:MM, both in UTC.
 | the user | Person | Owner | Internal | All | |
 | your name | Agent | A few words, such as "Dana's coding agent" | Internal | | Set up this BrainDrive. |
 
-**Projects**, row 2: `Company`, `Active`, the user's name, the root folder link, the Company Brief link, an empty Repos cell, and "Work that belongs to no single project."
+**Projects**, row 2: `Company`, `Active`, the user, the root folder link, the Company Brief link, an empty Repos cell, and "Work that belongs to no single project."
 
-**Documents**, row 2: `Company Brief`, `Brief`, `Company`, `In Review`, the user's name, two empty approval cells, the Company Brief link, today's date, and a one-sentence summary of the company.
+**Documents**, row 2: `Company Brief`, `Brief`, `Company`, `In Review`, the user, two empty approval cells, the Company Brief link, today, and "What <Company> is, its goals and where it stands."
 
-**Work Items**, rows 2 and 3:
+**Goals**, from row 2. If the user gave goals, write one row for each:
 
-| ID | Title | Type | Status | Priority | Project | Owner | Requested by | Spec | Created | Updated | Blocked by | Notes |
+| ID | Goal | Status | Owner | Project | Measure | Target date | Progress | Source | Approved by |
+|---|---|---|---|---|---|---|---|---|---|
+| GL-0001 | The outcome, close to the user's own words | Active | the user | Company | How they will know | The date, or empty | | The Company Brief link | The user, then "recorded by" and your name, as in "Dana, recorded by Claude Code (for Dana)" |
+
+If the user gave no goals, write one placeholder row instead: `GL-0001`, "[Replace this with your first goal: an outcome you can check]", `Draft`, the user, `Company`, and the other cells empty.
+
+**Work Items**, from row 2. The Goal and Spec cells are empty in all of them, and so is Blocked by.
+
+| ID | Title | Type | Status | Priority | Project | Owner | Requested by | Created | Updated |
+|---|---|---|---|---|---|---|---|---|---|
+| WI-0001 | Complete and approve the Company Brief | Review | Ready | P1 | Company | the user | your name | today | today |
+| WI-0002 | Decide who is on the team and who approves what | Decision | Ready | P2 | Company | the user | your name | today | today |
+
+- Notes for WI-0001: "Replace the guidance in square brackets. Then, in the Documents tab, set the Brief's Status to Approved and fill in Approved by and Approved on." After that sentence, a space and the Company Brief link.
+- Notes for WI-0002: "Add each person and agent to the Roster tab, mark outsiders External, and fill in Approves."
+- If the user gave no goals, add a third row: `WI-0003`, "Set the first goals", `Decision`, `Ready`, `P1`, and the rest as above. Notes: "Replace the placeholder row in the Goals tab, or tell your agent your goals and ask it to act as chief of staff."
+
+**Routines**, rows 2 and 3:
+
+| ID | Routine | Status | Agent | Cadence | Next due | Last run | Last result | Outside actions | Playbook | Output | Project | Approved by |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| WI-0001 | Complete and approve the Company Brief | Review | Ready | P1 | Company | the user | your name | | today | today | | Replace the guidance in square brackets, then set its Status to Approved in the Documents tab. Followed by the Company Brief link. |
-| WI-0002 | Add the team to the Roster | Task | Ready | P2 | Company | the user | your name | | today | today | | List each person and agent, mark outsiders External, and say who approves what. |
+| RT-0001 | Daily brief | see below | Any | Weekdays | see below | | | None | Its playbook link | The `Daily brief` folder link | Company | see below |
+| RT-0002 | Weekly review | see below | Any | Weekly on Monday | see below | | | None | Its playbook link | The `Weekly review` folder link | Company | see below |
 
-**Routines**, row 2: `RT-0001`, `Weekly review`, then Status, `Any`, `Weekly on Monday`, then Next due, two empty cells for Last run and Last result, `None`, the playbook link, the `Weekly review` folder link, `Company`, then Approved by.
-
-- If the user said to switch it on: Status is `Active`, Next due is the coming Monday at 00:00, and Approved by is the user's name, then "recorded by" and your name, as in "Dana, recorded by Claude Code (for Dana)".
+- If the user said to switch them on: Status is `Active`, and Approved by is the user, then "recorded by" and your name. Next due is 00:00 on the next weekday after today for the Daily brief, and 00:00 on the next Monday after today for the Weekly review.
 - Otherwise: Status is `Draft`, and Next due and Approved by stay empty.
 
-**Activity Log**, row 2: the time now, your name, the user's name, `Company`, `Setup`, "Created the BrainDrive: folders, Tracker, templates, Company Brief and the Weekly review routine.", `WI-0001, WI-0002, RT-0001`, the START HERE link, and "Owner: complete the Company Brief (WI-0001)."
+**Activity Log**, row 2: the time now, your name, the user, `Company`, `Setup`, "Created the BrainDrive: folders, Tracker, templates, Company Brief, and the Daily brief and Weekly review routines.", the IDs of the work items, routines and goals you wrote, separated by commas, the START HERE link, and "<the user>: complete the Company Brief (WI-0001)."
 
-If the user switched the routine on, also write row 3: the time now, your name, the user's name, `Company`, `Approval`, "Dana switched on the Weekly review routine during setup." with the user's name in place of Dana, `RT-0001`, the playbook link, and an empty Next cell.
+If the user set goals or switched the routines on, also write row 3: the time now, your name, the user, `Company`, `Approval`, one sentence saying what they approved during setup, such as "Dana set the first goals and switched on the Daily brief and Weekly review routines during setup.", the IDs of those goals and routines, an empty Links cell and an empty Next cell.
 
 ### 8. Add the first project
 
-If the user named a project, follow "Add a project" below. From here on every tab has a real row, so new rows are added below the last one in the usual way.
+If the user named a project, follow "Add a project" below. From here on every tab has a real row, so add new rows below the last one with an append.
 
-### 9. Lock START HERE
+### 9. Check
 
-If your Drive tool can lock a file (make it read-only), lock START HERE with the reason "BrainDrive protocol. Unlock to change it." A locked doc refuses edits from people and agents until a person unlocks it. If you cannot lock it, tell the user they can do so from File > Lock in Google Docs.
+Read back START HERE and the rows you wrote on each Tracker tab. Confirm that:
 
-### 10. Check and report
+- The values in each tab are the ones you meant to write, in the right columns.
+- A date cell holds a real date, not text, and no data row came out bold like the header. This needs a tool that reads cell formats. If you have none, say so in your report.
+- Three links in START HERE's Map lead to the right things: the Tracker, the root folder and one template. Look each up by its ID and compare the title.
 
-Read back START HERE and one row from each Tracker tab. Confirm that the links in START HERE open the right things, that dates display as dates, and that no row came out bold like a header.
+Fix what is wrong before you go on.
 
-Then tell the user, with links:
+### 10. Lock START HERE
+
+If your Drive tool can lock a file (make it read-only), lock START HERE with the reason "BrainDrive protocol. Unlock to change it." A locked doc refuses edits until it is unlocked. Do not unlock it yourself later unless the user asks. If you cannot lock it, tell the user they can do so from File > Lock in Google Docs.
+
+### 11. Report
+
+Tell the user, with links:
 
 - The BrainDrive folder, START HERE and the Tracker.
 - The work items waiting on them.
-- Whether the Weekly review routine is on, and that its Next due is in UTC and theirs to change.
+- Their goals as recorded, or that the Goals tab holds a placeholder for them to replace.
+- Whether the Daily brief and Weekly review routines are on, and that Next due is in UTC and theirs to change.
 - How to bring in another agent: give it the START HERE link and say "read this and follow it".
-- How to start the loop: schedule any agent with Drive access, daily or more often, with a prompt that carries the agent's name and the link:
+- How to get a chief-of-staff view at any time: ask an agent that has read START HERE "what should I focus on?".
+- How to start the loop: schedule any agent with Drive access, daily or more often, with a prompt that carries the link and the name of the agent that will run it. If that agent is you, use your own name:
 
   > You are "Claude (for Dana)". Open START HERE at <link>, read it, and run the routines that are due.
 
 - That sharing is theirs to set up. Nothing was shared, and outside collaborators should be given access to subfolders of `Shared` only.
+- Anything you chose without asking.
 
-If you are working in a code repository, offer to connect it (see "Connect a repository").
+If your working directory is one of the user's code repositories, offer to connect it (see "Connect a repository").
 
 ## Add a project
 
-Use this on an existing BrainDrive. Read its START HERE first and follow its "Add a project" procedure, which is the source of truth. In short:
+Use this on an existing BrainDrive. Read its START HERE first and follow its "Add a project" procedure, which is the source of truth. You need the project's name, one sentence on what it is, and who leads it. Ask for what is missing.
 
 1. Check the user is listed in the Roster with something under Approves. Projects are created at an approver's request.
 2. Create `Projects/<Project>` with `Plans`, `Decisions` and `Specs` folders inside.
-3. Create `<Project> Brief` in the project folder from the Brief template. Fill in the header line and what the user told you, and leave the bracketed guidance in the sections you have no facts for.
-4. Add a row to the Projects tab: the project name, `Active`, the lead, the folder link, the Brief link, any repository URLs, and a one-sentence summary.
-5. Add a row to the Documents tab for the Brief, with Status `In Review`.
-6. Add a Review work item owned by the project's lead: "Complete and approve the <Project> Brief", Status `Ready`, the project's name, your name in Requested by, and the Brief link in Notes.
-7. Add an Activity Log row with Event `Setup`.
+3. Create `<Project> Brief` in the project folder from the Brief template, which START HERE's Map links and which is the same as `assets/templates/brief.md`. Make its first heading `<Project> Brief`. In the header line, the Project is the project's name and the Owner is its lead. Write what the user told you, and keep the bracketed guidance for whatever is still open, as in step 5 above.
+4. Add a row to the Projects tab: the project name, `Active`, the lead, the folder link, the Brief link, any repository URLs, and the one-sentence summary.
+5. Add a row to the Documents tab: `<Project> Brief`, `Brief`, the project name, `In Review`, the lead, two empty approval cells, the Brief link, today, and one sentence on what the brief covers.
+6. Add a row to the Work Items tab: the next ID, "Complete and approve the <Project> Brief", `Review`, `Ready`, `P2`, the project name, an empty Goal cell, the lead as Owner, your name in Requested by, today in Created and Updated, and the same Notes as WI-0001 in step 7 with this Brief's link.
+7. Add a row to the Activity Log: the time now, your name, the user, the project name, `Setup`, "Added the <Project> project: its folder with Plans, Decisions and Specs, and its Brief.", the new work item's ID, the Brief link, and "<the lead>: complete the <Project> Brief (<the ID>)."
 
 ## Connect a repository
 
@@ -185,18 +220,32 @@ Do this when the user wants a code repository's agents to find the BrainDrive.
    project: "<name from the Projects tab>"
    ```
 
-2. If the repository has no BrainDrive section in `CLAUDE.md` or `AGENTS.md`, tell the user that `npx brain-drive init` adds one, along with these skills. Do not edit those files yourself unless asked.
+2. If the repository has no BrainDrive section in `CLAUDE.md` or `AGENTS.md`, tell the user that `npx github:jalexray/brain-drive init` adds one, along with these skills. Do not edit those files yourself unless asked.
 3. If the project's row in the Projects tab has no entry under Repos and the user is an approver, add the repository URL there.
 
 ## Tool notes for Claude's Google connectors
 
-- Create a Doc from Markdown: Drive `create_file` with `contentMimeType: "text/markdown"`. It converts headings, tables, links and lists.
-- Upload the Tracker: Drive `create_file` with `contentMimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"` and the file passed as a file reference in `base64Content`.
-- Write the first rows with Sheets `update_values` on ranges such as `'Roster'!A2:F2`. Do not use `append_values` on an empty tab.
-- Lock a file: Drive `update_file` with `readOnly: true` and a `readOnlyReason`.
-- Folder and file links come back as `viewUrl` when you create them. Cut everything from the `?` onwards before you store one.
-- `create_file` can report a `fileSize` of 1 for a converted Doc. That is not a failure. Read the Doc back if you want to be sure.
-- When you read a Doc back with Drive `read_file_content`, the text comes with Markdown escapes, so `_` in a link shows as `\_`. The Doc itself is right.
+Creating things:
+
+- Create a folder with Drive `create_file`, `contentMimeType: "application/vnd.google-apps.folder"` and the parent folder's ID as `parentId`. Leave `parentId` out for the top of My Drive.
+- Upload a local file without retyping it by passing a file reference in `base64Content`: `sha256:<the file's SHA-256 in hex>:<its absolute path>`. Get the hash from `sha256sum`.
+- Create a Doc from Markdown: `create_file` with `contentMimeType: "text/markdown"` and the file as a file reference. It converts headings, tables, links and lists. It also leaves an empty paragraph between some paragraphs, which is harmless.
+- Upload the Tracker: `create_file` with `contentMimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"` and `assets/Tracker.xlsx` as a file reference.
+- Folder and file links come back as `viewUrl`. Cut everything from the `?` onwards before you store one.
+- `create_file` can report a `fileSize` of 1 for a converted Doc or Sheet. That is not a failure.
+
+Writing rows:
+
+- Write the first rows with Sheets `update_values` on ranges such as `'Roster'!A2:F3`. Do not use `append_values` on a tab that has only its header.
+- Add later rows with Sheets `append_values` on the tab's first cell, such as `'Projects'!A1`. The row lands below the last one and takes its formatting.
+
+Checking:
+
+- List the tabs with Sheets `get_spreadsheet` and `fields: ["sheets.properties"]`.
+- Read values back with Sheets `get_values`. It cannot tell a date from text or show bold. For that, call `get_spreadsheet` with `includeGridData: true`, one small range such as `ranges: ["'Work Items'!A2:N2"]`, and `fields: ["sheets.data.rowData.values.effectiveValue", "sheets.data.rowData.values.effectiveFormat.textFormat.bold"]`. A real date shows a `numberValue`, and bold should be absent or false. Ask for one row at a time, because the output is large.
+- Look up a link's target with Drive `get_file_metadata` and the ID from the link.
+- Drive `read_file_content` prints a Doc with Markdown escapes, most heavily inside tables, where a link can read `\[Open the folder\](https://drive.google.com/drive/folders/1\_abc)`. That is how the tool prints. The Doc has real links.
+- Lock a file with Drive `update_file`, `readOnly: true` and a `readOnlyReason`.
 
 ## Limits
 

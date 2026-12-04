@@ -16,7 +16,7 @@ One BrainDrive is one company. Projects nest inside it.
 | Item | Kind | Purpose |
 |---|---|---|
 | START HERE | Doc, locked | The protocol: map, rules, Tracker schema, procedures |
-| Tracker | Sheet | The index of everything, in six tabs |
+| Tracker | Sheet | The index of everything, in seven tabs |
 | Strategy, Decisions | Folders | Company-level governed documents |
 | Projects/\<Project\> | Folder | Brief, plus Plans, Decisions and Specs folders |
 | Routines/\<Routine\> | Folder | Playbook, plus the output of its runs |
@@ -31,6 +31,7 @@ The schema is defined in [tracker.json](../skills/drive-init/assets/tracker.json
 | Tab | One row per | Written by |
 |---|---|---|
 | Work Items | Piece of work, or request to a person | Agents and people |
+| Goals | Outcome the company or a project is working toward | Agents draft and keep Progress current; approvers activate |
 | Routines | Recurring task | Agents draft; approvers activate |
 | Documents | Governed document (brief, memo, plan, decision, report) | Agents add rows; approvers set status |
 | Activity Log | Session, routine run or other event | Append only |
@@ -45,6 +46,12 @@ Every body column is formatted as plain text except the date columns, which disp
 
 **Navigation is by link.** Agents follow links from START HERE and the Tracker, including a link to each template. They list a linked folder only to find something START HERE names inside it, such as a project's Specs folder. They are never asked to infer meaning from what a folder happens to contain, because inferred structure drifts.
 
+**Rows are the state; the log is the history.** People and agents work at the same time on different things, and their sessions start and end in any order. Nothing in the protocol depends on being the latest writer, and the Activity Log is never a queue. Whoever stops work leaves its state on the work item's row: Status, Owner and Notes. A check-in takes a focus (a project, a goal or a person), starts from the Work Items tab, and reads the Next cell of every recent log row for that focus, because rows from parallel sessions do not supersede one another. A check-out needs no matching check-in, can happen more than once, and records only the writer's own work.
+
+**Goals are rows, and work points at them.** A goal has a Measure, a Target date and an owner, and each work item's Goal cell names the goal it serves. That single link is enough to answer the questions a chief of staff asks: which goals have nothing in motion, which work serves no goal, and what moved toward each goal this week. Goals are governed like documents: agents draft them and approvers make them Active.
+
+**The chief of staff advises.** START HERE's "Review the work against the goals" procedure lets any agent do the job. Unprompted it may update a goal's Progress and add Backlog items a goal is missing. Changing priorities, owners or goals needs the person's agreement, and an unattended run raises one Decision item instead.
+
 **Status lives only in the Tracker.** Nothing encodes state in a file name or folder location. Several Drive connectors can rename, move and trash only the files they created, so a protocol that moved files between status folders would fail for mixed teams of agents.
 
 **Nothing is deleted.** Items, documents and routines are retired by status. History stays readable and no agent needs delete permission.
@@ -54,7 +61,7 @@ Every body column is formatted as plain text except the date columns, which disp
 | Tier | Content | Agent may |
 |---|---|---|
 | Free | Work Items, Activity Log, Specs | Create and update |
-| Governed | Briefs, memos, plans, decisions, routines | Draft, and propose changes |
+| Governed | Briefs, memos, plans, decisions, routines, goals | Draft, and propose changes |
 | Protected | START HERE, Templates, Roster, Projects | Read; change the last two only at an approver's request, except that an agent adds its own Roster row |
 
 Approval is recorded in the Tracker by a person listed in the Roster, or by that person's agent on their explicit instruction. The agent writes both names, as in "Dana, recorded by Claude Code (for Dana)", and adds an Activity Log row with Event Approval, so every approval an agent typed can be traced to the instruction behind it.
@@ -75,7 +82,7 @@ Approval is recorded in the Tracker by a person listed in the Roster, or by that
 
 **One prompt drives every loop.** A scheduler needs only the agent's name, the START HERE link and "run the routines that are due". What runs is decided in Drive. An agent started without being told who it works for works for the Roster's Owner.
 
-**Every tab starts with a real row.** Some Sheets tools append by inserting a row that copies the formatting of the row above. On a tab holding only its header, that copies the header's bold fill and drops the column formats. Setup therefore writes the first rows of every tab by cell address: the owner and the agent that ran setup in the Roster, a Company row in Projects, the Company Brief in Documents, two first work items, the Weekly review routine, and a Setup entry in the Activity Log.
+**Every tab starts with a real row.** Some Sheets tools append by inserting a row that copies the formatting of the row above. On a tab holding only its header, that copies the header's bold fill and drops the column formats. Setup therefore writes the first rows of every tab by cell address: the owner and the agent that ran setup in the Roster, a Company row in Projects, the Company Brief in Documents, the owner's first goals, two first work items, the Daily brief and Weekly review routines, and a Setup entry in the Activity Log.
 
 ## What Drive does not enforce
 

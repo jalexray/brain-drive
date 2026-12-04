@@ -18,6 +18,7 @@
         {"name": "Status", "width": 100, "values": ["Backlog", "Ready", "In Progress", "Blocked", "In Review", "Done", "Dropped"]},
         {"name": "Priority", "width": 100, "values": ["P0", "P1", "P2", "P3"]},
         {"name": "Project", "width": 180},
+        {"name": "Goal", "width": 100},
         {"name": "Owner", "width": 180},
         {"name": "Requested by", "width": 180},
         {"name": "Spec", "width": 180},
@@ -25,6 +26,22 @@
         {"name": "Updated", "width": 100, "format": "yyyy-mm-dd"},
         {"name": "Blocked by", "width": 180},
         {"name": "Notes", "width": 420, "wrap": true}
+      ]
+    },
+    {
+      "name": "Goals",
+      "purpose": "One row per outcome the company or a project is working toward.",
+      "columns": [
+        {"name": "ID", "width": 100},
+        {"name": "Goal", "width": 320},
+        {"name": "Status", "width": 100, "values": ["Draft", "Active", "Achieved", "Dropped"]},
+        {"name": "Owner", "width": 180},
+        {"name": "Project", "width": 180},
+        {"name": "Measure", "width": 320},
+        {"name": "Target date", "width": 100, "format": "yyyy-mm-dd"},
+        {"name": "Progress", "width": 420, "wrap": true},
+        {"name": "Source", "width": 180},
+        {"name": "Approved by", "width": 180}
       ]
     },
     {

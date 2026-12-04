@@ -7,5 +7,5 @@ This project's plans, decisions and work items live in a Google Drive folder tha
 - Before starting work, read START HERE and follow it. It says how to check in, how to claim and update work items, and how to record what you did.
 - If you cannot reach Google Drive, say so. Do not guess at plans or priorities.
 
-Skills, where installed: `drive-checkin` (load context), `drive-work` (work items), `drive-checkout` (record the session), `drive-routine` and `drive-run` (recurring tasks), `drive-init` (set up or connect a BrainDrive).
+Skills, where installed: `drive-checkin` (load context), `drive-work` (work items), `drive-checkout` (record the session), `drive-chief` (goals, priorities and briefs), `drive-routine` and `drive-run` (recurring tasks), `drive-init` (set up or connect a BrainDrive).
 <!-- END BRAIN-DRIVE -->

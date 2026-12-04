@@ -39,7 +39,7 @@ test('Tracker.xlsx is built from the current tracker.json', () => {
 test('the Tracker schema is well formed', () => {
   assert.equal(schema.protocol, '0.1');
   const tabNames = schema.tabs.map((t) => t.name);
-  assert.deepEqual(tabNames, ['Work Items', 'Routines', 'Documents', 'Activity Log', 'Projects', 'Roster']);
+  assert.deepEqual(tabNames, ['Work Items', 'Goals', 'Routines', 'Documents', 'Activity Log', 'Projects', 'Roster']);
   for (const tab of schema.tabs) {
     const names = tab.columns.map((c) => c.name);
     assert.equal(new Set(names).size, names.length, `${tab.name} has unique columns`);
@@ -94,7 +94,7 @@ test('every file drive-init and drive-routine point to exists', () => {
 });
 
 test('skills are portable across Claude Code, the plugin and the Claude app', () => {
-  assert.equal(skillNames.length, 6);
+  assert.equal(skillNames.length, 7);
   for (const name of skillNames) {
     const text = readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf-8');
     const fields = frontmatter(text);
@@ -182,5 +182,42 @@ test('skills repeat the wording START HERE uses for approvals, escapes and the l
         `${name} gives the standing prompt with the agent's name`
       );
     }
+  }
+});
+
+test('skills address the Work Items tab by its current width', () => {
+  const columns = schema.tabs.find((t) => t.name === 'Work Items').columns;
+  const last = String.fromCharCode(64 + columns.length);
+  const col = (name) => String.fromCharCode(65 + columns.findIndex((c) => c.name === name));
+  assert.equal(last, 'N');
+  for (const name of skillNames) {
+    const text = readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf-8');
+    for (const match of text.matchAll(/'Work Items'!A:([B-Z])/g)) {
+      assert.equal(match[1], last, `${name} reads the whole Work Items tab`);
+    }
+    // Example writes run from Status to Updated.
+    for (const match of text.matchAll(/'Work Items'!([A-Z])7:([A-Z])7`/g)) {
+      if (match[1] === 'A') continue;
+      assert.equal(match[1], col('Status'), `${name}: example range starts at Status`);
+      assert.equal(match[2], col('Updated'), `${name}: example range ends at Updated`);
+    }
+  }
+  const chief = readFileSync(join(SKILLS, 'drive-chief', 'SKILL.md'), 'utf-8');
+  assert.ok(chief.includes(`'Work Items'!${col('Goal')}7`), 'drive-chief writes the Goal cell');
+});
+
+test('START HERE carries the procedures the chief of staff and overlapping sessions rely on', () => {
+  for (const heading of [
+    '### Many sessions at once',
+    '### Set a goal',
+    '### Review the work against the goals',
+    '### Ask a person for a review or a decision',
+    '### Run routines',
+  ]) {
+    assert.ok(startHere.includes(heading), `START HERE has "${heading}"`);
+  }
+  for (const playbook of ['daily-brief-playbook.md', 'weekly-review-playbook.md']) {
+    const text = readFileSync(join(ASSETS, playbook), 'utf-8');
+    assert.ok(text.includes('Review the work against the goals'), `${playbook} follows the START HERE procedure`);
   }
 });

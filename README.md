@@ -2,7 +2,13 @@
 
 Run a company from a Google Drive folder that people and AI agents share.
 
-BrainDrive sets up a Drive folder as your company's working memory: a protocol doc every agent reads first, a Tracker sheet for work items and recurring tasks, and templates for memos, plans and decisions. Your personal agent, your coding agents and your teammates all work from the same Docs and Sheets, so context survives from one session, one agent and one person to the next.
+BrainDrive sets up a Drive folder as your company's working memory: a protocol doc every agent reads first, a Tracker sheet for goals, work items and recurring tasks, and templates for memos, plans and decisions. Your personal agent, your coding agents and your teammates all work from the same Docs and Sheets, so context survives from one session, one agent and one person to the next.
+
+Three things it is built for:
+
+- **Shared context.** Any agent that can read a Google Doc can check in, pick up work and record what it did, in the same place your team already works.
+- **Agent loops.** Define a recurring task in Drive, such as a market scan or drafting social posts, and one scheduled prompt runs everything that is due.
+- **A chief of staff.** Goals sit beside the work. An agent can tell you each morning what needs you, which goals are moving, and what work serves no goal at all.
 
 It is the Google Drive sibling of [Brain Implant](https://github.com/jalexray/Brain-Implant), which does the same job inside a code repository.
 
@@ -11,13 +17,14 @@ It is the Google Drive sibling of [Brain Implant](https://github.com/jalexray/Br
 ```
 Acme BrainDrive/
 ├── START HERE            Doc: the protocol. Every agent reads it first.
-├── Tracker               Sheet: Work Items, Routines, Documents, Activity Log, Projects, Roster
+├── Tracker               Sheet: Work Items, Goals, Routines, Documents, Activity Log, Projects, Roster
 ├── Strategy/             Company Brief, memos, goals
 ├── Decisions/            Company-level decision records
 ├── Projects/
 │   └── Mobile App/       Brief, Plans/, Decisions/, Specs/
 ├── Routines/
-│   └── Weekly review/    Playbook, and what each run produces
+│   ├── Daily brief/      Playbook, and what each run produces
+│   └── Weekly review/
 ├── Metrics/              Numbers pulled from analytics tools
 ├── Shared/               The only folder outside collaborators can see
 └── Templates/            Brief, Memo, Plan, Decision, Spec, Routine Playbook
@@ -38,7 +45,7 @@ Read https://raw.githubusercontent.com/jalexray/brain-drive/main/skills/drive-in
 and follow it to set up a BrainDrive in my Google Drive.
 ```
 
-It asks for your company name, a sentence about what you do, and your name, then creates the folder. From then on, any agent only needs the link to START HERE:
+It asks for your company name, a sentence about what you do, your name and your first goals, then creates the folder. From then on, any agent only needs the link to START HERE:
 
 ```
 Read START HERE at <link> and follow it.
@@ -83,6 +90,7 @@ project: "Mobile App"
 | `drive-checkin` | Load context at the start of a session: what is in flight, blocked and next |
 | `drive-work` | List, add, claim, update and finish work items, and write Specs |
 | `drive-checkout` | Record the session so the next person or agent can continue |
+| `drive-chief` | Chief of staff: set goals, tie work to them, brief you on what needs you |
 | `drive-routine` | Define a recurring task for an agent |
 | `drive-run` | Run the routines that are due |
 
@@ -96,6 +104,7 @@ Each routine is a row in the Tracker's Routines tab and a playbook doc:
 
 | Routine | Status | Agent | Cadence | Next due | Outside actions | Playbook |
 |---|---|---|---|---|---|---|
+| Daily brief | Active | Any | Weekdays | 2026-12-07 00:00 | None | link |
 | Weekly review | Active | Any | Weekly on Monday | 2026-12-07 00:00 | None | link |
 | Market scan | Active | Any | Weekly on Monday | 2026-12-07 00:00 | None | link |
 | Social posting | Draft | Claude (for Dana) | Daily | | After review | link |
@@ -123,7 +132,29 @@ Each run claims a routine before working on it, by moving its Next due forward a
 - `After review`: the agent prepares items, such as draft posts in a queue sheet. A person marks them approved, and a later run acts on those only.
 - `Allowed`: the agent acts outside the folder as the playbook describes.
 
-Every new BrainDrive comes with one routine, **Weekly review**, which writes a one-page status report and flags stale work.
+Every new BrainDrive comes with two routines, **Daily brief** and **Weekly review**. Both are described below.
+
+## Chief of staff
+
+Goals are rows in the Tracker's Goals tab: an outcome, how you will know it has been reached, a target date and an owner. Every work item has a Goal cell that names the goal it serves. That one link is what lets an agent connect strategy to the day's tasks.
+
+| ID | Goal | Status | Measure | Target date | Progress |
+|---|---|---|---|---|---|
+| GL-0001 | 50 cafes on the subscription | Active | Paying subscribers | 2027-06-30 | 2026-12-04, At risk: 12 signed, pipeline thin |
+| GL-0002 | New website takes orders | Active | First online order | 2027-02-28 | 2026-12-04, On track: checkout in review |
+
+Ask your agent "what should I focus on?" or "act as my chief of staff", and `drive-chief` reads across every project and tells you:
+
+- **What needs you:** the reviews and decisions waiting on you, oldest first.
+- **How each goal is doing:** what moved, what is stuck, and whether it is on track against its measure.
+- **Where work and goals have come apart:** goals nobody is working on, work that serves no goal, items gone stale.
+- **What to focus on next:** at most three things, each tied to a goal.
+
+It also turns a strategy memo into draft goals, breaks a goal into work items, and helps you plan the week.
+
+Two routines do the same job on a schedule. **Daily brief** writes a short brief each working day. **Weekly review** reports on the week and updates each goal's Progress cell, so the Goals tab doubles as a dashboard.
+
+The chief of staff advises and drafts. It changes priorities, owners or goals only when you agree, and when it runs unattended it leaves you one Decision item instead. Only an approver makes a goal Active.
 
 ## How it works
 
@@ -132,6 +163,8 @@ Every new BrainDrive comes with one routine, **Weekly review**, which writes a o
 **The Tracker is the index.** Agents reach files by following links from START HERE and the Tracker, never by guessing at folder contents. Status lives only in the Tracker, never in a file name or folder, so nothing depends on renaming or moving files.
 
 **Autonomy is tiered.** Agents freely update work items, the activity log and specs. Memos, plans, decisions and briefs start as Draft, and only people listed as approvers mark them Approved. Agents never edit an Approved document or an Active routine's playbook; they propose a change and open a Review item for the approver.
+
+**Sessions overlap.** People and agents work on different things at the same time, and check in and out in any order. So the Tracker's rows are the state and the Activity Log is only the history. A check-in takes a focus, which can be a project, a goal or one person's work, and reads every handoff still open for it. Whoever stops work on an item leaves where it stands on the item's own row.
 
 **People are asked through the Tracker.** When an agent needs a person, it adds a work item of type Review or Decision owned by that person. Filter the Work Items tab by your name to see what is waiting on you. Agents working unattended do the same instead of stopping to ask.
 
@@ -154,6 +187,7 @@ The full reference is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 
 - Metrics: a Metrics sheet with a fixed schema and a skill that fills it from analytics tools
 - Skills for writing memos, plans and decision records
+- A Goal cell on routines, so recurring work shows up under the goal it serves
 - An audit skill: stale items, unregistered documents, drift from the protocol
 - A read-me for each `Shared/` subfolder, so outside collaborators' agents know the rules
 - Archiving for the Activity Log and finished work items

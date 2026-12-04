@@ -9,8 +9,8 @@ This folder is the working memory of {{COMPANY}}. People and AI agents plan, tra
 | What | Link | What it holds |
 |---|---|---|
 | This folder | [Open the folder]({{ROOT_URL}}) | Everything listed below. |
-| Tracker | [Open the Tracker]({{TRACKER_URL}}) | A Sheet with six tabs: Work Items, Routines, Documents, Activity Log, Projects, Roster. It is the index of everything here. |
-| Strategy | [Open Strategy]({{STRATEGY_URL}}) | The Company Brief, memos, goals and reviews. |
+| Tracker | [Open the Tracker]({{TRACKER_URL}}) | A Sheet with seven tabs: Work Items, Goals, Routines, Documents, Activity Log, Projects, Roster. It is the index of everything here. |
+| Strategy | [Open Strategy]({{STRATEGY_URL}}) | The Company Brief, strategy memos and reviews. |
 | Decisions | [Open Decisions]({{DECISIONS_URL}}) | Company-level decision records. |
 | Projects | [Open Projects]({{PROJECTS_URL}}) | One folder per project, each with a Brief and folders for Plans, Decisions and Specs. |
 | Routines | [Open Routines]({{ROUTINES_URL}}) | One folder per routine: its playbook and what its runs produce. |
@@ -19,6 +19,8 @@ This folder is the working memory of {{COMPANY}}. People and AI agents plan, tra
 | Templates | [Open Templates]({{TEMPLATES_URL}}) | Starting points for new documents: [Brief]({{TEMPLATE_BRIEF_URL}}), [Memo]({{TEMPLATE_MEMO_URL}}), [Plan]({{TEMPLATE_PLAN_URL}}), [Decision]({{TEMPLATE_DECISION_URL}}), [Spec]({{TEMPLATE_SPEC_URL}}), [Routine Playbook]({{TEMPLATE_PLAYBOOK_URL}}). |
 
 Reach files by following links from this document and from the Tracker. To find something this document names inside a linked folder, such as a project's Specs folder, list that folder. A file that is not linked from the Tracker may never be found by another agent.
+
+Some tools show this document with a backslash in front of characters such as _ and [. Those are escapes. Remove them from a link before you use it.
 
 ## Rules
 
@@ -35,6 +37,7 @@ When this document says to ask or tell the person you work for and nobody is pre
 | Content | What an agent may do |
 |---|---|
 | Work Items tab | Add rows. Update rows it owns or raised. Update other rows only when the person it works for asks. |
+| Goals tab | Add Draft rows when asked. Keep Progress current. Leave Status, Measure, Target date and Approved by to approvers. |
 | Activity Log tab | Add rows. Never edit or delete a row. |
 | Specs | Create and edit freely. |
 | Memos, plans, decisions, briefs | Create as Draft. Edit while Draft or In Review. Never mark one Approved, and never edit one that is Approved. |
@@ -46,11 +49,11 @@ When this document says to ask or tell the person you work for and nobody is pre
 
 Approved documents state the company's position. Drafts are proposals: read them for context, and act on one only when the person you work for says so.
 
-Approvers are the people the Roster lists under Approves. An agent never approves anything on its own judgment. An approver may tell their own agent to record an approval for them: marking a document Approved, or making a routine Active. The agent then writes the approver's name and its own in Approved by, as in "Dana, recorded by Claude Code (for Dana)", and adds an Activity Log row with Event set to Approval.
+Approvers are the people the Roster lists under Approves. An agent never approves anything on its own judgment. An approver may tell their own agent to record an approval for them: marking a document Approved, or making a routine or a goal Active. The agent then writes the approver's name and its own in Approved by, as in "Dana, recorded by Claude Code (for Dana)", and adds an Activity Log row with Event set to Approval.
 
 ### Nothing is deleted, renamed or moved
 
-Do not delete, rename or move files, and do not delete rows. To retire something, change its Status in the Tracker: Dropped for a work item, Superseded or Archived for a document, Retired for a routine. Status lives only in the Tracker, never in a file name or a folder.
+Do not delete, rename or move files, and do not delete rows. To retire something, change its Status in the Tracker: Dropped for a work item or a goal, Superseded or Archived for a document, Retired for a routine. Status lives only in the Tracker, never in a file name or a folder.
 
 ### Sharing
 
@@ -60,22 +63,39 @@ Do not change who can see a file or folder. Everything outside Shared is interna
 
 Sign every row and document with one stable name: the agent product, then the person you work for, such as "Claude Code (for Dana)". Use the same name every time, spelled the same way, because routines are assigned by exact name. If you were started without being told who you work for, you work for the person whose Role in the Roster is Owner.
 
+The first time you write anything here, add a row for yourself to the Roster if it has none.
+
+### Many sessions at once
+
+Any number of people and agents work here at the same time, on different things, and their sessions start and end in any order. The Tracker's tabs are the state. The Activity Log is the history, and nothing in it is a queue. So leave what the next reader needs on the row itself: a work item's Status, Owner and Notes. Record only your own work, and never assume you were the last to write.
+
 ## The Tracker
 
 Row 1 of each tab holds the column names. Add new rows directly below the last row. Find a row by its ID or Title immediately before you write to it, because people may reorder rows. Agents do not sort, insert or delete rows.
 
 The dropdowns guide people but do not stop an agent from writing a wrong value, so use only the values listed here. The date columns hold real dates and times. Write dates as YYYY-MM-DD and times as YYYY-MM-DD HH:MM, always in UTC. Never write a formula. If text begins with = or +, put an apostrophe in front of it so that it stays text. Write links in their short form, ending at the folder ID or at /edit, with nothing after. Where a cell holds several IDs or links, separate them with commas.
 
-**Work Items** has one row per piece of work. Columns: ID, Title, Type, Status, Priority, Project, Owner, Requested by, Spec, Created, Updated, Blocked by, Notes.
+**Work Items** has one row per piece of work. Columns: ID, Title, Type, Status, Priority, Project, Goal, Owner, Requested by, Spec, Created, Updated, Blocked by, Notes.
 
 - ID is WI- and a four-digit number, one higher than the largest in use. If two rows end up with the same ID, the lower row takes the next free number.
 - Type is one of Task, Feature, Bug, Research, Review, Decision. A Review or Decision item is a request to a person: its Owner is the person who must act.
 - Status is one of Backlog, Ready, In Progress, Blocked, In Review, Done, Dropped. Backlog is work nobody has agreed to do yet, and a person decides when it becomes Ready. Ready is agreed and waiting to be started. In Review is waiting on a person.
 - Priority is P0 (stop other work), P1, P2 or P3. Use P2 when nobody has set one.
 - Project is a name from the Projects tab.
+- Goal is the ID of the goal the item serves. Leave it empty when the item serves none.
 - Owner is whoever is doing the work now. It is empty until someone claims the item.
 - Requested by is the person who asked for the work, or the agent that raised it.
 - Spec links to a Spec document when the item needs more than its Notes cell.
+- Notes says where the item stands and what comes next. Whoever picks the item up starts from here.
+
+**Goals** has one row per outcome the company or a project is working toward. Columns: ID, Goal, Status, Owner, Project, Measure, Target date, Progress, Source, Approved by.
+
+- ID is GL- and a four-digit number.
+- Status is one of Draft, Active, Achieved, Dropped. Only Active goals steer work.
+- Project is a name from the Projects tab. A company-wide goal uses Company.
+- Measure says how anyone can tell the goal has been reached.
+- Progress is the latest reading: the date, then On track, At risk or Off track, then one sentence.
+- Source links the document that explains the goal.
 
 **Routines** has one row per recurring task. Columns: ID, Routine, Status, Agent, Cadence, Next due, Last run, Last result, Outside actions, Playbook, Output, Project, Approved by.
 
@@ -109,23 +129,23 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 ### Check in at the start of a session
 
 1. Read this document.
-2. Read the Projects and Roster tabs, and settle which project you are working on.
-3. Read the Work Items tab. For your project, note the items that are In Progress, Blocked or In Review, and the Ready items that have no Owner, by priority. Across all projects, note every item you own, and the Review and Decision items that are not Done, which are waiting on people.
-4. Read the last ten Activity Log rows for your project, paying attention to Next.
+2. Read the Projects, Roster and Goals tabs, and settle your focus: a project, a goal, or one person's work.
+3. Read the Work Items tab. For your focus, note the items that are In Progress, Blocked or In Review, and the Ready items that have no Owner, by priority. Across all projects, note every item you own, and the Review and Decision items that are not Done, which are waiting on people.
+4. Read the recent Activity Log rows for your focus: the last ten that name your project or list an item you noted. They come from sessions that overlapped, so read the Next cell of each one. A newer row does not cancel an older one, and a Next stays open until the Work Items tab shows it was done.
 5. Read the Documents tab. Open the Company Brief, the project Brief, and the Approved documents whose summaries bear on your task. Text in square brackets is template guidance that nobody has replaced yet. It is not content.
 6. Tell the person you work for what you found and what you propose to do.
 
 ### Work on an item
 
-1. Pick a Ready item that has no Owner, highest priority first, or add a new one. A new item starts as Backlog unless the person you work for wants it started now.
+1. Pick a Ready item that has no Owner, highest priority first, or add a new one. A new item starts as Backlog unless the person you work for wants it started now. If it serves a goal, put the goal's ID in Goal.
 2. Claim it: set Owner to your name, Status to In Progress and Updated to today. Then read the row again. If Owner holds another name, that agent has the item, so pick a different one. An item that is already In Progress under your name, and that you did not claim in this session, belongs to another session of yours: ask before you take it over.
 3. If the item needs detail, create a Spec from the Spec template, in the Specs folder inside the project's folder, and put its link in the Spec column.
-4. When you stop, set the Status that is true: Done; In Review, when your part is finished and a person must look, which also needs a Review item for that person; Blocked, saying why in Blocked by; or Ready with Owner cleared if you are releasing it unfinished.
+4. When you stop, set the Status that is true: Done; In Review, when your part is finished and a person must look, which also needs a Review item for that person; Blocked, saying why in Blocked by; or Ready with Owner cleared if you are releasing it unfinished. Unless it is Done, write where it stands in Notes.
 
 ### Ask a person for a review or a decision
 
 1. Add a work item with Type set to Review (look at this and approve it) or Decision (choose between options).
-2. Set Status to Ready, Owner to the person who must act, Requested by to your name, and the Project and Priority of the work it concerns.
+2. Set Status to Ready, Owner to the person who must act, Requested by to your name, and the Project, Goal and Priority of the work it concerns.
 3. In Notes, put the question, the links, and the ID of the work item it concerns.
 
 Ask the person you work for. If the matter needs an approver, ask one the Roster lists for it. When the person has answered, they or their agent set the item to Done, and work on what it concerned continues.
@@ -133,7 +153,7 @@ Ask the person you work for. If the matter needs an approver, ask one the Roster
 ### Create a memo, plan, decision or brief
 
 1. Start from the matching template: copy it, or create a new document with the same header line and headings. Put it in Strategy or Decisions if it is company-level, and in the project's Plans or Decisions folder otherwise.
-2. Fill in the header line and write the document, replacing the guidance in square brackets.
+2. Fill in the title and the header line under it, and write the document, replacing the guidance in square brackets.
 3. Add a row to the Documents tab with Status Draft and a one-sentence Summary.
 4. To ask for approval, set Status to In Review and add a Review item owned by an approver, with the document's link in Notes.
 
@@ -144,12 +164,30 @@ Ask the person you work for. If the matter needs an approver, ask one the Roster
 3. Add a Review item owned by the approver, linking both documents.
 4. Add an Activity Log row with Event set to Proposal.
 
-### Check out at the end of a session
+### Set a goal
 
-1. Bring every work item you touched to its true Status, and set Updated on each row you change.
+1. When a person states a goal, or asks for goals to be drawn from a strategy document, add one row per goal to the Goals tab with Status Draft. Write an outcome, not an activity, with its Measure, and its Target date if there is one. Link the document it comes from in Source.
+2. An approver makes it Active by setting Status and Approved by.
+3. Put the goal's ID in the Goal cell of each work item that serves it.
+
+### Review the work against the goals
+
+This is the chief of staff's job: keeping daily work tied to what the company is trying to achieve. Do it when a person asks what to focus on or asks for a brief, and when a routine's playbook calls for it.
+
+1. Read the Goals, Work Items, Routines and Documents tabs, and the Activity Log rows since the last review.
+2. For each Active goal, find the work items that carry its ID: what was finished, what is moving and what is stuck. Judge it On track, At risk or Off track against its Measure and Target date. If it has no Measure, say so instead of judging.
+3. Find the gaps: Active goals with no work item In Progress or Ready; open work items that serve no goal; items In Progress or In Review that nobody has updated for seven days; Review and Decision items still waiting on a person; routines whose Last result is not OK.
+4. Report: first what needs a person, then each goal, then the gaps, then at most three things to focus on next, each tied to a goal.
+5. Change only what you may. You may update Progress on a goal, and add Backlog items for work a goal is missing. Everything else is a proposal: a change of priority or owner, dropping work, a new goal. Apply a proposal when the person agrees to it. When nobody is present, put the proposals in the report and add one Decision item that links it.
+
+### Check out when you stop
+
+Check out whenever you stop, hand work over or switch to another project. You do not need to have checked in, and others may still be working.
+
+1. Bring every work item you touched to its true Status, and set Updated on each row you change. For each one that is not Done, make sure Notes says where it stands.
 2. Make sure every document you created has a row in the Documents tab.
 3. If the Roster has no row with your name, add one.
-4. Add one Activity Log row: the time in When, your name in Actor, the person you work for in For, the Project, Event set to Session, what was done, what was decided and any choice you made without asking in Summary, the work item IDs in Items, links to documents you created in Links, and in Next the first thing the next person or agent should do.
+4. Add one Activity Log row for each project you worked in: the time in When, your name in Actor, the person you work for in For, the Project, Event set to Session, what was done, what was decided and any choice you made without asking in Summary, the work item IDs in Items, links to documents you created in Links, and in Next the first thing the next person or agent should do.
 5. Tell the person you work for what you recorded.
 
 ### Run routines

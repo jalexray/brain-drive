@@ -8,7 +8,7 @@ import { spawnSync } from 'child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BIN = join(ROOT, 'bin', 'brain-drive.js');
-const SKILLS = ['drive-checkin', 'drive-checkout', 'drive-init', 'drive-routine', 'drive-run', 'drive-work'];
+const SKILLS = ['drive-checkin', 'drive-checkout', 'drive-chief', 'drive-init', 'drive-routine', 'drive-run', 'drive-work'];
 
 function cli(...args) {
   const result = spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf-8' });
