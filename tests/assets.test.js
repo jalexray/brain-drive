@@ -163,6 +163,13 @@ test('tracker-requests.json is built from the current tracker.json and describes
 
   // An agent passes this file along as text, so it has to stay small.
   assert.ok(committed.length < 16000, `tracker-requests.json is ${committed.length} bytes`);
+
+  // The skill tells the agent how many requests to expect, as a check on what it passed along.
+  const skill = readFileSync(join(SKILLS, 'drive-init', 'SKILL.md'), 'utf-8');
+  assert.ok(
+    skill.includes(`The list holds ${requests.length} requests, and the reply should hold as many.`),
+    `drive-init step 3 should say the list holds ${requests.length} requests`
+  );
 });
 
 test('drive-init tells an agent that typed START HERE how to check it is whole', () => {
@@ -176,6 +183,37 @@ test('drive-init tells an agent that typed START HERE how to check it is whole',
   assert.equal(under[under.length - 1], 'Add a project');
   assert.ok(startHere.trimEnd().endsWith('5. Add an Activity Log row with Event set to Setup.'));
   assert.ok(skill.includes('it ends with the five steps of "Add a project"'));
+
+  // Headings alone would not show a lost step, so the skill gives the steps of each procedure too.
+  const procedures = startHere.split(/^## Procedures$/m)[1].split(/^### /m).slice(1);
+  const steps = procedures.map((text) => (text.match(/^\d+\. /gm) || []).length);
+  const counts = `${steps.slice(0, -1).join(', ')} and ${steps[steps.length - 1]}`;
+  assert.ok(
+    skill.includes(`Its procedures have ${counts} numbered steps, in that order.`),
+    `drive-init step 9 should say: Its procedures have ${counts} numbered steps, in that order.`
+  );
+});
+
+test('drive-init gives the full address of every file it needs', () => {
+  // A chat app's fetch tool may open only an address it has been shown in full,
+  // so naming the folder is not enough.
+  const skill = readFileSync(join(SKILLS, 'drive-init', 'SKILL.md'), 'utf-8');
+  const base = 'https://raw.githubusercontent.com/jalexray/brain-drive/main/skills/drive-init/assets/';
+  const listed = [...skill.matchAll(/^https:\/\/raw\.githubusercontent\.com\/\S+$/gm)].map((m) => m[0]);
+  const filesUnder = (dir, prefix = '') =>
+    readdirSync(join(dir, prefix), { withFileTypes: true }).flatMap((entry) =>
+      entry.isDirectory() ? filesUnder(dir, `${prefix}${entry.name}/`) : [prefix + entry.name]
+    );
+  const shipped = filesUnder(ASSETS);
+
+  assert.ok(shipped.length > 0);
+  for (const file of shipped) {
+    assert.ok(listed.includes(base + file), `drive-init/SKILL.md lists the address of assets/${file}`);
+  }
+  for (const address of listed) {
+    assert.ok(address.startsWith(base), `${address} is under the assets folder`);
+    assert.ok(shipped.includes(address.slice(base.length)), `${address} names a file that exists`);
+  }
 });
 
 test('an On demand routine never gets a Next due', () => {
