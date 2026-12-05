@@ -27,7 +27,7 @@ Options for init only:
   --no-agents-md        Do not create or change AGENTS.md
 
 Typical flow:
-  1. npx brain-drive init
+  1. npx github:jalexray/brain-drive init
   2. In your agent, run the drive-init skill to create the Drive folder
      (or to connect this repository to an existing one)
   3. Start each session with drive-checkin and end it with drive-checkout

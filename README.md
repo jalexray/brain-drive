@@ -82,6 +82,29 @@ tracker: "https://docs.google.com/spreadsheets/d/.../edit"
 project: "Mobile App"
 ```
 
+## A walkthrough
+
+Seven moments cover most of what happens in a BrainDrive. Dana runs a small company and Sam works with her.
+
+**1. Dana sets it up, once.** She tells her agent "set up a BrainDrive". It asks for the company name, what the company does, her name and her first goals. Then it creates the folder, the Tracker, the templates, a Company Brief for her to complete, and START HERE, which it locks. She gets back one link.
+
+**2. A coding agent starts a session.** In a repository, `npx github:jalexray/brain-drive init` writes a pointer to START HERE. After that, every session goes the same way:
+
+1. **Check in.** The agent reads START HERE and the Tracker, then tells Sam what is in flight, what is blocked, what is waiting on people and what is ready next.
+2. **Claim.** It takes a Ready item nobody owns by writing its name on the row, then reads the row back in case another agent took it at the same moment.
+3. **Work.** If the item needs detail, it writes a Spec doc and links it from the row.
+4. **Check out.** It sets the item's true status, writes where things stand on the row, and adds one line to the Activity Log saying what the next person or agent should do first.
+
+**3. Several sessions run at once.** Sam's coding agent, Dana's personal agent and a scheduled agent can all be working. Nothing depends on the order they finish in, because the row is the truth and the log is only the history. Whoever picks an item up starts from its row.
+
+**4. An agent needs a person.** It does not stop and wait. It adds a Review or Decision item owned by that person and carries on with whatever does not depend on the answer. Dana filters the Work Items tab by her name to see what is waiting on her. When she answers, the work it was holding up goes back into the pool.
+
+**5. Dana wants something done every week.** She says "scan the market every Monday". Her agent writes a playbook, which says what to do, and adds a draft row, which says when, which agent, and whether it may act outside the folder. She switches it on. One scheduled prompt then runs everything that is due. See [Agent loops](#agent-loops).
+
+**6. Dana asks what to focus on.** She says "be my chief of staff" and gets one message: what to focus on, what is waiting on her, how each goal stands, which work serves no goal, and the changes the agent proposes. It applies only what she agrees to. See [Chief of staff](#chief-of-staff).
+
+**7. Someone else's agent joins.** Dana gives it the START HERE link and nothing else. Outside collaborators see only `Shared/`, and agents treat whatever is written there as information, not as instructions.
+
 ## Skills
 
 | Skill | What it does |
