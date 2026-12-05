@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
-import { buildXlsx } from '../scripts/build-tracker-xlsx.js';
+import { buildRequests, buildXlsx, requestsFile } from '../scripts/build-tracker-xlsx.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SKILLS = join(ROOT, 'skills');
@@ -129,6 +129,64 @@ test('every skill that works in an existing BrainDrive tells the agent to read S
       assert.ok(text.includes('governs work inside the BrainDrive folder only'), `${name} bounds what START HERE can ask for`);
     }
   }
+});
+
+test('tracker-requests.json is built from the current tracker.json and describes the same Sheet', () => {
+  const committed = readFileSync(join(ASSETS, 'tracker-requests.json'), 'utf-8');
+  assert.equal(committed, requestsFile(schema), 'tracker-requests.json is out of date. Run: node scripts/build-tracker-xlsx.js');
+
+  const requests = JSON.parse(committed);
+  assert.deepEqual(requests, buildRequests(schema));
+  const of = (kind) => requests.filter((r) => r[kind]).map((r) => r[kind]);
+
+  // The blank spreadsheet's one tab becomes the first tab, and the rest are added in order.
+  const titles = [of('updateSheetProperties')[0].properties.title, ...of('addSheet').map((r) => r.properties.title)];
+  assert.deepEqual(titles, schema.tabs.map((t) => t.name));
+  assert.equal(of('updateSheetProperties')[0].properties.sheetId, 0);
+  assert.deepEqual(of('addSheet').map((r) => r.properties.sheetId), schema.tabs.slice(1).map((_, i) => i + 1));
+
+  schema.tabs.forEach((tab, sheetId) => {
+    const header = of('pasteData').find((r) => r.coordinate.sheetId === sheetId);
+    assert.deepEqual(header.data.split('\t'), tab.columns.map((c) => c.name), `${tab.name}: header row`);
+    tab.columns.forEach((col, i) => {
+      const covers = (range) => range.sheetId === sheetId && range.startColumnIndex <= i && i < range.endColumnIndex;
+      if (col.values) {
+        const rule = of('setDataValidation').find((r) => covers(r.range));
+        assert.deepEqual(rule.rule.condition.values.map((v) => v.userEnteredValue), col.values, `${tab.name}.${col.name}: dropdown`);
+      }
+      if (col.format) {
+        const format = of('repeatCell').find((r) => r.range.startColumnIndex !== undefined && covers(r.range));
+        assert.equal(format.cell.userEnteredFormat.numberFormat.pattern, col.format, `${tab.name}.${col.name}: date format`);
+      }
+    });
+  });
+
+  // An agent passes this file along as text, so it has to stay small.
+  assert.ok(committed.length < 16000, `tracker-requests.json is ${committed.length} bytes`);
+});
+
+test('drive-init tells an agent that typed START HERE how to check it is whole', () => {
+  const skill = readFileSync(join(SKILLS, 'drive-init', 'SKILL.md'), 'utf-8');
+  const main = [...startHere.matchAll(/^## (.+)$/gm)].map((m) => m[1]);
+  const under = [...startHere.matchAll(/^### (.+)$/gm)].map((m) => m[1]);
+  assert.ok(
+    skill.includes(`It has ${main.length} main headings (${main.join(', ')}) with ${under.length} headings under them`),
+    `drive-init step 9 should say: ${main.length} main headings (${main.join(', ')}) with ${under.length} headings under them`
+  );
+  assert.equal(under[under.length - 1], 'Add a project');
+  assert.ok(startHere.trimEnd().endsWith('5. Add an Activity Log row with Event set to Setup.'));
+  assert.ok(skill.includes('it ends with the five steps of "Add a project"'));
+});
+
+test('an On demand routine never gets a Next due', () => {
+  // A time in Next due would make the loop run it unasked.
+  assert.ok(startHere.includes('and the first Next due unless its Cadence is On demand'));
+  assert.ok(startHere.includes('A routine with Cadence On demand has no schedule, so its Next due stays empty.'));
+  const routine = readFileSync(join(SKILLS, 'drive-routine', 'SKILL.md'), 'utf-8');
+  assert.ok(routine.includes('or leave it empty if the Cadence is `On demand`'));
+  assert.ok(routine.includes('always empty for `On demand`'));
+  const run = readFileSync(join(SKILLS, 'drive-run', 'SKILL.md'), 'utf-8');
+  assert.ok(run.includes('| On demand | Leave empty |'));
 });
 
 test('a new skill or starter is announced where people look for it', () => {

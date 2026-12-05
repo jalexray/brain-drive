@@ -60,7 +60,7 @@ Prefer `None` for Outside actions, and `After review` for anything that posts, s
 ## Change the protocol
 
 1. Edit [skills/drive-init/assets/START-HERE.md](skills/drive-init/assets/START-HERE.md), and [tracker.json](skills/drive-init/assets/tracker.json) if the Tracker changes.
-2. Run `node scripts/build-tracker-xlsx.js` to rebuild `Tracker.xlsx`.
+2. Run `node scripts/build-tracker-xlsx.js` to rebuild `Tracker.xlsx` and `tracker-requests.json`.
 3. Run `npm test`. It checks that START HERE, the schema and the skills agree.
 4. Update the skills the change affects, and add the reason to [docs/PROTOCOL.md](docs/PROTOCOL.md).
 

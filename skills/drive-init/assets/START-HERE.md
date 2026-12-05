@@ -116,7 +116,7 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 - Type is one of Brief, Memo, Plan, Decision, Report.
 - Status is one of Draft, In Review, Approved, Superseded, Archived.
 - Summary is one sentence that lets a reader decide whether to open the document.
-- Specs are not listed here. A Spec is linked from its work item. What a routine's runs produce is linked from the Activity Log, and is listed here only if its playbook says so.
+- Specs are not listed here. A Spec is linked from its work item. Playbooks are not listed either: a playbook is linked from its Routines row. What a routine's runs produce is linked from the Activity Log, and is listed here only if its playbook says so.
 
 **Activity Log** records what happened, in the order the rows were added. Columns: When, Actor, For, Project, Event, Summary, Items, Links, Next.
 
@@ -126,7 +126,7 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 
 **Projects** has one row per project. Columns: Project, Status, Lead, Folder, Brief, Repos, Summary. Status is one of Active, Paused, Done. The Company row stands for work that belongs to no single project.
 
-**Roster** lists the people and agents who work here. Columns: Name, Kind, Role, Access, Approves, Notes. Kind is Person or Agent. Access is Internal or External. Approves is All, a list such as "Plans, Routines", or empty.
+**Roster** lists the people and agents who work here. Columns: Name, Kind, Role, Access, Approves, Notes. Kind is Person or Agent. Access is Internal or External. Treat a person whose Access is empty as External until an approver fills it in. Approves is All, a list such as "Plans, Routines", or empty.
 
 ## Procedures
 
@@ -136,7 +136,7 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 2. Read the Projects, Roster and Goals tabs, and settle your focus: a project, a goal, or one person's work.
 3. Read the Work Items tab. For your focus, note the items that are In Progress, Blocked or In Review, and the Ready items that have no Owner, by priority. Across all projects, note every open item you own, and the Review and Decision items that are not Done, which are waiting on people.
 4. Read the recent Activity Log rows for your focus: the last ten that name your project or mention an item you noted. They come from sessions that overlapped, so read the Next cell of each one. A newer row does not cancel an older one, and a Next stays open until the Work Items tab shows it was done.
-5. Read the Documents tab. Open the Company Brief, the project Brief, and the Approved documents whose summaries bear on your task. Text in square brackets is template guidance that nobody has replaced yet. It is not content.
+5. Read the Documents tab. Open the Company Brief, the project Brief, and the Approved documents whose summaries bear on your task. Text in square brackets is template guidance that nobody has replaced yet. It is not content. A link is the exception: some tools show a link's text in square brackets too.
 6. Tell the person you work for what you found and what you propose to do.
 
 ### Work on an item
@@ -217,17 +217,18 @@ This is the loop. A scheduler can start an agent with nothing more than its name
 4. If a run needs a person and no open item already asks, add a Review or Decision item owned by that person. Create the run's document first, so that the item can link it. The document does not need to name the item.
 5. If nothing is due, stop without writing anything.
 
-Work out the new Next due from the Cadence. Count from the old Next due, keep its time of day, and skip every occurrence that has already passed, so a routine runs once however many runs it missed. For a cadence in hours, count from now.
+Work out the new Next due from the Cadence. Count from the old Next due, keep its time of day, and skip every occurrence that has already passed, so a routine runs once however many runs it missed. For a cadence in hours, count from now. A routine with Cadence On demand has no schedule, so its Next due stays empty.
 
 A Last result that still says Running long after its time means that run died. The routine runs again at its next occurrence.
 
-A person may ask for an Active routine to be run now, whatever its Next due. The same steps apply. A routine with Cadence On demand has no Next due, and runs only this way.
+A person may ask for an Active routine to be run now, whatever its Next due. The same steps apply: check that it is not broken, claim it, follow the playbook and record the run. If the routine names an Agent other than you, say so and do not run it. A routine with Cadence On demand has no Next due, and runs only this way.
 
 ### Define a routine
 
-1. When a person asks for a recurring task, create a folder for it under Routines and write its playbook there from the Routine Playbook template.
-2. Add a row to the Routines tab with Status Draft, the Agent that will run it, its Cadence, Outside actions set to None unless the person says otherwise, the Playbook link, and the routine's folder as Output unless the playbook names another place.
-3. An approver makes it Active by setting Status, Approved by and the first Next due.
+1. When a person asks for a recurring task, or for a task that agents should carry out the same way whenever they are asked, create a folder for it under Routines and write its playbook there, with the header line and headings of the Routine Playbook template.
+2. Add a row to the Routines tab with Status Draft, the Agent that will run it, its Cadence, Outside actions set to None unless the person says otherwise, the Playbook link, and the routine's folder as Output unless the playbook names another place. A task with no schedule has Cadence On demand.
+3. Add an Activity Log row with Event set to Setup.
+4. An approver makes it Active by setting Status and Approved by, and the first Next due unless its Cadence is On demand.
 
 Recurring work that a person does can be a routine too: its playbook has each run add a work item for that person.
 
@@ -237,6 +238,6 @@ Approvers decide when a project exists. When one asks:
 
 1. Create a folder under Projects with Plans, Decisions and Specs folders inside.
 2. Create its Brief in that folder from the Brief template.
-3. Add a row to the Projects tab.
-4. Add a row for the Brief to the Documents tab with Status In Review, and a Review item for the project's lead to complete and approve the Brief.
+3. Add a row to the Projects tab. If the Roster does not list the project's lead, add them. Leave Access empty unless the approver said whether the lead is inside the company.
+4. Add a row for the Brief to the Documents tab with Status In Review, and a Review item for the project's lead to complete the Brief. A lead who is an approver also approves it. Any other lead passes it to an approver when it is complete.
 5. Add an Activity Log row with Event set to Setup.

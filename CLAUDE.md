@@ -5,7 +5,7 @@ Open source toolkit that turns a Google Drive folder into a company's shared wor
 ## Commands
 
 - `npm test` — CLI tests plus consistency checks between START HERE, the Tracker schema, the skills and the manifests
-- `node scripts/build-tracker-xlsx.js` — rebuild `Tracker.xlsx` after editing `tracker.json`
+- `node scripts/build-tracker-xlsx.js` — rebuild `Tracker.xlsx` and `tracker-requests.json` after editing `tracker.json`
 - `node bin/brain-drive.js init --dir /tmp/some-project` — run the installer against a scratch directory
 - `node bin/brain-drive.js list-skills` — list the skills found under `skills/`
 - `node bin/brain-drive.js new-skill drive-<name> --into skills` — start a new shipped skill from `templates/skill.md`
@@ -18,6 +18,7 @@ skills/                        The product. Also the plugin's skills directory.
     assets/START-HERE.md       The protocol. Becomes the START HERE doc in Drive.
     assets/tracker.json        Tracker schema: tabs, columns, allowed values
     assets/Tracker.xlsx        Generated from tracker.json. Converts to the Sheet on upload.
+    assets/tracker-requests.json   Generated too. The same Sheet as Sheets API requests, for agents that cannot upload.
     assets/templates/          Six document templates
     assets/daily-brief-playbook.md     Playbooks of the two routines every BrainDrive
     assets/weekly-review-playbook.md   starts with
@@ -35,7 +36,7 @@ src/
   pointer.js                   brain-drive.yaml reader and writer
   skills.js                    Copy skills into .claude/skills, list them, start a new one
 templates/                     brain-drive.yaml, the CLAUDE.md / AGENTS.md section, and skill.md (a new skill's starting text)
-scripts/build-tracker-xlsx.js  Dependency-free xlsx writer
+scripts/build-tracker-xlsx.js  Dependency-free writer of Tracker.xlsx and tracker-requests.json
 docs/PROTOCOL.md               Design reference
 CONTRIBUTING.md                How to add a skill or a starter routine
 tests/                         node:test suites
@@ -66,6 +67,8 @@ tests/                         node:test suites
 - Updated on a work item says when the work last moved (Status, Owner or recorded progress). Reviews find stale work by it, so a change of Priority or Goal must not stamp it.
 - What counts as stale, waiting on a person, or serving no goal is defined once, in START HERE's "Review the work against the goals" procedure. Playbooks and skills point there.
 - START HERE is replaced, not edited: the upgrade procedure in drive-init writes a new doc and leaves a pointer at the top of the old one.
+- A routine with Cadence On demand never has a Next due. A time there would make the loop run it unasked.
+- Setup must work for an agent with no file system. Such an agent passes every document through as text and builds the Tracker from `tracker-requests.json`, so keep START HERE and that file small.
 
 ## Adding a skill
 

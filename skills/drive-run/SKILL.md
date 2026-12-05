@@ -1,6 +1,6 @@
 ---
 name: drive-run
-description: Run the routines that are due in a BrainDrive (recurring tasks such as a weekly review, a market scan or drafting social posts, each defined by a row in the Tracker's Routines tab and a playbook doc in Google Drive). Use on a schedule or loop, or when the user says "run the routines", "run what's due" or names a routine to run now.
+description: Run the routines that are due in a BrainDrive (recurring tasks such as a weekly review, a market scan or drafting social posts, each defined by a row in the Tracker's Routines tab and a playbook doc in Google Drive). Use on a schedule or loop, or when the user says "run the routines", "run what's due" or names an existing routine to run now.
 ---
 
 # Run due routines
@@ -27,7 +27,7 @@ Read the Routines tab and the Roster tab. A routine is due when all of these hol
 - Agent is your name or `Any`.
 - Next due is now or earlier, in UTC. A Next due with no time means 00:00.
 
-If the user named a routine to run now, run that one whatever its Next due, provided it is Active. A routine with Cadence `On demand` runs only this way.
+If the user named a routine to run now, run that one whatever its Next due, provided it is Active. If it names an Agent other than you, say so and do not run it. A routine with Cadence `On demand` runs only this way, and its Next due stays empty.
 
 If nothing is due, stop. Write nothing to the Tracker, and say in one line that nothing was due.
 

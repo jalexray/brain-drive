@@ -26,7 +26,7 @@ One BrainDrive is one company. Projects nest inside it.
 
 ## The Tracker
 
-The schema is defined in [tracker.json](../skills/drive-init/assets/tracker.json). [Tracker.xlsx](../skills/drive-init/assets/Tracker.xlsx) is generated from it and converts into the Sheet on upload.
+The schema is defined in [tracker.json](../skills/drive-init/assets/tracker.json). [Tracker.xlsx](../skills/drive-init/assets/Tracker.xlsx) and [tracker-requests.json](../skills/drive-init/assets/tracker-requests.json) are generated from it. The first converts into the Sheet on upload.
 
 | Tab | One row per | Written by |
 |---|---|---|
@@ -106,6 +106,12 @@ Approval is recorded in the Tracker by a person listed in the Roster, or by that
 
 **A skill is its folder.** Nothing lists the skills by name: the installer, the plugin, `list-skills` and the section written into `CLAUDE.md` and `AGENTS.md` read the `skills/` folder, and a skill's first heading is its summary. Shipped skills are named `drive-...`, and `update` replaces only those, so a skill a person adds under another name is never overwritten.
 
+**Setup works with nothing installed.** An agent in a chat app has web fetch and Drive tools, and no file system. It cannot upload the xlsx, so it creates a blank Sheet and sends `tracker-requests.json`, a list of Sheets API requests generated from the same schema, as one batch. It passes START HERE and the templates through as text, so the setup skill forbids shortening them and gives a check on START HERE's shape that needs no diff. In the first live test this path took ten minutes, and a sample of thirty sentences of the retyped START HERE matched the source.
+
+**An On demand routine has no Next due, ever.** The loop runs whatever has a Next due in the past, so a time written there when the routine is switched on would make the loop run it unasked. The run-now rule is the only way in: a person asks an agent for the routine by name. The first live test found both places that described switching a routine on telling the agent to write a first run time, with no exception.
+
+**A project's lead is in the Roster.** Adding a project makes its lead the owner of a Review item, and only the Roster says whether that person is inside the company and whether they may approve. So adding a project adds the lead to the Roster when they are missing. A lead who is not an approver completes the Brief and passes it to one.
+
 **One prompt drives every loop.** A scheduler needs only the agent's name, the START HERE link and "run the routines that are due". What runs is decided in Drive. An agent started without being told who it works for works for the Roster's Owner.
 
 **Every tab starts with a real row.** Some Sheets tools append by inserting a row that copies the formatting of the row above. On a tab holding only its header, that copies the header's bold fill and drops the column formats. Setup therefore writes the first rows of every tab by cell address: the owner and the agent that ran setup in the Roster, a Company row in Projects, the Company Brief in Documents, the owner's first goals, two first work items, the Daily brief and Weekly review routines, and a Setup entry in the Activity Log.
@@ -132,5 +138,5 @@ A change is breaking if an agent following the old START HERE would corrupt a ne
 
 1. Edit [START-HERE.md](../skills/drive-init/assets/START-HERE.md) and, if the Tracker changes, [tracker.json](../skills/drive-init/assets/tracker.json).
 2. Run `node scripts/build-tracker-xlsx.js`.
-3. Run `npm test`. The suite checks that START HERE lists every tab, column and allowed value in the schema, and that Tracker.xlsx matches it.
+3. Run `npm test`. The suite checks that START HERE lists every tab, column and allowed value in the schema, and that Tracker.xlsx and tracker-requests.json match it.
 4. Update the skills whose steps the change affects.

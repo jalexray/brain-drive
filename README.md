@@ -260,7 +260,7 @@ brain-drive new-skill <name> [--dir <path>] [--into <folder>]
 
 ```bash
 npm test                              # CLI tests and consistency checks
-node scripts/build-tracker-xlsx.js    # rebuild Tracker.xlsx after editing tracker.json
+node scripts/build-tracker-xlsx.js    # rebuild the Tracker files after editing tracker.json
 node bin/brain-drive.js init --dir /tmp/some-project
 ```
 

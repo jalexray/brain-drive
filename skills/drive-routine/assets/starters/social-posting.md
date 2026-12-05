@@ -2,7 +2,7 @@
 
 Routine: [RT-0000] · Project: [Project name, or Company] · Owner: [Name] · Created: [YYYY-MM-DD]
 
-Whether this routine runs, which agent runs it, how often, and whether it may act outside this folder are set in the Routines tab of the Tracker, not in this document.
+Whether this routine runs, which agent runs it, how often, and whether it may act outside the BrainDrive folder are set in the Routines tab of the Tracker, not in this document.
 
 ## Purpose
 
