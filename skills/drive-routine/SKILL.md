@@ -1,6 +1,6 @@
 ---
 name: drive-routine
-description: Define a routine in a BrainDrive, meaning a recurring task that an agent runs on a schedule, such as a market scan, drafting social posts, a competitor watch or a weekly report. Writes the playbook doc and the Routines row in the company's shared Google Drive folder. Use when the user wants an agent to do something repeatedly, asks to set up, change, pause or retire a routine, or asks what routines exist.
+description: Define a routine in a BrainDrive, meaning a recurring task that an agent runs on a schedule, such as a market scan, drafting social posts, a competitor watch or a weekly report. Writes the playbook doc and the Routines row in the company's shared Google Drive folder. Use when the user wants an agent to do something repeatedly, wants to write down how a task is done so that any agent can do it when asked, asks to set up, change, pause or retire a routine, or asks what routines exist.
 ---
 
 # Define a routine
@@ -28,7 +28,7 @@ Ask the user what you do not already know. Keep it to one round of questions:
 2. **Inputs**: where should the agent look? Sites, searches, sheets, accounts, tools.
 3. **Steps**: what should it do each time? A rough description is enough; you write the steps.
 4. **Output**: what should each run leave behind, and where?
-5. **Cadence**: how often? Use plain words START HERE lists: Daily, Weekdays, Weekly on Monday, Every 2 weeks on Friday, Monthly on the 1st, Every 4 hours, On demand.
+5. **Cadence**: how often? Use plain words START HERE lists: Daily, Weekdays, Weekly on Monday, Every 2 weeks on Friday, Monthly on the 1st, Every 4 hours, On demand. Choose On demand for a task with no schedule, such as an investor update that goes out when the numbers are ready. It runs when a person asks any agent for it by name.
 6. **Agent**: which agent runs it? The default is `Any`. Name one agent, exactly as the Roster spells it, when the routine depends on tools or accounts only that agent has.
 7. **Outside actions**: may a run do anything outside the BrainDrive folder, such as post, send or change another system?
 

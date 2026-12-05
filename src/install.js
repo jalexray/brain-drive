@@ -1,7 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { dirname, join, resolve } from 'path';
 import { fileURLToPath } from 'url';
-import { installSkills, installedSkills } from './skills.js';
+import { SKILLS_DIR, availableSkills, installSkills, installedSkills, skillTitle } from './skills.js';
 import { POINTER_FILE, pointerValuesFromFlags, readPointer, writePointer } from './pointer.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -132,7 +132,11 @@ export function resolveProjectRoot(flags = {}) {
 
 function addSnippet(projectRoot, fileName) {
   const path = join(projectRoot, fileName);
-  const snippet = readFileSync(SNIPPET, 'utf-8').trim();
+  // The list of skills is built from the skill folders, so a new skill needs no edit here.
+  const skillLines = availableSkills()
+    .map((name) => `- \`${name}\`: ${skillTitle(join(SKILLS_DIR, name))}`)
+    .join('\n');
+  const snippet = readFileSync(SNIPPET, 'utf-8').trim().replace('{{SKILLS}}', () => skillLines);
 
   if (!existsSync(path)) {
     writeFileSync(path, snippet + '\n');

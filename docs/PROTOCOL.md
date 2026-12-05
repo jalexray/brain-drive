@@ -102,6 +102,10 @@ Approval is recorded in the Tracker by a person listed in the Roster, or by that
 
 **One request per question.** Before raising a Review or Decision, an agent checks that no open item already asks for the same thing. Without that, a daily routine would open a new request every day until the person answered.
 
+**A company's know-how is a playbook, not a skill.** How one company writes its investor update belongs in that company's Drive, as a routine with Cadence On demand. Every agent reaches it through START HERE, a person edits it like any document, and an approver switches it on. A skill is installed per agent and per product, so know-how kept there reaches only some of the agents.
+
+**A skill is its folder.** Nothing lists the skills by name: the installer, the plugin, `list-skills` and the section written into `CLAUDE.md` and `AGENTS.md` read the `skills/` folder, and a skill's first heading is its summary. Shipped skills are named `drive-...`, and `update` replaces only those, so a skill a person adds under another name is never overwritten.
+
 **One prompt drives every loop.** A scheduler needs only the agent's name, the START HERE link and "run the routines that are due". What runs is decided in Drive. An agent started without being told who it works for works for the Roster's Owner.
 
 **Every tab starts with a real row.** Some Sheets tools append by inserting a row that copies the formatting of the row above. On a tab holding only its header, that copies the header's bold fill and drops the column formats. Setup therefore writes the first rows of every tab by cell address: the owner and the agent that ran setup in the Roster, a Company row in Projects, the Company Brief in Documents, the owner's first goals, two first work items, the Daily brief and Weekly review routines, and a Setup entry in the Activity Log.

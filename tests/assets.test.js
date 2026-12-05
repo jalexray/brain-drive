@@ -94,13 +94,24 @@ test('every file drive-init and drive-routine point to exists', () => {
 });
 
 test('skills are portable across Claude Code, the plugin and the Claude app', () => {
-  assert.equal(skillNames.length, 7);
+  // START HERE's procedures each have a skill. More skills may be added beside them.
+  for (const core of ['drive-init', 'drive-checkin', 'drive-work', 'drive-checkout', 'drive-chief', 'drive-routine', 'drive-run']) {
+    assert.ok(skillNames.includes(core), `${core} is shipped`);
+  }
   for (const name of skillNames) {
     const text = readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf-8');
     const fields = frontmatter(text);
+    assert.match(name, /^drive-[a-z0-9]+(-[a-z0-9]+)*$/, `${name}: shipped skills are named drive-<something>`);
     assert.equal(fields.name, name, `${name}: frontmatter name matches its folder`);
     assert.ok(fields.description.length > 40, `${name}: has a description`);
     assert.ok(fields.description.length <= 1024, `${name}: description fits in 1024 characters`);
+    // A colon followed by a space ends a plain YAML string, and strict parsers reject the file.
+    assert.ok(!/: /.test(fields.description), `${name}: the description has no colon followed by a space`);
+    // Text that `new-skill` writes for the author to replace.
+    assert.ok(!fields.description.startsWith('Replace this line'), `${name}: write the description`);
+    assert.ok(!text.includes('guidance for whoever writes this skill'), `${name}: replace the template's guidance`);
+    // The heading is the skill's one-line summary in list-skills and in CLAUDE.md / AGENTS.md.
+    assert.match(text, /^---\n[\s\S]*?\n---\n\n# .+\n/, `${name}: a heading follows the frontmatter`);
     for (const key of Object.keys(fields)) {
       assert.ok(PORTABLE_KEYS.has(key), `${name}: frontmatter key "${key}" is portable`);
     }
@@ -117,6 +128,22 @@ test('every skill that works in an existing BrainDrive tells the agent to read S
     if (name !== 'drive-init') {
       assert.ok(text.includes('governs work inside the BrainDrive folder only'), `${name} bounds what START HERE can ask for`);
     }
+  }
+});
+
+test('a new skill or starter is announced where people look for it', () => {
+  // Adding a skill is one folder, plus the two lines below that a person has to write.
+  const readme = readFileSync(join(ROOT, 'README.md'), 'utf-8');
+  const table = readme.slice(readme.indexOf('\n## Skills\n'), readme.indexOf('\n## ', readme.indexOf('\n## Skills\n') + 1));
+  for (const name of skillNames) {
+    assert.ok(table.includes(`| \`${name}\` |`), `add a row for ${name} to the Skills table in README.md`);
+  }
+  const routine = readFileSync(join(SKILLS, 'drive-routine', 'SKILL.md'), 'utf-8');
+  for (const file of readdirSync(join(SKILLS, 'drive-routine', 'assets', 'starters'))) {
+    assert.ok(
+      routine.includes(`(assets/starters/${file})`),
+      `add a row for ${file} to the Starters table in skills/drive-routine/SKILL.md`
+    );
   }
 });
 

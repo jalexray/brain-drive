@@ -119,6 +119,8 @@ Seven moments cover most of what happens in a BrainDrive. Dana runs a small comp
 
 The skills are thin. Each one finds START HERE, reads it, and follows the procedure written there, adding tool-specific hints. If your team changes how it works, edit START HERE and every agent follows.
 
+To teach your agents something these do not cover, see [Add your own skills](#add-your-own-skills).
+
 ## Agent loops
 
 A **routine** is a recurring task you define in Drive and an agent carries out on a schedule: a market scan every Monday, drafting social posts every day, a weekly status review.
@@ -179,6 +181,28 @@ Two routines do the same job on a schedule. **Daily brief** writes a short brief
 
 The chief of staff advises and drafts. It changes priorities, owners or goals only when you agree, and when it runs unattended it leaves you one Decision item instead. Only an approver makes a goal Active.
 
+## Add your own skills
+
+There are three ways to teach agents something new. Start with the first.
+
+**1. A playbook in Drive. Nothing to install, and every agent gets it.** Tell your agent what you want and that it runs on demand:
+
+```
+Write a routine for our monthly investor update. Run it on demand.
+```
+
+`drive-routine` asks a few questions, drafts a playbook doc in `Routines/` and adds a row to the Tracker. You switch it on. From then on, anyone can say "run the Investor update routine" to any agent that has read START HERE, whatever product it is. Give it a cadence instead and the loop runs it on schedule. This is the place for how your company does things: it sits in the folder with everything else, you edit it like any doc, and an approver decides when it is live.
+
+**2. A skill of your own.** Use this for something you want as a named skill in your agent, or that depends on tools only your agent has:
+
+```bash
+npx github:jalexray/brain-drive new-skill investor-update
+```
+
+That writes `.claude/skills/investor-update/SKILL.md`. The file already has the opening every BrainDrive skill shares (find START HERE, read it, follow it), and marks the places for your steps. Write a description, fill in the steps, and it is ready: Claude Code picks it up from that folder. `brain-drive update` never touches it. To use it in the Claude app, upload the folder as a skill. Any other agent can be told to read the file. With no repository, add `--into .` and the folder is created where you are.
+
+**3. A skill for everyone.** A skill that ships with BrainDrive is one folder under [`skills/`](skills/) and one row in the table above. The plugin, the installer, `list-skills` and the section written into `CLAUDE.md` and `AGENTS.md` all find it from the folder. A new starter routine, such as the market scan, is one file. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## How it works
 
 **The protocol lives in Drive.** START HERE is the source of truth, and it is locked against edits at setup. Skills, plugins and this repository are conveniences on top of it.
@@ -225,9 +249,12 @@ brain-drive init [--dir <path>] [--start-here <url>] [--tracker <url>] [--projec
 brain-drive link --start-here <url> [--tracker <url>] [--project <name>]
 brain-drive update          # replace installed skills with this version's
 brain-drive list-skills
+brain-drive new-skill <name> [--dir <path>] [--into <folder>]
 ```
 
 `init` never overwrites files you wrote. It skips skills that are already installed, keeps an existing `brain-drive.yaml`, and adds its section to `CLAUDE.md` and `AGENTS.md` without touching the rest. Pass `--no-claude-md` or `--no-agents-md` to leave those files alone.
+
+`update` replaces only the skills BrainDrive ships, which are the folders named `drive-...`. Skills you add under other names are yours and are left alone, and `new-skill` never replaces a folder that exists.
 
 ## Development
 
@@ -237,7 +264,7 @@ node scripts/build-tracker-xlsx.js    # rebuild Tracker.xlsx after editing track
 node bin/brain-drive.js init --dir /tmp/some-project
 ```
 
-Zero runtime dependencies. See [CLAUDE.md](CLAUDE.md) for the layout and conventions.
+Zero runtime dependencies. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a skill or a starter routine, and [CLAUDE.md](CLAUDE.md) for the layout and conventions.
 
 ## License
 

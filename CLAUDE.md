@@ -7,7 +7,8 @@ Open source toolkit that turns a Google Drive folder into a company's shared wor
 - `npm test` — CLI tests plus consistency checks between START HERE, the Tracker schema, the skills and the manifests
 - `node scripts/build-tracker-xlsx.js` — rebuild `Tracker.xlsx` after editing `tracker.json`
 - `node bin/brain-drive.js init --dir /tmp/some-project` — run the installer against a scratch directory
-- `node bin/brain-drive.js list-skills` — check the skill registry
+- `node bin/brain-drive.js list-skills` — list the skills found under `skills/`
+- `node bin/brain-drive.js new-skill drive-<name> --into skills` — start a new shipped skill from `templates/skill.md`
 
 ## Architecture
 
@@ -29,13 +30,14 @@ skills/                        The product. Also the plugin's skills directory.
 .claude-plugin/                plugin.json and marketplace.json (this repo is its own marketplace)
 bin/brain-drive.js             CLI entry point
 src/
-  cli.js                       Command router: init, link, update, list-skills
+  cli.js                       Command router: init, link, update, list-skills, new-skill
   install.js                   init, link, update; CLAUDE.md and AGENTS.md section
   pointer.js                   brain-drive.yaml reader and writer
-  skills.js                    Copy skills into .claude/skills, list them
-templates/                     brain-drive.yaml and the CLAUDE.md / AGENTS.md section
+  skills.js                    Copy skills into .claude/skills, list them, start a new one
+templates/                     brain-drive.yaml, the CLAUDE.md / AGENTS.md section, and skill.md (a new skill's starting text)
 scripts/build-tracker-xlsx.js  Dependency-free xlsx writer
 docs/PROTOCOL.md               Design reference
+CONTRIBUTING.md                How to add a skill or a starter routine
 tests/                         node:test suites
 ```
 
@@ -64,6 +66,13 @@ tests/                         node:test suites
 - Updated on a work item says when the work last moved (Status, Owner or recorded progress). Reviews find stale work by it, so a change of Priority or Goal must not stamp it.
 - What counts as stale, waiting on a person, or serving no goal is defined once, in START HERE's "Review the work against the goals" procedure. Playbooks and skills point there.
 - START HERE is replaced, not edited: the upgrade procedure in drive-init writes a new doc and leaves a pointer at the top of the old one.
+
+## Adding a skill
+
+A skill is its folder: `skills/drive-<name>/SKILL.md`. Adding one needs no edit in `src/` or the tests. The CLI, the plugin and the section written into `CLAUDE.md` and `AGENTS.md` read the folder, and a skill's first heading is its one-line summary. The only hand-written line is its row in the README's Skills table, which a test asks for. Steps and conventions are in `CONTRIBUTING.md`.
+
+- Shipped skills are named `drive-...`. `update` replaces those folders in a project, and `new-skill` refuses that prefix inside `.claude/skills/`, so a person's own skills are never overwritten.
+- Know-how that belongs to one company is not a skill. It is a routine with Cadence On demand, whose playbook lives in that company's Drive.
 
 ## Changing the protocol
 

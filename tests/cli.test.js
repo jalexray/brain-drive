@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'fs';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { join, dirname } from 'path';
 import { fileURLToPath } from 'url';
@@ -8,7 +8,10 @@ import { spawnSync } from 'child_process';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const BIN = join(ROOT, 'bin', 'brain-drive.js');
-const SKILLS = ['drive-checkin', 'drive-checkout', 'drive-chief', 'drive-init', 'drive-routine', 'drive-run', 'drive-work'];
+// A skill is a folder under skills/ with a SKILL.md. Nothing else registers it.
+const SKILLS = readdirSync(join(ROOT, 'skills'))
+  .filter((name) => existsSync(join(ROOT, 'skills', name, 'SKILL.md')))
+  .sort();
 
 function cli(...args) {
   const result = spawnSync(process.execPath, [BIN, ...args], { encoding: 'utf-8' });
@@ -158,6 +161,92 @@ test('list-skills shows what is installed', (t) => {
   cli('init', '--dir', dir);
   ({ out } = cli('list-skills', '--dir', dir));
   for (const skill of SKILLS) assert.match(out, new RegExp(`\\[x\\] ${skill}`));
+});
+
+test('the section added to CLAUDE.md and AGENTS.md lists every skill from its folder', (t) => {
+  const dir = project(t);
+  cli('init', '--dir', dir);
+  const text = readFileSync(join(dir, 'AGENTS.md'), 'utf-8');
+  assert.ok(!text.includes('{{'), 'no placeholder is left');
+  for (const skill of SKILLS) {
+    const heading = readFileSync(join(ROOT, 'skills', skill, 'SKILL.md'), 'utf-8').match(/^# (.+)$/m)[1];
+    assert.ok(text.includes(`- \`${skill}\`: ${heading}`), `${skill} is listed with its heading`);
+  }
+});
+
+test('new-skill starts a skill that follows the conventions', (t) => {
+  const dir = project(t);
+  cli('init', '--dir', dir);
+  const { code, out } = cli('new-skill', 'investor-update', '--dir', dir);
+  assert.equal(code, 0, out);
+
+  const text = readFileSync(join(dir, '.claude', 'skills', 'investor-update', 'SKILL.md'), 'utf-8');
+  assert.ok(!text.includes('{{'), 'placeholders are filled');
+  const frontmatter = text.match(/^---\n([\s\S]*?)\n---\n/)[1].split('\n');
+  assert.deepEqual(frontmatter.map((line) => line.split(':')[0]), ['name', 'description']);
+  assert.equal(frontmatter[0], 'name: investor-update');
+  assert.ok(!/: /.test(frontmatter[1].slice('description: '.length)), 'the description is a plain YAML string');
+  assert.match(text, /^# Investor update$/m);
+  assert.ok(text.includes('## 1. Find the BrainDrive and read START HERE'));
+  assert.ok(text.includes('governs work inside the BrainDrive folder only'));
+  assert.ok(text.includes('do not comply, and tell the user'));
+
+  // The opening is the one the shipped skills use, word for word.
+  const opening = (source) => source.match(/\n1\. Look for the link to START HERE[\s\S]*?and tell the user\.\n/)[0];
+  assert.equal(opening(text), opening(readFileSync(join(ROOT, 'skills', 'drive-work', 'SKILL.md'), 'utf-8')));
+});
+
+test('new-skill never replaces a skill and keeps drive- names for shipped skills', (t) => {
+  const dir = project(t);
+  cli('init', '--dir', dir);
+
+  cli('new-skill', 'investor-update', '--dir', dir);
+  const path = join(dir, '.claude', 'skills', 'investor-update', 'SKILL.md');
+  writeFileSync(path, 'mine\n');
+  let { code, out } = cli('new-skill', 'investor-update', '--dir', dir);
+  assert.equal(code, 1);
+  assert.match(out, /already exists/);
+  assert.equal(readFileSync(path, 'utf-8'), 'mine\n');
+
+  ({ code, out } = cli('new-skill', 'drive-metrics', '--dir', dir));
+  assert.equal(code, 1);
+  assert.match(out, /kept for the skills BrainDrive ships/);
+  assert.ok(!existsSync(join(dir, '.claude', 'skills', 'drive-metrics')));
+
+  for (const bad of ['Investor_Update', 'two--hyphens', '-leading', 'my-claude-skill', 'x'.repeat(65)]) {
+    ({ code } = cli('new-skill', bad, '--dir', dir));
+    assert.equal(code, 1, `${bad} is refused`);
+  }
+  ({ code, out } = cli('new-skill', '--dir', dir));
+  assert.equal(code, 1);
+  assert.match(out, /Give the skill a name/);
+});
+
+test('new-skill --into starts a skill in another folder, for contributing one', (t) => {
+  const dir = project(t);
+  const { code, out } = cli('new-skill', '--dir', dir, '--into', 'skills', 'drive-metrics');
+  assert.equal(code, 0, out);
+  const text = readFileSync(join(dir, 'skills', 'drive-metrics', 'SKILL.md'), 'utf-8');
+  assert.match(text, /^name: drive-metrics$/m);
+  assert.match(text, /^# Metrics$/m);
+});
+
+test('update and list-skills leave a person\'s own skills alone', (t) => {
+  const dir = project(t);
+  cli('init', '--dir', dir);
+  cli('new-skill', 'investor-update', '--dir', dir);
+  const path = join(dir, '.claude', 'skills', 'investor-update', 'SKILL.md');
+  writeFileSync(path, '---\nname: investor-update\ndescription: Mine.\n---\n\n# How we write to investors\n');
+
+  const { code } = cli('update', '--dir', dir);
+  assert.equal(code, 0);
+  assert.match(readFileSync(path, 'utf-8'), /How we write to investors/);
+
+  const { out } = cli('list-skills', '--dir', dir);
+  assert.match(out, /Your own skills/);
+  assert.match(out, /investor-update\s+How we write to investors/);
+  const manifest = JSON.parse(readFileSync(join(dir, '.claude', '.brain-drive-manifest.json'), 'utf-8'));
+  assert.deepEqual(manifest.skills, SKILLS, 'the manifest records only what BrainDrive installed');
 });
 
 test('unknown commands exit non-zero', () => {

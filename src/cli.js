@@ -1,5 +1,5 @@
 import { init, link, update } from './install.js';
-import { listSkills } from './skills.js';
+import { listSkills, newSkill } from './skills.js';
 
 const HELP = `
 brain-drive — point a repository at its BrainDrive and install the skills
@@ -14,6 +14,7 @@ Usage:
   brain-drive link [options]        Set or change the links in brain-drive.yaml
   brain-drive update [--dir <path>] Replace installed skills with this version's
   brain-drive list-skills           Show the skills and which are installed
+  brain-drive new-skill <name>      Start a skill of your own in .claude/skills/<name>/
   brain-drive help                  Show this message
 
 Options for init and link:
@@ -25,6 +26,10 @@ Options for init and link:
 Options for init only:
   --no-claude-md        Do not create or change CLAUDE.md
   --no-agents-md        Do not create or change AGENTS.md
+
+Options for new-skill:
+  --dir <path>          Project directory, as above
+  --into <folder>       Folder to create the skill in (default: .claude/skills)
 
 Typical flow:
   1. npx github:jalexray/brain-drive init
@@ -50,6 +55,13 @@ export async function run(args) {
     case 'list-skills':
       listSkills(flags);
       break;
+    case 'new-skill': {
+      // The name is the one argument that is neither a flag nor a flag's value.
+      const rest = args.slice(1);
+      const name = rest.find((arg, i) => !arg.startsWith('--') && !(i > 0 && rest[i - 1].startsWith('--')));
+      newSkill(name, flags);
+      break;
+    }
     case 'help':
     case '--help':
     case '-h':
