@@ -2,7 +2,7 @@
 
 BrainDrive protocol 0.1. Set up on {{DATE}}.
 
-This folder is the working memory of {{COMPANY}}. People and AI agents plan, track and record work here. If you are an agent, read this whole document before you do anything else in the folder, then follow it. If it conflicts with what the person you work for tells you directly, ask them.
+This folder is the working memory of {{COMPANY}}. People and AI agents plan, track and record work here. If you are an agent, read this whole document before you do anything else in the folder, then follow it. To start a session of work, begin with "Check in at the start of a session". To run routines, go straight to "Run routines". If it conflicts with what the person you work for tells you directly, ask them.
 
 ## Map
 
@@ -76,7 +76,7 @@ Any number of people and agents work here at the same time, on different things,
 
 Row 1 of each tab holds the column names. Add new rows directly below the last row, with your tool's append operation if it has one, because others add rows while you work. Find a row by its ID or Title immediately before you write to it, because people may reorder rows. Write only the cells you are changing: if your tool must write a whole range, read the row first and write the other cells back as they were. Agents do not sort or delete rows, and add rows only at the bottom.
 
-The dropdowns guide people but do not stop an agent from writing a wrong value, so use only the values listed here. The date columns hold real dates and times. Write dates as YYYY-MM-DD and times as YYYY-MM-DD HH:MM, always in UTC. Read the time from a clock each time you write one, and do not estimate it. Never write a formula. If text begins with = or +, put an apostrophe in front of it so that it stays text. Write links in their short form, ending at the folder ID or at /edit, with nothing after. Where a cell holds several IDs or links, separate them with commas.
+The dropdowns guide people but do not stop an agent from writing a wrong value, so use only the values listed here. The date columns hold real dates and times. Write dates as YYYY-MM-DD and times as YYYY-MM-DD HH:MM, always in UTC, leaving the seconds off. Read the time from a clock each time you write one, and do not estimate it. Never write a formula. If text begins with = or +, put an apostrophe in front of it so that it stays text. Write links in their short form, ending at the folder ID or at /edit, with nothing after. Where a cell holds several IDs or links, separate them with commas.
 
 **Work Items** has one row per piece of work. Columns: ID, Title, Type, Status, Priority, Project, Goal, Owner, Requested by, Spec, Created, Updated, Blocked by, Notes.
 
@@ -87,7 +87,7 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 - Project is a name from the Projects tab.
 - Goal is the ID of the goal the item serves. Write None when a person has confirmed that it serves no goal. An empty cell means nobody has said.
 - Owner is whoever is doing the work now. It is empty until someone claims the item, and it stays while the item is In Review. A task that a person takes on themselves has their name in Owner from the start, with Status Ready until they begin, so that no agent picks it up.
-- Created is a date. Updated is the time the work last moved, as YYYY-MM-DD HH:MM. Set it to the time now when you change Status or Owner, or record progress in Notes. Leave it alone when you only change Priority or Goal, or note a decision on someone else's item, so that work nobody is doing still shows as stale.
+- Created is a date. Updated is the time the work last moved, as YYYY-MM-DD HH:MM. Set it to the time now when you add the row, change Status or Owner, or record progress in Notes. Leave it alone when you only change Priority or Goal, or note a decision on someone else's item, so that work nobody is doing still shows as stale.
 - Requested by is the person who asked for the work, or the agent that raised it.
 - Spec links to a Spec document when the item needs more than its Notes cell.
 - Notes says where the item stands and what comes next. Whoever picks the item up starts from here. Keep it current: replace what is no longer true. The Activity Log holds the history.
@@ -150,7 +150,7 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 
 1. Add a work item with Type set to Review (look at this and approve it) or Decision (choose between options).
 2. Set Status to Ready, Owner to the person who must act, Requested by to your name, and the Project, Goal and Priority of the work it concerns. If it concerns several pieces of work, use the Project they share, or Company, and leave Goal empty.
-3. In Notes, put the question, the links, and the ID of the work item it concerns.
+3. In Notes, put the question, the links, and the ID of the work item or routine it concerns.
 
 Ask the person you work for. If the matter needs an approver, ask one the Roster lists for it. Do not ask twice: if an open item already asks for the same thing, add to its Notes instead.
 
@@ -196,7 +196,7 @@ This is the chief of staff's job: keeping daily work tied to what the company is
 Check out whenever you stop, hand work over or switch to another project. You do not need to have checked in, and others may still be working.
 
 1. Bring every work item you worked on in this session to its true Status, and set Updated on each one whose work moved. For each one that is not Done, make sure Notes says where it stands. Leave alone the items that another session holds, even under your own name.
-2. Make sure every document you created has a row in the Documents tab.
+2. Make sure every document you created has a row in the Documents tab, apart from Specs, playbooks and what a routine's run produced.
 3. If the Roster has no row with your name, add one.
 4. Add one Activity Log row for each project you worked in, or a single row under Company for work that ran across projects: the time now in When, your name in Actor, the person you work for in For, the Project, Event set to Session, what was done, what was decided and any choice you made without asking in Summary, the ID of every work item, goal and routine the row mentions in Items, links to documents you created in Links, and in Next the first thing the next person or agent should do.
 5. Tell the person you work for what you recorded.
@@ -208,12 +208,12 @@ This is the loop. A scheduler can start an agent with nothing more than its name
 1. Read the Routines tab and the Roster tab. A routine is due when its Status is Active, its Agent is your name or Any, and its Next due is now or earlier.
 2. Do not run a routine that is broken: one with no Playbook, with no Next due when its Cadence is not On demand, with a playbook that is not in a folder inside Routines, or whose Approved by does not begin with the name of a person the Roster lists as an approver. Write "Skipped:" and the reason in Last result, unless it says so already.
 3. Take the due routines one at a time, most overdue first. For each one:
-    1. Claim the run. Write its new Next due, and write "Running", your name and the time to the second in Last result, as in "Running, Claude (for Dana), 2026-12-07 09:02:41". Then read the row again. If Last result is not exactly what you wrote, another run has it, so skip it.
+    1. Claim the run. Write its new Next due, unless its Cadence is On demand, and write "Running", your name and the time to the second in Last result, as in "Running, Claude (for Dana), 2026-12-07 09:02:41". Then read the row again. If Last result is not exactly what you wrote, another run has it, so skip it.
     2. Open its Playbook and follow it.
     3. Before doing anything outside this folder, check Outside actions. None means nothing leaves this folder. After review means prepare items here and act only on the ones a person has marked approved, in the place the playbook names. Allowed means act as the playbook describes.
     4. Produce what the playbook's Output section describes, in the place the row's Output cell links.
     5. Write the time the run finished in Last run, and its outcome in Last result: OK, or Failed and why.
-    6. Add an Activity Log row: the time the run finished in When, your name in Actor, the person you work for in For, the routine's Project, Event set to Routine, what the run found or produced in Summary, the routine's ID and the ID of every work item the row mentions in Items, a link to the file the run produced in Links, and anything the next run or a person should know in Next.
+    6. Add an Activity Log row: the time you wrote in Last run in When, your name in Actor, the person you work for in For, the routine's Project, Event set to Routine, what the run found or produced in Summary, the routine's ID and the ID of every work item and goal the row mentions in Items, a link to the file the run produced in Links, and anything the next run or a person should know in Next.
 4. If a run needs a person and no open item already asks, add a Review or Decision item owned by that person. Create the run's document first, so that the item can link it. The document does not need to name the item.
 5. If nothing is due, stop without writing anything.
 
@@ -221,7 +221,7 @@ Work out the new Next due from the Cadence. Count from the old Next due, keep it
 
 A Last result that still says Running long after its time means that run died. The routine runs again at its next occurrence.
 
-A person may ask for an Active routine to be run now, whatever its Next due. The same steps apply: check that it is not broken, claim it, follow the playbook and record the run. If the routine names an Agent other than you, say so and do not run it. A routine with Cadence On demand has no Next due, and runs only this way.
+A person may ask for an Active routine to be run now, whatever its Next due. The same steps apply: check that it is not broken, claim it, follow the playbook and record the run. If the routine names an Agent other than you, say so and do not run it. A run that comes before the routine's Next due leaves Next due as it is, so the scheduled run still happens. Like a scheduled run, it is not a session: if the run is all you were asked for, skip check-in and check-out, and put any choice you made without asking in the Summary of its Activity Log row. A routine with Cadence On demand has no Next due, and runs only this way.
 
 ### Define a routine
 

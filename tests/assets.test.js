@@ -181,6 +181,8 @@ test('drive-init tells an agent that typed START HERE how to check it is whole',
 test('an On demand routine never gets a Next due', () => {
   // A time in Next due would make the loop run it unasked.
   assert.ok(startHere.includes('and the first Next due unless its Cadence is On demand'));
+  assert.ok(startHere.includes('Write its new Next due, unless its Cadence is On demand,'));
+  assert.ok(startHere.includes("A run that comes before the routine's Next due leaves Next due as it is"));
   assert.ok(startHere.includes('A routine with Cadence On demand has no schedule, so its Next due stays empty.'));
   const routine = readFileSync(join(SKILLS, 'drive-routine', 'SKILL.md'), 'utf-8');
   assert.ok(routine.includes('or leave it empty if the Cadence is `On demand`'));

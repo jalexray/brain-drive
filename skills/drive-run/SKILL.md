@@ -27,7 +27,7 @@ Read the Routines tab and the Roster tab. A routine is due when all of these hol
 - Agent is your name or `Any`.
 - Next due is now or earlier, in UTC. A Next due with no time means 00:00.
 
-If the user named a routine to run now, run that one whatever its Next due, provided it is Active. If it names an Agent other than you, say so and do not run it. A routine with Cadence `On demand` runs only this way, and its Next due stays empty.
+If the user named a routine to run now, run that one whatever its Next due, provided it is Active. If it names an Agent other than you, say so and do not run it. A run that comes before the routine's Next due leaves Next due as it is, so the scheduled run still happens. If that run is all the user asked for, it needs no check-in and no check-out: put any choice you made without asking in the Summary of its Activity Log row. A routine with Cadence `On demand` runs only this way, and its Next due stays empty.
 
 If nothing is due, stop. Write nothing to the Tracker, and say in one line that nothing was due.
 
@@ -49,7 +49,7 @@ Take them one at a time, most overdue first.
 
 Before any work:
 
-1. Write the routine's new Next due.
+1. Write the routine's new Next due. An `On demand` routine has none: leave the cell empty.
 2. Write `Running`, your name and the time to the second in Last result, as in "Running, Claude (for Dana), 2026-12-07 09:02:41". The seconds keep two runs under the same name apart. Read the time from a clock each time you write one. Do not estimate it.
 3. Read the row again. If Last result is not exactly what you wrote, another run has the routine. Skip it.
 
@@ -94,7 +94,7 @@ A report describes the Tracker at the moment you read it, so say that time in th
 ### f. Record the run
 
 1. In the Routines row, write the time the run finished in Last run, and replace the Running note in Last result with `OK`, or `Failed:` and a short reason.
-2. Add an Activity Log row: the time the run finished, your name, the person you work for, the routine's Project, Event `Routine`, what the run found or produced in Summary, the routine's ID and the ID of every work item the row mentions in Items, a link to the file the run produced in Links, and anything the next run or a person should know in Next.
+2. Add an Activity Log row: the time you wrote in Last run, your name, the person you work for, the routine's Project, Event `Routine`, what the run found or produced in Summary, the routine's ID and the ID of every work item and goal the row mentions in Items, a link to the file the run produced in Links, and anything the next run or a person should know in Next.
 3. If the run needs a person to act and no open work item already asks for it, add a work item of Type `Review` or `Decision`, owned by that person, as START HERE's "Ask a person" procedure describes. Create the run's document first, so that the item can link it. Then read the Work Items tab again: if another row took the same ID in the meantime, the row further down the sheet takes the next free number.
 
 If a run fails partway, still record it. Leave Next due where the claim put it, so a broken routine does not retry in a tight loop.

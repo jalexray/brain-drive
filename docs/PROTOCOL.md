@@ -110,6 +110,8 @@ Approval is recorded in the Tracker by a person listed in the Roster, or by that
 
 **An On demand routine has no Next due, ever.** The loop runs whatever has a Next due in the past, so a time written there when the routine is switched on would make the loop run it unasked. The run-now rule is the only way in: a person asks an agent for the routine by name. The first live test found both places that described switching a routine on telling the agent to write a first run time, with no exception.
 
+**A run that a person asks for is still just a run.** It follows the steps of a scheduled run and is not a session, so it needs no check-in and no Session row: the Routine row is its record. Asked for before its Next due, it leaves Next due alone, and the scheduled run still happens. In the live test an agent that had only the START HERE link ran an On demand routine another agent had defined minutes earlier. It checked in and out around the run because the text exempted only scheduled runs, which cost a dozen reads and a second log row that pointed at the first.
+
 **A project's lead is in the Roster.** Adding a project makes its lead the owner of a Review item, and only the Roster says whether that person is inside the company and whether they may approve. So adding a project adds the lead to the Roster when they are missing. A lead who is not an approver completes the Brief and passes it to one.
 
 **One prompt drives every loop.** A scheduler needs only the agent's name, the START HERE link and "run the routines that are due". What runs is decided in Drive. An agent started without being told who it works for works for the Roster's Owner.

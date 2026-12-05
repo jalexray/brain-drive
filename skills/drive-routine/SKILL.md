@@ -68,7 +68,9 @@ Without the folder beside this file, fetch a starter from `https://raw.githubuse
    - **Output**: what to produce, where, and the naming pattern, such as "Market scan YYYY-MM-DD" in the routine's folder.
    - **Limits**: what the run must not do. Restate the Outside actions setting in plain words.
    - **Done when**: how the agent can tell the run succeeded.
-   - **For an On demand routine**, also say what the person should tell the agent when asking, such as a period or a subject, what a run assumes when they do not, and what a second run for the same period does.
+   - **For an On demand routine**, also say what the person should tell the agent when asking, such as a period or a subject, what a run assumes when they do not, and what a second run for the same period does. Write for whoever asks. It may not be the person who defined the routine.
+   - **For a report on a period**, such as a month, remember that the Tracker shows today's state, not the state when the period ended. Say which of the two the report gives, and where the things that happened after the period go.
+   - **Limits an agent can check**: give lengths in words or sentences, not in lines or pages. Repeat in Done when everything the run must check before it ends, because that is the list an agent goes through last.
 4. Do any setup the routine needs, such as creating a sheet its runs will fill. Put it in the routine's folder and link it from the playbook's Inputs or Output.
 
 Good playbooks are short: the starters run to about 450 words. If a step needs judgment, say what to weigh, and say what to do when the agent is unsure: usually, stop and open a Review work item.

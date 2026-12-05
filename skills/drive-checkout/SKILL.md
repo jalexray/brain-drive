@@ -46,7 +46,7 @@ Work that had no item needs none added now: the Activity Log row records it. Add
 
 ## 4. Register documents
 
-Every memo, plan, decision, brief or report you created needs a row in the Documents tab: Title, Type, Project, Status `Draft`, Owner, two empty approval cells, Link, today's date, and a one-sentence Summary. Specs are linked from their work item and are not listed here.
+Every memo, plan, decision, brief or report you created needs a row in the Documents tab: Title, Type, Project, Status `Draft`, Owner, two empty approval cells, Link, today's date, and a one-sentence Summary. Specs, playbooks and what a routine's run produced are not listed here: a Spec is linked from its work item, a playbook from its Routines row, and a run's output from its Activity Log row.
 
 If the user made a decision worth keeping, offer to write it up as a Decision document from the template. It starts as Draft, and you add a Review item for an approver. Do not mark it Approved yourself.
 
