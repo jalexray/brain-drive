@@ -88,6 +88,18 @@ Approval is recorded in the Tracker by a person listed in the Roster, or by that
 
 **An ID is confirmed by reading back.** Two agents that append at the same moment can take the same ID. Whoever adds a row reads the tab again before using the ID elsewhere, and the row further down the sheet is renumbered by whoever notices.
 
+**Updated means the work moved.** The Updated cell changes with Status, Owner or recorded progress, and not with a change of Priority or Goal or a note about a decision. Reviews find stale work by this cell. In a live test, a chief of staff session raised the priority of an item nobody had touched for thirteen days, stamped Updated as it had been told to, and so hid the item from the next review.
+
+**A person's own task carries their name.** Requests to a person are Review and Decision items. A task the person takes on themselves is an ordinary item, Ready, with their name in Owner from the start, so that no agent claims it. Ready items that a person owns count as stale after seven days, which is how "I'll follow up myself" gets followed up.
+
+**None is an answer.** An empty Goal cell means nobody has said which goal an item serves. "None" means a person confirmed that it serves no goal, so reviews stop asking.
+
+**Not started is a reading.** A goal with no work in motion yet is not At risk. Progress takes one of four words, then the current value of the Measure when anything records it.
+
+**The chief of staff answers first.** A request such as "pull the goals out of this memo, line up our work and tell me what to focus on" spans several jobs. The skill gives one message with the brief, the goals it found and its proposed changes, and applies what the person agrees to. The first live test took five rounds of questions before it answered.
+
+**START HERE is replaced, not edited.** An upgrade writes the new START HERE beside the old one, locks it, and leaves one line at the top of the old one that points to it. Links stored in repositories, schedulers and agents' memories keep working, because whoever opens the old document is sent on.
+
 **One request per question.** Before raising a Review or Decision, an agent checks that no open item already asks for the same thing. Without that, a daily routine would open a new request every day until the person answered.
 
 **One prompt drives every loop.** A scheduler needs only the agent's name, the START HERE link and "run the routines that are due". What runs is decided in Drive. An agent started without being told who it works for works for the Roster's Owner.

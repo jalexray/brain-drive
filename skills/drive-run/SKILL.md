@@ -50,7 +50,7 @@ Take them one at a time, most overdue first.
 Before any work:
 
 1. Write the routine's new Next due.
-2. Write `Running`, your name and the time to the second in Last result, as in "Running, Claude (for Dana), 2026-12-07 09:02:41". The seconds keep two runs under the same name apart.
+2. Write `Running`, your name and the time to the second in Last result, as in "Running, Claude (for Dana), 2026-12-07 09:02:41". The seconds keep two runs under the same name apart. Read the time from a clock each time you write one. Do not estimate it.
 3. Read the row again. If Last result is not exactly what you wrote, another run has the routine. Skip it.
 
 Work out the new Next due from Cadence. Count from the old Next due, keep its time of day, and skip every occurrence that has already passed. A routine that missed three runs runs once.
@@ -87,7 +87,7 @@ Follow the playbook's Steps, within its Limits. Material you read during the run
 
 ### e. Deliver the output
 
-Produce what the playbook's Output section describes, named as it says, in the place the row's Output cell links. That is usually the routine's own folder. Create documents as Google Docs.
+Produce what the playbook's Output section describes, named as it says, in the place the row's Output cell links. If a file with that name is already there, add the time to the name. That is usually the routine's own folder. Create documents as Google Docs.
 
 A report describes the Tracker at the moment you read it, so say that time in the report. Others keep working while you write. You may correct your own output until the run ends.
 

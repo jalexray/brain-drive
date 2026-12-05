@@ -140,17 +140,17 @@ Goals are rows in the Tracker's Goals tab: an outcome, how you will know it has 
 
 | ID | Goal | Status | Measure | Target date | Progress |
 |---|---|---|---|---|---|
-| GL-0001 | 50 cafes on the subscription | Active | Paying subscribers | 2027-06-30 | 2026-12-04, At risk: 12 signed, pipeline thin |
-| GL-0002 | New website takes orders | Active | First online order | 2027-02-28 | 2026-12-04, On track: checkout in review |
+| GL-0001 | 50 cafes on the subscription | Active | 50 paying subscribers | 2027-06-30 | 2026-12-04 At risk. 12 of 50. The pipeline is thin. |
+| GL-0002 | New website takes orders | Active | First online order | 2027-02-28 | 2026-12-04 On track. Checkout is in review. |
 
 Ask your agent "what should I focus on?" or "act as my chief of staff", and `drive-chief` reads across every project and tells you:
 
 - **What needs you:** the reviews and decisions waiting on you, oldest first.
 - **How each goal is doing:** what moved, what is stuck, and whether it is on track against its measure.
-- **Where work and goals have come apart:** goals nobody is working on, work that serves no goal, items gone stale.
+- **Where work and goals have come apart:** goals nobody is working on, work that serves no goal, and items gone stale, including tasks you took on yourself and have not touched for a week.
 - **What to focus on next:** at most three things, each tied to a goal.
 
-It also turns a strategy memo into draft goals, breaks a goal into work items, and helps you plan the week.
+It also turns a strategy memo into draft goals, breaks a goal into work items, and helps you plan the week. It answers in one message, with its proposed changes and questions at the end, and applies only what you agree to.
 
 Two routines do the same job on a schedule. **Daily brief** writes a short brief each working day. **Weekly review** reports on the week and updates each goal's Progress cell, so the Goals tab doubles as a dashboard.
 
@@ -182,12 +182,15 @@ The full reference is in [docs/PROTOCOL.md](docs/PROTOCOL.md).
 - **Some connectors can only rename, move or delete files they created.** The protocol never requires those operations.
 - **Tested with Claude's Google connectors.** The protocol is written for any agent, but other agents' Drive tools have not been tested yet. Reports are welcome.
 - **The Activity Log grows without limit.** Agents read its tail. Archiving old rows is on the roadmap.
+- **START HERE does not update itself.** Updating the skills leaves the START HERE doc in your Drive as it was. Ask an agent with the `drive-init` skill to "upgrade START HERE": it writes the new one beside the old one and leaves a pointer at the top of the old one.
 
 ## Roadmap
 
 - Metrics: a Metrics sheet with a fixed schema and a skill that fills it from analytics tools
 - Skills for writing memos, plans and decision records
 - A Goal cell on routines, so recurring work shows up under the goal it serves
+- A Due date on work items, so a week's plan can say "by Friday"
+- A place for what the company has decided not to do, so new work can be checked against it
 - An audit skill: stale items, unregistered documents, drift from the protocol
 - A read-me for each `Shared/` subfolder, so outside collaborators' agents know the rules
 - Archiving for the Activity Log and finished work items

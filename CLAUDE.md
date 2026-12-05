@@ -61,6 +61,9 @@ tests/                         node:test suites
 - Requests to people are Review or Decision work items, Ready and owned by the person. Agents pick up only Ready items with no Owner.
 - Claims (work items, routine runs) are write, then read back. Sheets cannot lock a row, so keep claim steps short and never add a rule that depends on a claim being exclusive.
 - Guidance text in templates sits in square brackets. START HERE tells agents bracketed text is not content.
+- Updated on a work item says when the work last moved (Status, Owner or recorded progress). Reviews find stale work by it, so a change of Priority or Goal must not stamp it.
+- What counts as stale, waiting on a person, or serving no goal is defined once, in START HERE's "Review the work against the goals" procedure. Playbooks and skills point there.
+- START HERE is replaced, not edited: the upgrade procedure in drive-init writes a new doc and leaves a pointer at the top of the old one.
 
 ## Changing the protocol
 

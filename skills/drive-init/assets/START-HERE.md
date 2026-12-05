@@ -52,7 +52,7 @@ When you need an answer from the person you work for and nobody is present, add 
 
 Approved documents state the company's position. Drafts are proposals: read them for context, and act on one only when the person you work for says so.
 
-Approvers are the people the Roster lists under Approves. An agent never approves anything on its own judgment. An approver may tell their own agent to record an approval for them: marking a document Approved, or making a routine or a goal Active. The agent then writes the approver's name and its own in Approved by, as in "Dana, recorded by Claude Code (for Dana)", and adds an Activity Log row with Event set to Approval.
+Approvers are the people the Roster lists under Approves. An agent never approves anything on its own judgment. An approver may tell their own agent to record an approval for them: marking a document Approved, or making a routine or a goal Active. The agent then writes the approver's name and its own in Approved by, as in "Dana, recorded by Claude Code (for Dana)", and adds an Activity Log row with Event set to Approval. An approver who is present can approve on the spot, and then no Review item is needed.
 
 ### Nothing is deleted, renamed or moved
 
@@ -76,7 +76,7 @@ Any number of people and agents work here at the same time, on different things,
 
 Row 1 of each tab holds the column names. Add new rows directly below the last row, with your tool's append operation if it has one, because others add rows while you work. Find a row by its ID or Title immediately before you write to it, because people may reorder rows. Write only the cells you are changing: if your tool must write a whole range, read the row first and write the other cells back as they were. Agents do not sort or delete rows, and add rows only at the bottom.
 
-The dropdowns guide people but do not stop an agent from writing a wrong value, so use only the values listed here. The date columns hold real dates and times. Write dates as YYYY-MM-DD and times as YYYY-MM-DD HH:MM, always in UTC. Never write a formula. If text begins with = or +, put an apostrophe in front of it so that it stays text. Write links in their short form, ending at the folder ID or at /edit, with nothing after. Where a cell holds several IDs or links, separate them with commas.
+The dropdowns guide people but do not stop an agent from writing a wrong value, so use only the values listed here. The date columns hold real dates and times. Write dates as YYYY-MM-DD and times as YYYY-MM-DD HH:MM, always in UTC. Read the time from a clock each time you write one, and do not estimate it. Never write a formula. If text begins with = or +, put an apostrophe in front of it so that it stays text. Write links in their short form, ending at the folder ID or at /edit, with nothing after. Where a cell holds several IDs or links, separate them with commas.
 
 **Work Items** has one row per piece of work. Columns: ID, Title, Type, Status, Priority, Project, Goal, Owner, Requested by, Spec, Created, Updated, Blocked by, Notes.
 
@@ -85,25 +85,25 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 - Status is one of Backlog, Ready, In Progress, Blocked, In Review, Done, Dropped. Backlog is work nobody has agreed to do yet, and a person decides when it becomes Ready. Ready is agreed and waiting to be started. In Review is waiting on a person, as when a spec or a result must be looked at before work goes on. An open item is one that is neither Done nor Dropped.
 - Priority is P0 (stop other work), P1, P2 or P3. Use P2 when nobody has set one.
 - Project is a name from the Projects tab.
-- Goal is the ID of the goal the item serves. Leave it empty when the item serves none.
-- Owner is whoever is doing the work now. It is empty until someone claims the item, and it stays while the item is In Review.
-- Created is a date. Updated is the time of the last change, as YYYY-MM-DD HH:MM.
+- Goal is the ID of the goal the item serves. Write None when a person has confirmed that it serves no goal. An empty cell means nobody has said.
+- Owner is whoever is doing the work now. It is empty until someone claims the item, and it stays while the item is In Review. A task that a person takes on themselves has their name in Owner from the start, with Status Ready until they begin, so that no agent picks it up.
+- Created is a date. Updated is the time the work last moved, as YYYY-MM-DD HH:MM. Set it when you change Status or Owner, or record progress in Notes. Leave it alone when you only change Priority or Goal, or note a decision on someone else's item, so that work nobody is doing still shows as stale.
 - Requested by is the person who asked for the work, or the agent that raised it.
 - Spec links to a Spec document when the item needs more than its Notes cell.
 - Notes says where the item stands and what comes next. Whoever picks the item up starts from here.
 
 **Goals** has one row per outcome the company or a project is working toward. Columns: ID, Goal, Status, Owner, Project, Measure, Target date, Progress, Source, Approved by.
 
-- ID is GL- and a four-digit number.
+- ID is GL- and a four-digit number, numbered the way work items are.
 - Status is one of Draft, Active, Achieved, Dropped. Only Active goals steer work.
 - Project is a name from the Projects tab. A company-wide goal uses Company.
-- Measure says how anyone can tell the goal has been reached.
-- Progress is the latest reading: the date, then On track, At risk or Off track, then one sentence, as in "2026-12-05 At risk. Outreach has stopped at 12 of 30 emails." On track means the work in motion is enough to reach the Measure by the Target date. At risk means it may not be. Off track means it will not be without a change of plan.
+- Measure says how anyone can tell the goal has been reached, with the number to reach if there is one, as in "20 clinics with a paid subscription".
+- Progress is the latest reading: the date, then Not started, On track, At risk or Off track, then the current value of the Measure if anything records it, then one short sentence, as in "2026-12-05 At risk. 0 of 20. Outreach has stopped at 12 of 30 emails." Not started means no work is in motion yet. On track means the work in motion is enough to reach the Measure by the Target date. At risk means it may not be. Off track means it will not be without a change of plan.
 - Source links the document that explains the goal.
 
 **Routines** has one row per recurring task. Columns: ID, Routine, Status, Agent, Cadence, Next due, Last run, Last result, Outside actions, Playbook, Output, Project, Approved by.
 
-- ID is RT- and a four-digit number.
+- ID is RT- and a four-digit number, numbered the way work items are.
 - Status is one of Draft, Active, Paused, Retired.
 - Agent is the exact name of the agent that runs it, or Any.
 - Cadence is plain words: Daily, Weekdays, Weekly on Monday, Every 2 weeks on Friday, Monthly on the 1st, Every 4 hours, On demand.
@@ -118,7 +118,7 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 - Summary is one sentence that lets a reader decide whether to open the document.
 - Specs are not listed here. A Spec is linked from its work item. What a routine's runs produce is linked from the Activity Log, and is listed here only if its playbook says so.
 
-**Activity Log** records what happened, newest at the bottom. Columns: When, Actor, For, Project, Event, Summary, Items, Links, Next.
+**Activity Log** records what happened, in the order the rows were added. Columns: When, Actor, For, Project, Event, Summary, Items, Links, Next.
 
 - Event is one of Session, Routine, Decision, Approval, Proposal, Setup, Note.
 - The log grows without limit. Read the When column alone to find the last row, then read only the last rows.
@@ -154,7 +154,7 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 
 Ask the person you work for. If the matter needs an approver, ask one the Roster lists for it. Do not ask twice: if an open item already asks for the same thing, add to its Notes instead.
 
-When the person has answered, they or their agent write the answer in the request's Notes and set it to Done. They also move on the item it concerned: to Done if nothing remains, or to Ready with Owner cleared if work remains, so that anyone can pick it up.
+When the person has answered, they or their agent write the answer in the request's Notes and set it to Done. If the item it concerned was waiting only on that answer, they also move it on: to Done if nothing remains, or to Ready with Owner cleared if work remains, so that anyone can pick it up. An item that someone holds In Progress stays as it is: its Notes name the request, and the request now holds the answer.
 
 ### Create a memo, plan, decision or brief
 
@@ -172,7 +172,7 @@ When the person has answered, they or their agent write the answer in the reques
 
 ### Set a goal
 
-1. When a person states a goal, or asks for goals to be drawn from a strategy document, add one row per goal to the Goals tab with Status Draft. Write an outcome, not an activity, with its Measure, and its Target date if there is one. Link the document it comes from in Source.
+1. When a person states a goal, or asks for goals to be drawn from a strategy document, add one row per goal to the Goals tab with Status Draft. Write an outcome, not an activity, with its Measure, and its Target date if there is one. Link the document it comes from in Source. Where the tab already has the goal, do not add it again.
 2. An approver makes it Active by setting Status and Approved by.
 3. Put the goal's ID in the Goal cell of each work item that serves it.
 
@@ -181,11 +181,11 @@ When the person has answered, they or their agent write the answer in the reques
 This is the chief of staff's job: keeping daily work tied to what the company is trying to achieve. Do it when a person asks what to focus on or asks for a brief, and when a routine's playbook calls for it.
 
 1. Read the Goals, Work Items, Routines and Documents tabs, and the Activity Log rows since the last review, or from the last seven days if there has been none.
-2. For each Active goal, find the work items that carry its ID: what was finished, what is moving and what is stuck. Judge it On track, At risk or Off track against its Measure and Target date. Take the current value of the Measure from the Tracker or the Metrics folder. If nothing records it, say so, and judge from the work. If the goal has no Measure, say so instead of judging.
+2. For each Active goal, find the work items that carry its ID: what was finished, what is moving and what is stuck. Judge it Not started, On track, At risk or Off track against its Measure and Target date. Take the current value of the Measure from the Tracker or the Metrics folder. If nothing records it, say so, and judge from the work. If the goal has no Measure, say so instead of judging.
 3. Find the gaps:
     - Goals with nothing in motion: Active goals with no work item In Progress or Ready.
     - Work that serves no goal: open items with an empty Goal cell that are In Progress, P0 or P1. Leave out Review and Decision items.
-    - Stale work: items In Progress, Blocked or In Review that nobody has updated for seven days or more.
+    - Stale work: items In Progress, Blocked or In Review, and Ready items that a person owns, whose Updated is seven days old or more. Leave out Review and Decision items, which come next.
     - Waiting on people: Review and Decision items that are still open, oldest Created first.
     - Routines whose last run failed or was skipped, and Active routines whose Next due passed more than a day ago. Leave out a routine you are running now.
 4. Report: first what needs a person, then each goal, then the gaps, then at most three things to focus on next, each tied to a goal. Say when you read the Tracker. The report describes that moment, and others go on working while you write.
@@ -195,10 +195,10 @@ This is the chief of staff's job: keeping daily work tied to what the company is
 
 Check out whenever you stop, hand work over or switch to another project. You do not need to have checked in, and others may still be working.
 
-1. Bring every work item you worked on in this session to its true Status, and set Updated on each row you change. For each one that is not Done, make sure Notes says where it stands. Leave alone the items that another session holds, even under your own name.
+1. Bring every work item you worked on in this session to its true Status, and set Updated on each one whose work moved. For each one that is not Done, make sure Notes says where it stands. Leave alone the items that another session holds, even under your own name.
 2. Make sure every document you created has a row in the Documents tab.
 3. If the Roster has no row with your name, add one.
-4. Add one Activity Log row for each project you worked in: the time now in When, your name in Actor, the person you work for in For, the Project, Event set to Session, what was done, what was decided and any choice you made without asking in Summary, the ID of every work item the row mentions in Items, links to documents you created in Links, and in Next the first thing the next person or agent should do.
+4. Add one Activity Log row for each project you worked in: the time now in When, your name in Actor, the person you work for in For, the Project, Event set to Session, what was done, what was decided and any choice you made without asking in Summary, the ID of every work item, goal and routine the row mentions in Items, links to documents you created in Links, and in Next the first thing the next person or agent should do.
 5. Tell the person you work for what you recorded.
 
 ### Run routines
@@ -228,6 +228,8 @@ A person may ask for an Active routine to be run now, whatever its Next due. The
 1. When a person asks for a recurring task, create a folder for it under Routines and write its playbook there from the Routine Playbook template.
 2. Add a row to the Routines tab with Status Draft, the Agent that will run it, its Cadence, Outside actions set to None unless the person says otherwise, the Playbook link, and the routine's folder as Output unless the playbook names another place.
 3. An approver makes it Active by setting Status, Approved by and the first Next due.
+
+Recurring work that a person does can be a routine too: its playbook has each run add a work item for that person.
 
 ### Add a project
 

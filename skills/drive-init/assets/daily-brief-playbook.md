@@ -24,7 +24,7 @@ The Tracker: the Goals, Work Items, Routines, Documents and Activity Log tabs, a
 
 ## Output
 
-A new Google Doc in this routine's folder named "Daily brief YYYY-MM-DD", using the date of the run. Under the title, put one line that gives the routine's ID, your name and the time you read the Tracker.
+A new Google Doc in this routine's folder named "Daily brief YYYY-MM-DD", using the date of the run. If a document with that name is already there, add the time, as in "Daily brief 2026-12-07 14:05". Under the title, put one line that gives the routine's ID, your name and the time you read the Tracker.
 
 Use these headings: Needs you, Waiting on others, Goals, Gaps, Focus today. Needs you holds what is waiting on {{OWNER}}. Leave out a heading that has nothing to report. Keep the brief under 300 words, not counting the title and the line under it. If nothing has changed since the previous brief, say so in one line and repeat only what is still waiting on a person.
 

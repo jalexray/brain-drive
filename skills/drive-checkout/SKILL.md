@@ -31,7 +31,7 @@ If you worked in a code repository, include the branch, the commits and any open
 
 ## 3. Check the work items
 
-Read the Work Items tab fresh. For each item you worked on in this session, find its row by ID and compare it with the truth. Write only what is wrong, and set Updated to the time now on each row you change:
+Read the Work Items tab fresh. For each item you worked on in this session, find its row by ID and compare it with the truth. Write only what is wrong, and set Updated to the time now on each row whose work moved: a new Status or Owner, or progress recorded in Notes. A change of Priority or Goal alone leaves Updated as it is.
 
 - `Done` if it is finished and checked.
 - `In Review` if a person must look. Make sure a Review item exists for that person, as START HERE's "Ask a person" procedure describes.
@@ -60,13 +60,13 @@ Add one row directly below the last row. If you worked in more than one project,
 
 | Column | Value |
 |---|---|
-| When | The time now, YYYY-MM-DD HH:MM in UTC |
+| When | The time now, YYYY-MM-DD HH:MM in UTC, read from a clock |
 | Actor | Your name |
 | For | The person you work for |
 | Project | The project |
 | Event | `Session` |
-| Summary | Two or three sentences: what was done, what was decided, and any choice you made without asking |
-| Items | The ID of every work item the row mentions, including those named in Next, separated by commas |
+| Summary | What was done, what was decided, and any choice you made without asking. Two or three sentences for most sessions; a session that made many decisions needs more |
+| Items | The ID of every work item, goal and routine the row mentions, including those named in Next, separated by commas |
 | Links | Documents you created, the branch or pull request, separated by commas |
 | Next | The first thing the next person or agent should do, specific enough to act on. Name work items by ID |
 

@@ -29,9 +29,9 @@ Read the tab and show the items that matter: for the project, In Progress, Block
 2. Add one row directly below the last row with: ID, Title, Type, Status, Priority, Project, Goal, Owner, Requested by, Spec, Created, Updated, Blocked by, Notes.
    - Status is `Backlog` unless the user wants it worked on now (`Ready`, or `In Progress` if you are claiming it).
    - Priority is what the user says. If nobody has set one, use `P2` and say that you did.
-   - Goal is the ID of the goal the item serves, from the Goals tab. Leave it empty when the item serves none. Do not invent a goal to fill the cell.
-   - Requested by is the person who asked, or your name if you raised the item yourself. Owner stays empty until someone claims it.
-   - Created is today's date. Updated is the time now, as YYYY-MM-DD HH:MM in UTC.
+   - Goal is the ID of the goal the item serves, from the Goals tab. Write `None` when the user confirms that it serves no goal. Leave it empty when nobody has said. Do not invent a goal to fill the cell.
+   - Requested by is the person who asked, or your name if you raised the item yourself. Owner stays empty until someone claims it. One exception: a task the user takes on themselves is `Ready` with their name in Owner from the start, so that no agent picks it up.
+   - Created is today's date. Updated is the time now, as YYYY-MM-DD HH:MM in UTC. Read the time from a clock. Do not estimate it.
    - Notes holds a sentence or two. Anything longer goes in a Spec.
 3. Read the ID column again before you use the ID anywhere else. If your ID now appears twice, another agent added a row at the same moment. The row further down the sheet changes: give it the next free number, whether it is yours or theirs, and say so in your Activity Log row.
 
@@ -61,7 +61,9 @@ The check in step 3 catches most collisions, not all: two claims written in the 
 
 ### Update
 
-Find the row by ID and write only the cells that change, plus Updated.
+Find the row by ID and write only the cells that change.
+
+Updated says when the work last moved. Set it when you change Status or Owner, or record progress in Notes. Leave it alone when you only change Priority or Goal, or note a decision on someone else's item. Reviews find stale work by this cell, so touching it without doing the work hides the item.
 
 Whenever you stop work on an item that is not Done, write where it stands in Notes. Whoever picks it up next may never see your session or your log row. They start from the row.
 

@@ -223,6 +223,20 @@ Do this when the user wants a code repository's agents to find the BrainDrive.
 2. If the repository has no BrainDrive section in `CLAUDE.md` or `AGENTS.md`, tell the user that `npx github:jalexray/brain-drive init` adds one, along with these skills. Do not edit those files yourself unless asked.
 3. If the project's row in the Projects tab has no entry under Repos and the user is an approver, add the repository URL there.
 
+## Upgrade START HERE
+
+START HERE in Drive does not change when the skills are updated. To bring a BrainDrive up to the START HERE this skill ships, when the user asks:
+
+1. Read the current START HERE and take every link from its Map. Check that the Tracker has the tabs and columns the new START HERE names. If a tab or column is missing, stop and tell the user what would have to be added. Do not restructure a Tracker that is in use without their say.
+2. Create the new document as in step 6 of setup, with the same title and the same links, and with the original set-up date. Put it in the same folder.
+3. Check it as in step 9: read it back, and confirm that no `{{` remains and every link in the Map opens.
+4. Lock the new document.
+5. Unlock the old one. At its very top add one line: "REPLACED on <date>. Do not follow this document. The current START HERE is at <link>." Change its title to begin "Replaced <date> -", so that a search for titles beginning "START HERE" finds only the new one. Lock it again.
+6. Add an Activity Log row with Event `Note` that says START HERE was replaced, on whose instruction, with the new link.
+7. Tell the user the new link, and where the old one is still written: `brain-drive.yaml` in each connected repository (`npx github:jalexray/brain-drive link --start-here <link>`), the prompt of any scheduled loop, and any agent's instructions or memory. Agents that still open the old link meet the line at its top and follow it.
+
+The playbooks of the starter routines are documents a person owns once the routines are Active. Do not replace them as part of an upgrade. If the shipped playbooks have changed, say so, and offer the change through START HERE's "Propose a change" procedure.
+
 ## Tool notes for Claude's Google connectors
 
 Creating things:

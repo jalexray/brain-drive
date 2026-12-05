@@ -239,3 +239,27 @@ test('the run claim and the review definitions are worded once and repeated exac
     assert.ok(/under \d+ words/.test(text), `${playbook} gives a length that can be checked`);
   }
 });
+
+test('findings from the chief of staff test stay fixed', () => {
+  const read = (name) => readFileSync(join(SKILLS, name, 'SKILL.md'), 'utf-8');
+  const chief = read('drive-chief');
+  // Updated marks when the work moved, so reviews can find stale work.
+  assert.ok(startHere.includes('Updated is the time the work last moved'));
+  for (const name of ['drive-work', 'drive-checkout', 'drive-chief']) {
+    const text = read(name);
+    assert.ok(!text.includes('plus Updated'), `${name} does not stamp Updated on every change`);
+    assert.ok(!text.includes('set Updated to the time now on each row you change'), `${name} does not stamp Updated on every change`);
+  }
+  // Four progress words, the same everywhere.
+  assert.ok(startHere.includes('Not started, On track, At risk or Off track'));
+  assert.ok(chief.includes('<Not started | On track | At risk | Off track>'));
+  // A confirmed "serves no goal" is written down.
+  assert.ok(startHere.includes('Write None when a person has confirmed that it serves no goal'));
+  assert.ok(chief.includes('`None`'));
+  // The session agents sign with their own product, not the routine runner's name.
+  for (const name of ['drive-chief', 'drive-routine']) {
+    assert.ok(read(name).includes('Know your name: your product, then the person you work for, as in "Claude Code (for Dana)"'), name);
+  }
+  assert.ok(chief.includes('### Answer first'));
+  assert.ok(read('drive-init').includes('## Upgrade START HERE'));
+});
