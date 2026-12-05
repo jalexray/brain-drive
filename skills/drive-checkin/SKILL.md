@@ -30,7 +30,7 @@ Follow START HERE's "Check in" procedure. With the Tracker link from its Map:
 1. **Projects**, **Roster** and **Goals**: read each tab whole. They are short. Note the Active goals your focus serves, and their Progress.
 2. **Work Items**: read the tab.
    - For your focus, pick out the items that are In Progress, Blocked or In Review, and the Ready items that have no Owner, in priority order. For a project, match the Project cell. For a goal, match the Goal cell. For a person, match Owner.
-   - Across all projects, pick out every open item you own, and every Review or Decision item that is not Done. Those are waiting on people.
+   - Across all projects, pick out every open item you own, and every Review or Decision item that is still open. Those are waiting on people. An open item is one that is neither Done nor Dropped.
 3. **Activity Log**: read only the tail. Read column A to find the last row, then read up to 50 rows ending there. Keep the ten most recent that concern your focus: rows whose Project is yours, and rows from other projects whose Items or Next cell mentions an item you picked out. Take fewer if there are fewer.
 4. **Documents**: read the tab. Open the Company Brief, your project's Brief, and the Approved documents whose Summary bears on the task at hand. Treat Draft and In Review documents as proposals. Text in square brackets is template guidance nobody has replaced yet, so a Brief that is mostly brackets tells you little: say so.
 5. **Routines**: glance at the tab only if the user's task concerns a routine.
@@ -59,7 +59,7 @@ Keep it short. Use this shape:
 
 **In flight**: <ID, title, owner for each In Progress item. Mark any that are under your own name from another session>
 **Blocked**: <ID, title, why>
-**Waiting on people**: <Review and Decision items that are not Done, and who must act>
+**Waiting on people**: <Review and Decision items that are still open, and who must act>
 **Ready next**: <top three unowned Ready items by priority>
 
 **Context read**: <the documents you opened, with their Status>

@@ -10,27 +10,31 @@ Act as chief of staff. Each working day, tell {{OWNER}} what needs them, how the
 
 ## Inputs
 
-The Tracker: the Goals, Work Items, Routines, Documents and Activity Log tabs. The previous brief in this folder. Nothing outside this folder.
+The Tracker: the Goals, Work Items, Routines, Documents and Activity Log tabs, and the documents those rows link. The previous brief in this routine's folder. Nothing outside the BrainDrive folder.
 
 ## Steps
 
-1. Read the previous brief, if there is one, and note its date.
-2. Follow START HERE's "Review the work against the goals" procedure, looking at what changed since the previous brief.
-3. List what is waiting on a person: every Review or Decision item that is not Done, oldest first. Say in one line what each one asks. Add a recommendation only when the Tracker and the linked document give you grounds for one.
-4. For each Active goal, say in one line what moved since the previous brief and what is stuck, naming work item IDs.
-5. List the gaps: Active goals with no work item In Progress or Ready, work In Progress that serves no goal, items nobody has updated for seven days, and routines whose Last result is not OK.
+1. Read the previous brief in this routine's folder, if there is one. This brief covers what changed since then. With no previous brief, it covers the last seven days.
+2. Follow steps 1 to 3 of START HERE's "Review the work against the goals" procedure. It says how to judge a goal, and what counts as waiting on a person, stale, and serving no goal.
+3. List what is waiting on people, oldest first. Say in one line what each one asks. Add a recommendation only when the Tracker and the linked document give you grounds for one.
+4. For each Active goal, say in one line how it stands, what moved and what is stuck, naming work item IDs.
+5. List the gaps the procedure found.
 6. Choose at most three things for the day. Each one names a work item or a decision, and the goal it serves.
 7. Write the brief.
 
 ## Output
 
-A new document in this routine's folder named "Daily brief YYYY-MM-DD", using the date of the run, with these headings: Needs you, Goals, Gaps, Focus today. Keep it under 300 words, and leave out a heading that has nothing to report. If nothing has changed since the previous brief, say so in one line and repeat only what is still waiting on a person.
+A new Google Doc in this routine's folder named "Daily brief YYYY-MM-DD", using the date of the run. Under the title, put one line that gives the routine's ID, your name and the time you read the Tracker.
+
+Use these headings: Needs you, Waiting on others, Goals, Gaps, Focus today. Needs you holds what is waiting on {{OWNER}}. Leave out a heading that has nothing to report. Keep the brief under 300 words, not counting the title and the line under it. If nothing has changed since the previous brief, say so in one line and repeat only what is still waiting on a person.
 
 Do not add this document to the Documents tab. The Activity Log row for the run links to it.
 
 ## Limits
 
-Read and report only. Do not change any work item, goal, document or routine, and do not send the brief anywhere. One exception: when a choice is blocking an Active goal and no work item already asks for it, add one Decision work item for the person who must choose, linking the brief. Add at most one per run.
+Read and report only. Apart from recording the run, change nothing in the Tracker: no work item, goal, document or routine. That is narrower than START HERE allows, because the Weekly review keeps each goal's Progress current, not this brief. Do not send the brief anywhere.
+
+One exception: when a choice is blocking an Active goal and no open work item already asks for it, add one Decision work item for the person who must choose, linking the brief. Add at most one per run.
 
 ## Done when
 

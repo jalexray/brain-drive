@@ -221,3 +221,21 @@ test('START HERE carries the procedures the chief of staff and overlapping sessi
     assert.ok(text.includes('Review the work against the goals'), `${playbook} follows the START HERE procedure`);
   }
 });
+
+test('the run claim and the review definitions are worded once and repeated exactly', () => {
+  const claim = '"Running, Claude (for Dana), 2026-12-07 09:02:41"';
+  const run = readFileSync(join(SKILLS, 'drive-run', 'SKILL.md'), 'utf-8');
+  assert.ok(startHere.includes(claim), 'START HERE gives the claim note to the second');
+  assert.ok(run.includes(claim), 'drive-run gives the same claim note');
+  assert.ok(startHere.includes('does not begin with the name of a person the Roster lists as an approver'));
+  assert.ok(run.includes('does not begin with the name of a person the Roster lists as an approver'));
+  assert.ok(startHere.includes('An open item is one that is neither Done nor Dropped.'));
+  // Playbooks point at the procedure instead of redefining what stale or waiting means.
+  for (const playbook of ['daily-brief-playbook.md', 'weekly-review-playbook.md']) {
+    const text = readFileSync(join(ASSETS, playbook), 'utf-8');
+    assert.ok(text.includes('Follow steps 1 to 3 of START HERE\'s "Review the work against the goals" procedure'), playbook);
+    assert.ok(text.includes('Nothing outside the BrainDrive folder.'), `${playbook} names the folder its limit refers to`);
+    assert.ok(text.includes('no open work item already asks for it'), `${playbook} does not ask twice`);
+    assert.ok(/under \d+ words/.test(text), `${playbook} gives a length that can be checked`);
+  }
+});

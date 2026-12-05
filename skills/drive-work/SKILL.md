@@ -33,14 +33,15 @@ Read the tab and show the items that matter: for the project, In Progress, Block
    - Requested by is the person who asked, or your name if you raised the item yourself. Owner stays empty until someone claims it.
    - Created is today's date. Updated is the time now, as YYYY-MM-DD HH:MM in UTC.
    - Notes holds a sentence or two. Anything longer goes in a Spec.
-3. Read the ID column again. If your ID now appears twice, another agent added a row at the same moment. The row further down the sheet changes: if that is yours, give it the next free number.
+3. Read the ID column again before you use the ID anywhere else. If your ID now appears twice, another agent added a row at the same moment. The row further down the sheet changes: give it the next free number, whether it is yours or theirs, and say so in your Activity Log row.
 
 ### Ask a person for a review or a decision
 
 Follow START HERE's "Ask a person" procedure. Add an item with Type `Review` (look at this and approve it) or `Decision` (choose between options):
 
 - Status `Ready`, Owner the person who must act, Requested by your name.
-- The same Project, Goal and Priority as the work it concerns.
+- The same Project, Goal and Priority as the work it concerns. If it concerns several pieces of work, use the Project they share, or `Company`, and leave Goal empty.
+- If an open item already asks for the same thing, add to its Notes instead of asking twice.
 - A Title that says what to do, such as "Review the spec for the offline redeem fix".
 - Notes with the question, the links, and the ID of the item it concerns.
 

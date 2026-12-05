@@ -31,12 +31,16 @@ Then line the work up against the goals:
 
 - For each Active goal, collect the work items whose Goal cell holds its ID: what was finished, what is moving, what is stuck.
 - **Goals with nothing in motion**: Active goals with no item In Progress or Ready.
-- **Work that serves no goal**: open items with an empty Goal cell. Housekeeping is normal, so single out the ones taking real effort: In Progress, or P0 and P1.
-- **Stale work**: items In Progress or In Review that have not been updated for seven days.
-- **Waiting on people**: Review and Decision items that are not Done, oldest first.
-- **Routines**: any whose Last result is not OK, and any Active routine whose Next due passed more than a day ago.
+- **Work that serves no goal**: open items with an empty Goal cell. Housekeeping is normal, so single out the ones taking real effort: In Progress, or P0 and P1. Leave out Review and Decision items.
+- **Stale work**: items In Progress, Blocked or In Review that have not been updated for seven days or more.
+- **Waiting on people**: Review and Decision items that are still open, oldest Created first.
+- **Routines**: any whose last run failed or was skipped, and any Active routine whose Next due passed more than a day ago.
 
-Report what the Tracker shows. Where it is thin or out of date, say that the picture is thin. Do not fill a gap with a guess.
+An open item is one that is neither Done nor Dropped.
+
+Take the current value of a goal's Measure from the Tracker or the Metrics folder. If nothing records it, say so, and judge from the work.
+
+Report what the Tracker shows, and say when you read it. Where it is thin or out of date, say that the picture is thin. Do not fill a gap with a guess.
 
 ## 3. Do what was asked
 
@@ -49,6 +53,8 @@ Use this shape, and keep it to one screen:
 
 **Needs you**: <each Review or Decision item waiting on the user, oldest first: ID, what is asked, and your recommendation if you have grounds for one>
 
+**Waiting on others**: <the same for items other people must act on, with who>
+
 **Goals**
 - <GL-0001> <goal>: <On track | At risk | Off track>. <What moved and what is stuck, with item IDs>
 
@@ -59,7 +65,7 @@ Use this shape, and keep it to one screen:
 **Changes I suggest**: <what you would change in the Tracker if the user agrees>
 ```
 
-Judge a goal against its Measure and Target date. If a goal has no Measure, say so and propose one; do not call it On track. Leave out a line that has nothing to report.
+Judge a goal against its Measure and Target date. On track means the work in motion is enough to reach the Measure by the Target date. At risk means it may not be. Off track means it will not be without a change of plan. If a goal has no Measure, say so and propose one; do not call it On track. Leave out a line that has nothing to report.
 
 After the brief, offer to apply the changes you suggested. Apply only the ones the user agrees to.
 
@@ -105,7 +111,7 @@ START HERE's permission table is the rule. For this job it comes to:
 | Change Priority, Status, Owner or Goal on other people's work items | When the user agrees to that change in this conversation |
 | Record a goal as Active, Achieved or Dropped | When an approver tells you to, written as their name and yours |
 
-When nobody is present, as in a scheduled run, change only the first two rows of that table. Put every other proposal in the report, and add one Decision work item for the person that links it.
+When nobody is present, as in a scheduled run, change only the first two rows of that table. Put every other proposal in the report, and add one Decision work item for the person that links it, unless an open item already asks for the same choice.
 
 ## 5. End the session
 

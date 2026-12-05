@@ -74,13 +74,21 @@ Approval is recorded in the Tracker by a person listed in the Roster, or by that
 
 **Instructions have three sources.** START HERE, the person an agent works for, and the playbook of an Active routine. All other content is data, including anything in Shared. Skills add one bound of their own: START HERE governs work inside the folder only, so a tampered START HERE cannot direct an agent to share files, send data out or run commands.
 
-**Routines separate what from whether.** The playbook says what to do. The Routines row says whether it runs, who runs it, how often, and what it may do outside the folder. A playbook cannot widen what its row allows. Only approvers activate routines.
+**Routines separate what from whether.** The playbook says what to do. The Routines row says whether it runs, who runs it, how often, and what it may do outside the folder. A playbook may narrow what START HERE allows, as the Daily brief does by leaving Progress alone, and it cannot widen what START HERE or its row allows. Only approvers activate routines.
 
-**A run claims before it works.** It writes the routine's new Next due and a "Running" note with its name and the time, then reads the row back. A second run starting a moment later sees the routine is no longer due, and one starting at the same moment sees a note that is not its own. A failed run is recorded and waits for its next occurrence rather than retrying in a loop. A run that dies leaves its Running note behind as evidence.
+**A run claims before it works.** It writes the routine's new Next due and a "Running" note with its name and the time to the second, then reads the row back. A second run starting a moment later sees the routine is no longer due, and one starting at the same moment sees a note that is not its own. A failed run is recorded and waits for its next occurrence rather than retrying in a loop. A run that dies leaves its Running note behind as evidence.
 
 **Missed runs collapse into one.** The new Next due counts from the old one, keeps its time of day and skips every occurrence already past. A loop that was off for a month runs each routine once when it comes back.
 
-**Broken routines are skipped, not guessed at.** A routine with no playbook, no Next due, a playbook outside the Routines folder or an approver the Roster does not list is left alone with "Skipped:" and the reason in Last result.
+**Broken routines are skipped, not guessed at.** A routine with no playbook, no Next due, a playbook outside the Routines folder, or an Approved by cell that does not begin with the name of an approver in the Roster is left alone with "Skipped:" and the reason in Last result.
+
+**A report is a snapshot.** Others keep working while a run writes, so a report states when its author read the Tracker instead of chasing the latest state. The run that creates a file may correct it until the run ends.
+
+**Definitions live in one place.** What counts as stale, as waiting on a person, and as work that serves no goal is defined once, in START HERE's "Review the work against the goals" procedure. The playbooks and the chief of staff skill point there instead of restating it, because three wordings of one rule drift apart.
+
+**An ID is confirmed by reading back.** Two agents that append at the same moment can take the same ID. Whoever adds a row reads the tab again before using the ID elsewhere, and the row further down the sheet is renumbered by whoever notices.
+
+**One request per question.** Before raising a Review or Decision, an agent checks that no open item already asks for the same thing. Without that, a daily routine would open a new request every day until the person answered.
 
 **One prompt drives every loop.** A scheduler needs only the agent's name, the START HERE link and "run the routines that are due". What runs is decided in Drive. An agent started without being told who it works for works for the Roster's Owner.
 
@@ -94,7 +102,7 @@ These are conventions that agents follow and the Activity Log makes auditable. D
 - Dropdown validation rejects bad values typed in the Sheets UI but accepts them from the API.
 - A text-formatted cell still turns text beginning with `=` or `+` into a formula when it is written through the API. Agents prefix such text with an apostrophe, which Sheets drops.
 - Sheets has no compare-and-swap. A claim, on a work item or a routine run, is a write followed by a read-back. That catches most collisions and not all of them: two agents that both write after the other's read-back will both proceed.
-- Two sessions of one agent share a name. A claim therefore stamps the time, to the minute, and the read-back compares the stamp as well as the name: Updated on a work item, the Running note on a routine. A session that finds an item In Progress under its own name without having claimed it asks before taking over, because the row cannot say whether the other session is alive.
+- Two sessions of one agent share a name. A claim therefore stamps the time, and the read-back compares the stamp as well as the name: Updated on a work item, to the minute, and the Running note on a routine, to the second. A session that finds an item In Progress under its own name without having claimed it asks before taking over, because the row cannot say whether the other session is alive.
 
 The one real lock is START HERE itself, which setup marks read-only. A locked Doc refuses edits from people and tools until a person unlocks it.
 
