@@ -264,7 +264,7 @@ node scripts/build-tracker-xlsx.js    # rebuild the Tracker files after editing 
 node bin/brain-drive.js init --dir /tmp/some-project
 ```
 
-Zero runtime dependencies. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a skill or a starter routine, and [CLAUDE.md](CLAUDE.md) for the layout and conventions.
+Zero runtime dependencies. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to add a skill or a starter routine, and [CLAUDE.md](CLAUDE.md) for the layout and conventions. Releases are listed in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

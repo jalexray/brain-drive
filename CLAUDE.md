@@ -39,6 +39,7 @@ templates/                     brain-drive.yaml, the CLAUDE.md / AGENTS.md secti
 scripts/build-tracker-xlsx.js  Dependency-free writer of Tracker.xlsx and tracker-requests.json
 docs/PROTOCOL.md               Design reference
 CONTRIBUTING.md                How to add a skill or a starter routine
+CHANGELOG.md                   One entry per release, naming the protocol version it ships
 tests/                         node:test suites
 ```
 

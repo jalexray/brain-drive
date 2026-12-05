@@ -66,6 +66,10 @@ Prefer `None` for Outside actions, and `After review` for anything that posts, s
 
 A BrainDrive that already exists keeps its START HERE until someone upgrades it, so say in your pull request which rows or documents an older folder would read differently. A renamed tab or column is a breaking change. See "Versioning" in `docs/PROTOCOL.md`.
 
+## Record the change
+
+Add a line to [CHANGELOG.md](CHANGELOG.md) for anything a user of BrainDrive would notice: a new skill or starter, a changed procedure, a new command. A release raises `version` in `package.json` and `.claude-plugin/plugin.json` together and gets its own entry, headed `## <version> (<date>)`, that names the protocol version it ships. `npm test` checks both.
+
 ## Test against real Drive
 
 `npm test` does not reach Google. Before you send a change to a skill or to the protocol:

@@ -223,6 +223,23 @@ test('plugin, marketplace and package agree', () => {
   }
 });
 
+test('the changelog has an entry for this version and names its protocol version', () => {
+  const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf-8'));
+  const changelog = readFileSync(join(ROOT, 'CHANGELOG.md'), 'utf-8');
+  const entries = changelog.split(/^## /m).slice(1);
+
+  assert.ok(entries.length > 0, 'CHANGELOG.md has an entry');
+  assert.match(
+    entries[0],
+    new RegExp(`^${pkg.version.replaceAll('.', '\\.')} \\(\\d{4}-\\d{2}-\\d{2}\\)\\n`),
+    `the newest entry in CHANGELOG.md is "## ${pkg.version} (date)": add one when the version changes`
+  );
+  assert.ok(
+    entries[0].includes(`Protocol ${schema.protocol}.`),
+    `the entry for ${pkg.version} says it ships protocol ${schema.protocol}`
+  );
+});
+
 test('templates carry no leftover placeholders or private identifiers', () => {
   const files = [
     ...readdirSync(join(ASSETS, 'templates')).map((f) => join(ASSETS, 'templates', f)),
