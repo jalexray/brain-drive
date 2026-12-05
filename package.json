@@ -24,7 +24,9 @@
     "claude-code",
     "agents",
     "company-brain",
-    "work-tracking"
+    "work-tracking",
+    "goals",
+    "chief-of-staff"
   ],
   "author": "Alex Ray",
   "license": "MIT",

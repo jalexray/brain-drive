@@ -18,7 +18,7 @@ It is the Google Drive sibling of [Brain Implant](https://github.com/jalexray/Br
 Acme BrainDrive/
 ├── START HERE            Doc: the protocol. Every agent reads it first.
 ├── Tracker               Sheet: Work Items, Goals, Routines, Documents, Activity Log, Projects, Roster
-├── Strategy/             Company Brief, memos, goals
+├── Strategy/             Company Brief, strategy memos
 ├── Decisions/            Company-level decision records
 ├── Projects/
 │   └── Mobile App/       Brief, Plans/, Decisions/, Specs/

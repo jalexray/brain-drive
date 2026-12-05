@@ -1,12 +1,12 @@
 {
   "name": "brain-drive",
   "version": "0.1.0",
-  "description": "Run a company from a Google Drive folder that people and AI agents share: a START HERE protocol doc, a Tracker sheet for work items and routines, and skills to set it up, check in, track work, check out and run agent loops.",
+  "description": "Run a company from a Google Drive folder that people and AI agents share: a START HERE protocol doc, a Tracker sheet for goals, work items and routines, and skills to set it up, check in, track work, check out, run agent loops and act as chief of staff.",
   "author": {
     "name": "Alex Ray"
   },
   "homepage": "https://github.com/jalexray/brain-drive",
   "repository": "https://github.com/jalexray/brain-drive",
   "license": "MIT",
-  "keywords": ["google-drive", "knowledge-base", "context", "agents", "work-tracking"]
+  "keywords": ["google-drive", "knowledge-base", "context", "agents", "work-tracking", "goals", "chief-of-staff"]
 }
