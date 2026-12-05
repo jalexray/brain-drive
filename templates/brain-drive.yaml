@@ -1,0 +1,6 @@
+# BrainDrive pointer. This repo's plans, decisions and work items live in Google Drive.
+# https://github.com/jalexray/brain-drive
+protocol: "0.1"
+start_here: "{{START_HERE}}"
+tracker: "{{TRACKER}}"
+project: "{{PROJECT}}"

@@ -165,3 +165,21 @@ test('unknown commands exit non-zero', () => {
   assert.equal(code, 1);
   assert.match(out, /Unknown command/);
 });
+
+test('every file the package ships is tracked by git', (t) => {
+  // `npx github:jalexray/brain-drive` installs from git, so it gets tracked files only.
+  // A shipped file that is ignored or never added works locally and breaks that install.
+  const shipped = ['bin', 'src', 'skills', 'templates', '.claude-plugin'];
+  const git = (...args) => spawnSync('git', [...args, '--', ...shipped], { cwd: ROOT, encoding: 'utf-8' });
+  const inside = spawnSync('git', ['rev-parse', '--show-toplevel'], { cwd: ROOT, encoding: 'utf-8' });
+  if (inside.status !== 0 || existsSync(join(ROOT, '.git')) === false) {
+    t.skip('not a git checkout');
+    return;
+  }
+  const ignored = git('ls-files', '--others', '--ignored', '--exclude-standard');
+  assert.equal(ignored.status, 0, ignored.stderr);
+  assert.equal(ignored.stdout.trim(), '', 'no shipped file is ignored by .gitignore');
+  const untracked = git('ls-files', '--others', '--exclude-standard');
+  assert.equal(untracked.status, 0, untracked.stderr);
+  assert.equal(untracked.stdout.trim(), '', 'no shipped file is left untracked');
+});
