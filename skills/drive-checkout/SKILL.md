@@ -22,7 +22,7 @@ Know your name (your product, then the person you work for, as in "Claude Code (
 From the conversation and your own actions, list:
 
 - The work items you worked on or added, and where each one truly stands.
-- Work that was done with no item to track it.
+- Work that was done with no item to track it, and whether any of it is unfinished.
 - Documents you created or changed in the BrainDrive.
 - Decisions the user made, and choices you made without asking.
 - What is unfinished, and the first thing the next person or agent should do.
@@ -42,7 +42,7 @@ If you claimed an item in this session and are now stopping, do not leave it `In
 
 For every item that is not Done, make sure Notes says where it stands and what comes next. The row is what the next person reads. Your log row may be far up the log by the time they arrive.
 
-For work that had no item, add one now with the Status it reached, so the record is complete.
+Work that had no item needs none added now: the Activity Log row records it. Add an item only for work that is unfinished, so that someone can pick it up.
 
 ## 4. Register documents
 

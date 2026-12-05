@@ -50,12 +50,14 @@ The user usually asks one thing that covers several of the jobs below: "pull the
 
 ### Brief the user
 
-Use this shape, and keep it to one screen:
+Use this shape, and keep it to one screen. It leads with the answer to the usual question. If the user asked something else, lead with that.
 
 ```
 ## Chief of staff brief: <date>
 
 Tracker read at <time>.
+
+**Focus next**: <at most three things, each a concrete action tied to a goal ID, with the first step you could take for them: a draft, a list, a message to send>
 
 **Needs you**: <each Review or Decision item waiting on the user, oldest first: ID, what is asked, and your recommendation if you have grounds for one>
 
@@ -66,16 +68,16 @@ Tracker read at <time>.
 
 **Gaps**: <goals with nothing in motion; work that serves no goal; stale items; routines that are failing or overdue>
 
-**Focus next**: <at most three things, each a concrete action tied to a goal ID>
-
 **Changes I suggest**: <what you would change in the Tracker if the user agrees>
+
+**Questions**: <what you need from the user, including whether the Tracker is up to date>
 ```
 
 Judge a goal against its Measure and Target date. Not started means no work is in motion yet. On track means the work in motion is enough to reach the Measure by the Target date. At risk means it may not be. Off track means it will not be without a change of plan. If a goal has no Measure, say so and propose one; do not call it On track. If every goal gets the same word, the word tells the user nothing: say what separates them.
 
-Leave out a line that has nothing to report.
+Leave out a line that has nothing to report. If a brief or a review from the last few days exists, say what has changed since, and do not repeat the rest at length.
 
-After the brief, offer to apply the changes you suggested. Apply only the ones the user agrees to.
+After the brief, offer to apply the changes you suggested. Apply only the ones the user agrees to. Then show what changed, and in that same message ask whether to save the brief and whether to record the session.
 
 When the user answers a request during the brief, record it as START HERE's "Ask a person" procedure says: write the answer in the request's Notes and set it to Done. Move on the item it concerned only if that item was waiting on the answer alone. Leave an item that someone else holds In Progress as it is.
 
@@ -109,8 +111,9 @@ Never make a goal Active, Achieved or Dropped on your own judgment.
 ### Plan the week
 
 1. Propose which Backlog items become Ready, which priorities change, who takes what, and what to drop or send back to Backlog. Give the goal behind each proposal. Count what each person already owns before you propose more for them. If you have just briefed the user, the "Changes I suggest" list is this proposal.
-2. Apply what the user agrees to: find each row by ID immediately before you write, and write only the cells that change. Add a dated sentence to Notes that says what changed and on whose word.
-3. Set Updated only where the work itself moved: a new Status or Owner. A change of Priority or Goal, or a note about a decision, leaves Updated alone, so that an item nobody is working on still shows as stale.
+2. Apply what the user agrees to: find each row by ID immediately before you write, and write only the cells that change. Bring Notes up to date so that it says where the item stands now and on whose word it changed. Replace a sentence that is no longer true instead of adding a correction after it.
+3. Set Updated, to the time now, only where the work itself moved: a new Status or Owner, or progress the user reports. A change of Priority or Goal, or a note about a decision, leaves Updated alone, so that an item nobody is working on still shows as stale.
+4. To tell another person's agent something, name the item in the Items cell of your Activity Log row and write the message in Next. Its next check-in reads the rows that mention its items.
 
 ## 4. What you may change
 
@@ -129,7 +132,7 @@ When nobody is present, as in a scheduled run, change only the first two rows of
 
 ## 5. End the session
 
-Record what was decided with the `drive-checkout` skill or START HERE's "Check out" procedure. The Session row carries the decisions, so they need no row of their own. Approvals do: each has its Approval row.
+Record what was decided with the `drive-checkout` skill or START HERE's "Check out" procedure. A chief of staff session runs across projects, so record it as one Session row with Project `Company`. That row carries the decisions, so they need no row of their own. Approvals do: each has its Approval row.
 
 ## Running it on a schedule
 

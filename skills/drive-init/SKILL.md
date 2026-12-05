@@ -7,11 +7,12 @@ description: Set up a BrainDrive in Google Drive (a shared folder with a START H
 
 A BrainDrive is a Google Drive folder that people and AI agents share as working memory. Everything an agent needs to work in it is written in its START HERE doc, so this skill's job is to create the folder correctly once.
 
-This skill has three jobs. Pick the one the user asked for:
+This skill has four jobs. Pick the one the user asked for:
 
 - **New BrainDrive**: the steps below.
 - **Add a project** to an existing BrainDrive: see "Add a project".
 - **Connect a repository** to an existing BrainDrive: see "Connect a repository".
+- **Upgrade START HERE** after the skills have been updated: see "Upgrade START HERE".
 
 ## What you need
 
@@ -227,13 +228,15 @@ Do this when the user wants a code repository's agents to find the BrainDrive.
 
 START HERE in Drive does not change when the skills are updated. To bring a BrainDrive up to the START HERE this skill ships, when the user asks:
 
-1. Read the current START HERE and take every link from its Map. Check that the Tracker has the tabs and columns the new START HERE names. If a tab or column is missing, stop and tell the user what would have to be added. Do not restructure a Tracker that is in use without their say.
-2. Create the new document as in step 6 of setup, with the same title and the same links, and with the original set-up date. Put it in the same folder.
-3. Check it as in step 9: read it back, and confirm that no `{{` remains and every link in the Map opens.
-4. Lock the new document.
-5. Unlock the old one. At its very top add one line: "REPLACED on <date>. Do not follow this document. The current START HERE is at <link>." Change its title to begin "Replaced <date> -", so that a search for titles beginning "START HERE" finds only the new one. Lock it again.
-6. Add an Activity Log row with Event `Note` that says START HERE was replaced, on whose instruction, with the new link.
-7. Tell the user the new link, and where the old one is still written: `brain-drive.yaml` in each connected repository (`npx github:jalexray/brain-drive link --start-here <link>`), the prompt of any scheduled loop, and any agent's instructions or memory. Agents that still open the old link meet the line at its top and follow it.
+1. Tell the user what will happen: a new START HERE is written beside the old one, and the old one is retitled and gets a line at its top that points to the new one. Go on when they agree. This is the one case where a file in the BrainDrive is unlocked and retitled, and START HERE allows it for an approver.
+2. Read the current START HERE and take every link from its Map. Remove the Markdown escapes from each one. Check that the Tracker has the tabs and columns the new START HERE names. If a tab or column is missing, stop and tell the user what would have to be added. Do not restructure a Tracker that is in use without their say.
+3. Create the new document as in step 6 of setup, with the same title and the same links, and with the original set-up date. Put it in the same folder. Keep the filled-in file in a temporary directory, not in a repository.
+4. Read the new document back. Confirm that no `{{` remains, and look up every link in its Map by ID to confirm that each one leads where the Map says.
+5. Lock the new document, with the reason "BrainDrive protocol. Unlock to change it."
+6. Unlock the old one. At its very top add one line, with nothing after the link: "REPLACED on <date>. Do not follow this document. The current START HERE is here: <link>". Change its title to begin "Replaced <date> -", so that a search for titles beginning "START HERE" finds only the new one. Lock it again, with the reason "Replaced by a newer START HERE in the same folder."
+7. Add an Activity Log row: the time now, your name, the user, `Company`, `Note`, a sentence saying START HERE was replaced and on whose instruction, an empty Items cell, the new link in Links, and in Next "Anyone who holds the old START HERE link: switch to the new one." START HERE has no row in the Documents tab.
+8. Compare the old and new text, and tell the user in a few lines which rules changed. Rows written under the old rules stay as they are: name the ones the new rules read differently, such as a Progress cell in an older form, and change only what the user agrees to.
+9. Tell the user the new link, and where the old one is still written. In the repository you are working in, change `start_here` in `brain-drive.yaml` yourself, or run `npx github:jalexray/brain-drive link --start-here <link>`. Name the other repositories from the Repos column of the Projects tab. The prompt of any scheduled loop and any agent's instructions or memory hold the link too. Agents that still open the old link meet the line at its top and follow it.
 
 The playbooks of the starter routines are documents a person owns once the routines are Active. Do not replace them as part of an upgrade. If the shipped playbooks have changed, say so, and offer the change through START HERE's "Propose a change" procedure.
 
@@ -260,9 +263,10 @@ Checking:
 - Look up a link's target with Drive `get_file_metadata` and the ID from the link.
 - Drive `read_file_content` prints a Doc with Markdown escapes, most heavily inside tables, where a link can read `\[Open the folder\](https://drive.google.com/drive/folders/1\_abc)`. That is how the tool prints. The Doc has real links.
 - Lock a file with Drive `update_file`, `readOnly: true` and a `readOnlyReason`.
+- For an upgrade: unlock with Drive `update_file` and `readOnly: false`. Add the line at the top with Docs `update_doc` and an `insertText` request at `index: 1`, ending the text with a newline. It takes the title's style, which is fine. Retitle with Drive `update_file` and `title`, then lock again.
 
 ## Limits
 
-- Create only what these steps name. Do not move, rename, share or delete anything that already exists in the user's Drive.
+- Create only what these steps name. Do not move, rename, share or delete anything that already exists in the user's Drive. The one exception is the old START HERE during an upgrade, which is retitled.
 - Do not share the folder with anyone. Sharing is the user's decision.
 - Do not put secrets, API keys or passwords anywhere in the BrainDrive.

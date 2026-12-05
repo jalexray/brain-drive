@@ -48,7 +48,7 @@ When you need an answer from the person you work for and nobody is present, add 
 | What a routine's runs produce | The run that creates a file may correct it until that run ends. After that, change it only as the playbook says. |
 | Roster tab | Add a row for itself. Change anything else only when an approver asks. |
 | Projects tab | Change only when an approver asks. |
-| This document, Templates | Read only. |
+| This document, Templates | Read only. An approver may have this document replaced by a newer version. The old one then carries a line at its top that points to the new one. |
 
 Approved documents state the company's position. Drafts are proposals: read them for context, and act on one only when the person you work for says so.
 
@@ -87,10 +87,10 @@ The dropdowns guide people but do not stop an agent from writing a wrong value, 
 - Project is a name from the Projects tab.
 - Goal is the ID of the goal the item serves. Write None when a person has confirmed that it serves no goal. An empty cell means nobody has said.
 - Owner is whoever is doing the work now. It is empty until someone claims the item, and it stays while the item is In Review. A task that a person takes on themselves has their name in Owner from the start, with Status Ready until they begin, so that no agent picks it up.
-- Created is a date. Updated is the time the work last moved, as YYYY-MM-DD HH:MM. Set it when you change Status or Owner, or record progress in Notes. Leave it alone when you only change Priority or Goal, or note a decision on someone else's item, so that work nobody is doing still shows as stale.
+- Created is a date. Updated is the time the work last moved, as YYYY-MM-DD HH:MM. Set it to the time now when you change Status or Owner, or record progress in Notes. Leave it alone when you only change Priority or Goal, or note a decision on someone else's item, so that work nobody is doing still shows as stale.
 - Requested by is the person who asked for the work, or the agent that raised it.
 - Spec links to a Spec document when the item needs more than its Notes cell.
-- Notes says where the item stands and what comes next. Whoever picks the item up starts from here.
+- Notes says where the item stands and what comes next. Whoever picks the item up starts from here. Keep it current: replace what is no longer true. The Activity Log holds the history.
 
 **Goals** has one row per outcome the company or a project is working toward. Columns: ID, Goal, Status, Owner, Project, Measure, Target date, Progress, Source, Approved by.
 
@@ -188,7 +188,7 @@ This is the chief of staff's job: keeping daily work tied to what the company is
     - Stale work: items In Progress, Blocked or In Review, and Ready items that a person owns, whose Updated is seven days old or more. Leave out Review and Decision items, which come next.
     - Waiting on people: Review and Decision items that are still open, oldest Created first.
     - Routines whose last run failed or was skipped, and Active routines whose Next due passed more than a day ago. Leave out a routine you are running now.
-4. Report: first what needs a person, then each goal, then the gaps, then at most three things to focus on next, each tied to a goal. Say when you read the Tracker. The report describes that moment, and others go on working while you write.
+4. Report what needs a person, each goal, the gaps, and at most three things to focus on next, each tied to a goal. Lead with whatever the person asked for. Say when you read the Tracker. The report describes that moment, and others go on working while you write.
 5. Change only what you may. You may update Progress on a goal, and add Backlog items for work a goal is missing. Everything else is a proposal: a change of priority or owner, dropping work, a new goal. Apply a proposal when the person agrees to it. When nobody is present, put the proposals in the report and add one Decision item that links it, unless an open item already asks for the same choice.
 
 ### Check out when you stop
@@ -198,7 +198,7 @@ Check out whenever you stop, hand work over or switch to another project. You do
 1. Bring every work item you worked on in this session to its true Status, and set Updated on each one whose work moved. For each one that is not Done, make sure Notes says where it stands. Leave alone the items that another session holds, even under your own name.
 2. Make sure every document you created has a row in the Documents tab.
 3. If the Roster has no row with your name, add one.
-4. Add one Activity Log row for each project you worked in: the time now in When, your name in Actor, the person you work for in For, the Project, Event set to Session, what was done, what was decided and any choice you made without asking in Summary, the ID of every work item, goal and routine the row mentions in Items, links to documents you created in Links, and in Next the first thing the next person or agent should do.
+4. Add one Activity Log row for each project you worked in, or a single row under Company for work that ran across projects: the time now in When, your name in Actor, the person you work for in For, the Project, Event set to Session, what was done, what was decided and any choice you made without asking in Summary, the ID of every work item, goal and routine the row mentions in Items, links to documents you created in Links, and in Next the first thing the next person or agent should do.
 5. Tell the person you work for what you recorded.
 
 ### Run routines
