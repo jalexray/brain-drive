@@ -62,7 +62,7 @@ Then run `/brain-drive:drive-init`.
 
 ### Claude app
 
-Upload each folder under [`skills/`](skills/) as a skill, then ask Claude to set up a BrainDrive.
+Zip each folder under [`skills/`](skills/), with the folder itself at the top of the archive, and upload each one as a skill in Claude's Skills settings. Then ask Claude to set up a BrainDrive.
 
 ### A code repository
 
@@ -199,7 +199,7 @@ Write a routine for our monthly investor update. Run it on demand.
 npx github:jalexray/brain-drive new-skill investor-update
 ```
 
-That writes `.claude/skills/investor-update/SKILL.md`. The file already has the opening every BrainDrive skill shares (find START HERE, read it, follow it), and marks the places for your steps. Write a description, fill in the steps, and it is ready: Claude Code picks it up from that folder. `brain-drive update` never touches it. To use it in the Claude app, upload the folder as a skill. Any other agent can be told to read the file. With no repository, add `--into .` and the folder is created where you are.
+That writes `.claude/skills/investor-update/SKILL.md`. The file already has the opening every BrainDrive skill shares (find START HERE, read it, follow it), and marks the places for your steps. Write a description, fill in the steps, and it is ready: Claude Code picks it up from that folder. `brain-drive update` never touches it. To use it in the Claude app, zip the folder and upload it as a skill. Any other agent can be told to read the file. With no repository, add `--into .` and the folder is created where you are.
 
 **3. A skill for everyone.** A skill that ships with BrainDrive is one folder under [`skills/`](skills/) and one row in the table above. The plugin, the installer, `list-skills` and the section written into `CLAUDE.md` and `AGENTS.md` all find it from the folder. A new starter routine, such as the market scan, is one file. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
