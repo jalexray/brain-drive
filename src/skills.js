@@ -7,7 +7,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 export const SKILLS_DIR = join(__dirname, '..', 'skills');
 
 const SUMMARIES = {
-  'drive-init': 'Create a BrainDrive, add a project, or connect a repository',
+  'drive-init': 'Create a BrainDrive, add a project, connect a repository, upgrade START HERE',
   'drive-checkin': 'Load context at the start of a session',
   'drive-work': 'List, add, claim and update work items',
   'drive-checkout': 'Record the session for whoever comes next',

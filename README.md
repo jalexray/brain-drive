@@ -86,7 +86,7 @@ project: "Mobile App"
 
 | Skill | What it does |
 |---|---|
-| `drive-init` | Create a BrainDrive, add a project, or connect a repository |
+| `drive-init` | Create a BrainDrive, add a project, connect a repository, or upgrade START HERE |
 | `drive-checkin` | Load context at the start of a session: what is in flight, blocked and next |
 | `drive-work` | List, add, claim, update and finish work items, and write Specs |
 | `drive-checkout` | Record the session so the next person or agent can continue |

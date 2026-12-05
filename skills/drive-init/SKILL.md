@@ -1,6 +1,6 @@
 ---
 name: drive-init
-description: Set up a BrainDrive in Google Drive (a shared folder with a START HERE protocol doc, a Tracker sheet for goals, work items and routines, document templates and two starter routines), add a project to an existing BrainDrive, or connect a code repository to one. Use when the user asks to create, set up or initialize a BrainDrive, to add a project to it, or to point a repo at it.
+description: Set up a BrainDrive in Google Drive (a shared folder with a START HERE protocol doc, a Tracker sheet for goals, work items and routines, document templates and two starter routines), add a project to an existing BrainDrive, connect a code repository to one, or upgrade its START HERE doc after the skills have been updated. Use when the user asks to create, set up or initialize a BrainDrive, to add a project to it, to point a repo at it, or to upgrade START HERE.
 ---
 
 # Set up a BrainDrive
