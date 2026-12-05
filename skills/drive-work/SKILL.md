@@ -31,9 +31,9 @@ Read the tab and show the items that matter: for the project, In Progress, Block
    - Priority is what the user says. If nobody has set one, use `P2` and say that you did.
    - Goal is the ID of the goal the item serves, from the Goals tab. Leave it empty when the item serves none. Do not invent a goal to fill the cell.
    - Requested by is the person who asked, or your name if you raised the item yourself. Owner stays empty until someone claims it.
-   - Created and Updated are today's date.
+   - Created is today's date. Updated is the time now, as YYYY-MM-DD HH:MM in UTC.
    - Notes holds a sentence or two. Anything longer goes in a Spec.
-3. Read the ID column again. If your ID now appears twice, another agent added a row at the same moment. The lower row changes: if that is yours, give it the next free number.
+3. Read the ID column again. If your ID now appears twice, another agent added a row at the same moment. The row further down the sheet changes: if that is yours, give it the next free number.
 
 ### Ask a person for a review or a decision
 
@@ -44,17 +44,19 @@ Follow START HERE's "Ask a person" procedure. Add an item with Type `Review` (lo
 - A Title that says what to do, such as "Review the spec for the offline redeem fix".
 - Notes with the question, the links, and the ID of the item it concerns.
 
-Ask the user you work for. When the matter needs an approver, such as approving a document, ask one the Roster lists for it. The person, or their agent, sets the item to `Done` once they have answered.
+Ask the user you work for. When the matter needs an approver, such as approving a document, ask one the Roster lists for it.
+
+When the person answers, they or their agent write the answer in the request's Notes and set it to `Done`. They also move on the item it concerned: `Done` if nothing remains, or `Ready` with Owner cleared if work remains. If the user answers a request in your session, do both for them.
 
 ### Claim
 
 1. Pick the item the user named, or the highest-priority `Ready` item that has no Owner. Find its row by ID.
-2. If Owner is empty, set Owner to your name, Status to `In Progress` and Updated to today.
-3. Read the row again. If Owner now holds another name, that agent has the item. Leave it, pick a different one, and tell the user.
+2. If Owner is empty, set Owner to your name, Status to `In Progress` and Updated to the time now, to the minute.
+3. Read the row again. Check three cells: the ID is still the item you meant, Owner is your name, and Updated is the time you wrote. If any differs, another agent, or another session with your name, has the item. Leave it, pick a different one, and tell the user.
 
 Do not claim an item another agent or person owns unless the user tells you to take it over. If they do, say so in Notes. An item already `In Progress` under your own name that you did not claim in this session belongs to another session of yours: ask the user before you take it over.
 
-The check in step 3 catches most collisions, not all. If you later find another agent working the same item, stop and tell the user.
+The check in step 3 catches most collisions, not all: two claims written in the same minute by sessions with the same name look alike. If you later find another agent working the same item, stop and tell the user.
 
 ### Update
 
@@ -65,7 +67,7 @@ Whenever you stop work on an item that is not Done, write where it stands in Not
 Set the status that is true:
 
 - `Done`: finished and checked.
-- `In Review`: your part is finished and a person must look. Ask them with a Review item, as above, unless one exists.
+- `In Review`: a person must look before work goes on, as when you have written a Spec for them to approve. Ask them with a Review item, as above, unless one exists. Stay as Owner.
 - `Blocked`: you cannot continue. Say why in Blocked by, naming the item ID or the person you are waiting on.
 - `Ready` with Owner cleared: you are releasing it unfinished. Say where you got to in Notes.
 - `Dropped`: the user decided not to do it. Never delete the row.
@@ -77,9 +79,10 @@ You may update rows you own and rows you raised. Change anyone else's row only w
 When an item needs more than its Notes cell:
 
 1. Open the Spec template, which START HERE's Map links.
-2. Create a Google Doc in the `Specs` folder inside the project's folder, with the template's header line and headings. The Projects tab links the project folder; list it to find `Specs`. Title the doc with the item's title.
-3. Fill in the header line, including the work item ID and the item's Owner, and replace the guidance in square brackets.
-4. Put the Spec's link in the item's Spec cell.
+2. Find the `Specs` folder inside the project's folder. The Projects tab links the project folder; list it to find `Specs`. If `Specs` already holds a doc with the item's title, an earlier session created it and did not link it: use that one.
+3. Otherwise create a Google Doc there with the template's header line and headings. Title it with the item's title.
+4. Fill in the header line, including the work item ID, and replace the guidance in square brackets.
+5. Put the Spec's link in the item's Spec cell.
 
 Specs are working documents. You may create and edit them freely, and they are not listed in the Documents tab.
 
@@ -101,7 +104,8 @@ Tell the user what you changed, with IDs. A full end-of-session record belongs t
 - Read with Sheets `get_values` on `'Work Items'!A:N`. The row number of an item is its position in the result, counting the header as row 1. Empty cells at the end of a row are dropped, so match cells to columns from the left.
 - On a long tab, read `'Work Items'!A:A` to find the row, then read that one row, such as `'Work Items'!A7:N7`.
 - Add a row with Sheets `append_values` on the range `'Work Items'!A1`. It goes below the last row and takes the formatting of the row above.
-- Change cells with Sheets `update_values` on an exact range. Pass `null` for a cell you want left alone, and an empty string to clear one. To claim row 7, write `["In Progress", null, null, null, "<your name>", null, null, null, "<today>"]` to `'Work Items'!D7:L7`: Status is column D, Owner is H and Updated is L.
+- Change cells with Sheets `update_values` on an exact range. Pass `null` for a cell you want left alone, and an empty string to clear one. To claim row 7, write `["In Progress", null, null, null, "<your name>", null, null, null, "<time now>"]` to `'Work Items'!D7:L7`: Status is column D, Owner is H and Updated is L.
 - List a folder with Drive `search_files` and the query `parentId = '<folder ID>'`.
 - Create a Spec with Drive `create_file`, `contentMimeType: "text/markdown"`, and the Specs folder as `parentId`. The link comes back as `viewUrl`: cut everything from the `?` onwards before you store it.
-- Text from Drive `read_file_content` comes with Markdown escapes. Remove the backslashes from links and from template text you reuse.
+- Text from Drive `read_file_content` comes with Markdown escapes. Remove the backslashes from links and from template text you reuse. A numbered list split by a heading can show its numbers restarting, though the Doc numbers it straight through.
+- The Drive connector cannot change the text of a Doc. To edit a Spec after you created it, use the Docs connector's `update_doc`.

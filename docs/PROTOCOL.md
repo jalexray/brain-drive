@@ -66,6 +66,8 @@ Every body column is formatted as plain text except the date columns, which disp
 
 Approval is recorded in the Tracker by a person listed in the Roster, or by that person's agent on their explicit instruction. The agent writes both names, as in "Dana, recorded by Claude Code (for Dana)", and adds an Activity Log row with Event Approval, so every approval an agent typed can be traced to the instruction behind it.
 
+**A review hands the work back to the pool.** When a person answers a Review or Decision, they or their agent write the answer on the request, set it to Done, and move on the item it concerned: Done, or Ready with no Owner. No agent has to remember that it was waiting.
+
 **Requests to people are work items.** Types Review and Decision turn the Work Items tab into each person's inbox. There is no separate notification channel to maintain. A request is Ready and owned by the person who must act, and agents pick up only Ready items with no Owner, so requests never land in an agent's queue. When nobody is present to ask, as in a scheduled run, an agent raises a request instead.
 
 **Empty sections say so.** Guidance text in the templates sits in square brackets. A bracketed section in a Brief is one nobody has written yet, and START HERE tells agents not to read it as content.
@@ -91,8 +93,8 @@ These are conventions that agents follow and the Activity Log makes auditable. D
 - An agent using a person's Google account appears as that person in revision history. Approval authority is therefore a rule agents keep, not a permission.
 - Dropdown validation rejects bad values typed in the Sheets UI but accepts them from the API.
 - A text-formatted cell still turns text beginning with `=` or `+` into a formula when it is written through the API. Agents prefix such text with an apostrophe, which Sheets drops.
-- Sheets has no compare-and-swap. A claim, on a work item or a routine run, is a write followed by a read-back. That catches most collisions and not all of them: two agents that both write after the other's read-back will both proceed. Two sessions of one agent share a name, so START HERE tells a session to ask before taking over an item already In Progress under its own name.
-- Updated holds a date, not a time. The Activity Log is the record of what happened in what order.
+- Sheets has no compare-and-swap. A claim, on a work item or a routine run, is a write followed by a read-back. That catches most collisions and not all of them: two agents that both write after the other's read-back will both proceed.
+- Two sessions of one agent share a name. A claim therefore stamps the time, to the minute, and the read-back compares the stamp as well as the name: Updated on a work item, the Running note on a routine. A session that finds an item In Progress under its own name without having claimed it asks before taking over, because the row cannot say whether the other session is alive.
 
 The one real lock is START HERE itself, which setup marks read-only. A locked Doc refuses edits from people and tools until a person unlocks it.
 

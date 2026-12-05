@@ -90,7 +90,7 @@ Never make a goal Active, Achieved or Dropped on your own judgment.
 ### Plan the week
 
 1. Propose which Backlog items become Ready, which priorities change, who takes what, and what to drop or pause. Give the goal behind each proposal.
-2. Apply what the user agrees to: find each row by ID, write only the cells that change, and set Updated.
+2. Apply what the user agrees to: find each row by ID, write only the cells that change, and set Updated to the time now.
 3. Add an Activity Log row with Event `Decision` that says what the user decided, with the item IDs.
 
 ## 4. What you may change

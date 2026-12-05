@@ -1,6 +1,8 @@
 # [Work item title]
 
-Spec · Work item: [WI-0000] · Project: [Project name] · Owner: [Owner of the work item] · Created: [YYYY-MM-DD]
+Spec · Work item: [WI-0000] · Project: [Project name] · Created: [YYYY-MM-DD]
+
+Who owns this work and where it stands are recorded on the work item in the Tracker, not in this document.
 
 ## Problem
 

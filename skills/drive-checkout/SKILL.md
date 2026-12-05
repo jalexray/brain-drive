@@ -31,14 +31,14 @@ If you worked in a code repository, include the branch, the commits and any open
 
 ## 3. Check the work items
 
-Read the Work Items tab fresh. For each item you worked on, find its row by ID and compare it with the truth. Write only what is wrong, and set Updated to today on each row you change:
+Read the Work Items tab fresh. For each item you worked on in this session, find its row by ID and compare it with the truth. Write only what is wrong, and set Updated to the time now on each row you change:
 
 - `Done` if it is finished and checked.
 - `In Review` if a person must look. Make sure a Review item exists for that person, as START HERE's "Ask a person" procedure describes.
 - `Blocked` with the reason in Blocked by.
 - `Ready` with Owner cleared if you are releasing it unfinished, with a note on where you got to.
 
-Do not leave an item `In Progress` under your name unless you will be the one to resume it, and say so in Notes.
+If you claimed an item in this session and are now stopping, do not leave it `In Progress` unless the user wants their agent to resume it, and then say so in Notes. Leave alone any item another session holds, even under your own name.
 
 For every item that is not Done, make sure Notes says where it stands and what comes next. The row is what the next person reads. Your log row may be far up the log by the time they arrive.
 
@@ -66,9 +66,9 @@ Add one row directly below the last row. If you worked in more than one project,
 | Project | The project |
 | Event | `Session` |
 | Summary | Two or three sentences: what was done, what was decided, and any choice you made without asking |
-| Items | The work item IDs, separated by commas |
+| Items | The ID of every work item the row mentions, including those named in Next, separated by commas |
 | Links | Documents you created, the branch or pull request, separated by commas |
-| Next | The first thing the next person or agent should do, specific enough to act on |
+| Next | The first thing the next person or agent should do, specific enough to act on. Name work items by ID |
 
 Write the Summary and Next for a reader who has not seen this conversation.
 
@@ -77,6 +77,8 @@ Never edit or delete a log row, including the one you just added. To correct one
 ## 7. Confirm
 
 Read back the row you added and the items you changed. Then tell the user what you recorded, with IDs and links, and ask whether anything is missing.
+
+Others were working while you were. If the fresh read showed something new that touches your items, such as a request raised about them or a change to their goal, tell the user that too.
 
 ## Rules that are easy to break
 
@@ -89,5 +91,5 @@ Read back the row you added and the items you changed. Then tell the user what y
 ## Tool notes for Claude's Google connectors
 
 - Read with Sheets `get_values`. Empty cells at the end of a row are dropped, so match cells to columns from the left.
-- Change work item cells with Sheets `update_values` on an exact range, after reading the tab to find the row. Pass `null` for a cell you want left alone, and an empty string to clear one. To set row 7 to Done, write `["Done", null, null, null, null, null, null, null, "<today>"]` to `'Work Items'!D7:L7`: Status is column D and Updated is L.
+- Change work item cells with Sheets `update_values` on an exact range, after reading the tab to find the row. Pass `null` for a cell you want left alone, and an empty string to clear one. To set row 7 to Done, write `["Done", null, null, null, null, null, null, null, "<time now>"]` to `'Work Items'!D7:L7`: Status is column D and Updated is L.
 - Add the log row with Sheets `append_values` on the range `'Activity Log'!A1`, and a Roster row on `'Roster'!A1`.

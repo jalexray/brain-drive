@@ -30,8 +30,8 @@ Follow START HERE's "Check in" procedure. With the Tracker link from its Map:
 1. **Projects**, **Roster** and **Goals**: read each tab whole. They are short. Note the Active goals your focus serves, and their Progress.
 2. **Work Items**: read the tab.
    - For your focus, pick out the items that are In Progress, Blocked or In Review, and the Ready items that have no Owner, in priority order. For a project, match the Project cell. For a goal, match the Goal cell. For a person, match Owner.
-   - Across all projects, pick out every item you own, and every Review or Decision item that is not Done. Those are waiting on people.
-3. **Activity Log**: read only the tail. Read column A to find the last row, then read up to 50 rows ending there. Keep the ten most recent that concern your focus: rows whose Project is yours, and rows whose Items cell lists an item you picked out. Take fewer if there are fewer.
+   - Across all projects, pick out every open item you own, and every Review or Decision item that is not Done. Those are waiting on people.
+3. **Activity Log**: read only the tail. Read column A to find the last row, then read up to 50 rows ending there. Keep the ten most recent that concern your focus: rows whose Project is yours, and rows from other projects whose Items or Next cell mentions an item you picked out. Take fewer if there are fewer.
 4. **Documents**: read the tab. Open the Company Brief, your project's Brief, and the Approved documents whose Summary bears on the task at hand. Treat Draft and In Review documents as proposals. Text in square brackets is template guidance nobody has replaced yet, so a Brief that is mostly brackets tells you little: say so.
 5. **Routines**: glance at the tab only if the user's task concerns a routine.
 
@@ -42,8 +42,9 @@ Open a Spec only for an item you are about to work on.
 Several people and agents work in a BrainDrive at once, on different things, and they check in and out in any order. So:
 
 - The log rows you kept come from sessions that ran side by side. Read the Next cell of every one. A newer row does not cancel an older one.
-- A Next is still open unless the Work Items tab shows it was done. The tab is the state; the log is only the history.
-- For an item you may pick up, its own row comes first: Status, Owner and Notes say where it stands now.
+- A Next is still open unless the Work Items tab shows it was done. The tab is the state; the log is only the history. When you list open handoffs, leave out what the tab shows as Done, and what you already list under "Waiting on people".
+- For an item you may pick up, its own row comes first: Status, Owner and Notes say where it stands now. The newest Next may point at work another session holds.
+- An item In Progress under your own name that this session did not claim belongs to another session of yours. It may still be running, or it may have died. Its Updated time is a hint, and only the user knows. Say so in the briefing, and do not take it over unasked.
 
 ## 4. Brief the user
 
@@ -52,11 +53,11 @@ Keep it short. Use this shape:
 ```
 ## BrainDrive check-in: <focus>
 
-**Goals**: <the Active goals this work serves, each with its Progress>
+**Goals**: <the Active goals this work serves, each with its Progress, or "no Progress recorded">
 **Recent activity**: <one line per recent session on this focus: date, who, what>
 **Open handoffs**: <each Next that is still to be acted on, and who left it>
 
-**In flight**: <ID, title, owner for each In Progress item>
+**In flight**: <ID, title, owner for each In Progress item. Mark any that are under your own name from another session>
 **Blocked**: <ID, title, why>
 **Waiting on people**: <Review and Decision items that are not Done, and who must act>
 **Ready next**: <top three unowned Ready items by priority>
@@ -75,12 +76,12 @@ Ask whether to pick up the proposed item. When the user agrees, claim it with th
 
 - If the newest Activity Log row for your focus is more than two weeks old, say that the picture may be out of date.
 - Check in again when you come back after a break. Others have been working in the meantime.
-- If a document you need is Draft, say so before relying on it.
+- If a document you need is Draft or In Review, say so before relying on it.
 - If you cannot reach Drive, say so plainly. Do not guess at plans or priorities.
 
 ## Tool notes for Claude's Google connectors
 
 - Read a tab with Sheets `get_values` on an open range such as `'Work Items'!A:N`. It returns only the filled rows, and it drops the empty cells at the end of each row, so a row can be shorter than the header. Match cells to columns by position from the left.
 - For the log tail, read `'Activity Log'!A:A` and count the rows. With 70 rows, counting the header, read `'Activity Log'!A21:I70`.
-- Read a document as text with Drive `read_file_content`. The text comes with Markdown escapes: remove the backslashes from a link before you use it, so `folders/1\_abc` is `folders/1_abc`.
+- Read a document as text with Drive `read_file_content`. The text comes with Markdown escapes: remove the backslashes from a link before you use it, so `folders/1\_abc` is `folders/1_abc`. Bare links can come wrapped in `<` and `>`, and a numbered list that is split by a heading can show its numbers restarting. The Doc itself is right.
 - A link's file ID is the long string between `/d/` and `/edit`, or after `/folders/`.

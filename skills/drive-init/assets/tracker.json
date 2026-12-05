@@ -5,7 +5,7 @@
     "Row 1 of every tab is the header row, bold and frozen.",
     "Columns with a format hold dates. Every other column is plain text, so numbers and dates typed into it stay as written.",
     "Columns with values get a dropdown of those values. The dropdown guides people; a tool can still write another value, so agents must check their own.",
-    "Widths are in pixels. 100 is the sheet default."
+    "Widths are in pixels. 100 is the sheet default, and 140 fits a date with a time."
   ],
   "tabs": [
     {
@@ -23,7 +23,7 @@
         {"name": "Requested by", "width": 180},
         {"name": "Spec", "width": 180},
         {"name": "Created", "width": 100, "format": "yyyy-mm-dd"},
-        {"name": "Updated", "width": 100, "format": "yyyy-mm-dd"},
+        {"name": "Updated", "width": 140, "format": "yyyy-mm-dd hh:mm"},
         {"name": "Blocked by", "width": 180},
         {"name": "Notes", "width": 420, "wrap": true}
       ]
@@ -53,8 +53,8 @@
         {"name": "Status", "width": 100, "values": ["Draft", "Active", "Paused", "Retired"]},
         {"name": "Agent", "width": 180},
         {"name": "Cadence", "width": 180},
-        {"name": "Next due", "width": 100, "format": "yyyy-mm-dd hh:mm"},
-        {"name": "Last run", "width": 100, "format": "yyyy-mm-dd hh:mm"},
+        {"name": "Next due", "width": 140, "format": "yyyy-mm-dd hh:mm"},
+        {"name": "Last run", "width": 140, "format": "yyyy-mm-dd hh:mm"},
         {"name": "Last result", "width": 180},
         {"name": "Outside actions", "width": 100, "values": ["None", "After review", "Allowed"]},
         {"name": "Playbook", "width": 180},
@@ -83,7 +83,7 @@
       "name": "Activity Log",
       "purpose": "What happened, newest at the bottom. Append only.",
       "columns": [
-        {"name": "When", "width": 100, "format": "yyyy-mm-dd hh:mm"},
+        {"name": "When", "width": 140, "format": "yyyy-mm-dd hh:mm"},
         {"name": "Actor", "width": 180},
         {"name": "For", "width": 100},
         {"name": "Project", "width": 180},

@@ -110,7 +110,7 @@ Check that no `{{` is left in the result, then create it in the root folder as a
 
 Every tab needs one real row before anyone appends to it. Some Sheets tools append by inserting a row that copies the formatting of the row above, and on an empty tab the row above is the header. So write these rows to exact cell ranges starting at row 2, not with an append.
 
-Dates are YYYY-MM-DD and times are YYYY-MM-DD HH:MM, both in UTC. "The user" below means the user's name, and "today" means today's date.
+Dates are YYYY-MM-DD and times are YYYY-MM-DD HH:MM, both in UTC. "The user" below means the user's name, "today" means today's date, and "now" means the time now.
 
 **Roster**, rows 2 and 3:
 
@@ -135,8 +135,8 @@ If the user gave no goals, write one placeholder row instead: `GL-0001`, "[Repla
 
 | ID | Title | Type | Status | Priority | Project | Owner | Requested by | Created | Updated |
 |---|---|---|---|---|---|---|---|---|---|
-| WI-0001 | Complete and approve the Company Brief | Review | Ready | P1 | Company | the user | your name | today | today |
-| WI-0002 | Decide who is on the team and who approves what | Decision | Ready | P2 | Company | the user | your name | today | today |
+| WI-0001 | Complete and approve the Company Brief | Review | Ready | P1 | Company | the user | your name | today | now |
+| WI-0002 | Decide who is on the team and who approves what | Decision | Ready | P2 | Company | the user | your name | today | now |
 
 - Notes for WI-0001: "Replace the guidance in square brackets. Then, in the Documents tab, set the Brief's Status to Approved and fill in Approved by and Approved on." After that sentence, a space and the Company Brief link.
 - Notes for WI-0002: "Add each person and agent to the Roster tab, mark outsiders External, and fill in Approves."
@@ -202,7 +202,7 @@ Use this on an existing BrainDrive. Read its START HERE first and follow its "Ad
 3. Create `<Project> Brief` in the project folder from the Brief template, which START HERE's Map links and which is the same as `assets/templates/brief.md`. Make its first heading `<Project> Brief`. In the header line, the Project is the project's name and the Owner is its lead. Write what the user told you, and keep the bracketed guidance for whatever is still open, as in step 5 above.
 4. Add a row to the Projects tab: the project name, `Active`, the lead, the folder link, the Brief link, any repository URLs, and the one-sentence summary.
 5. Add a row to the Documents tab: `<Project> Brief`, `Brief`, the project name, `In Review`, the lead, two empty approval cells, the Brief link, today, and one sentence on what the brief covers.
-6. Add a row to the Work Items tab: the next ID, "Complete and approve the <Project> Brief", `Review`, `Ready`, `P2`, the project name, an empty Goal cell, the lead as Owner, your name in Requested by, today in Created and Updated, and the same Notes as WI-0001 in step 7 with this Brief's link.
+6. Add a row to the Work Items tab: the next ID, "Complete and approve the <Project> Brief", `Review`, `Ready`, `P2`, the project name, an empty Goal cell, the lead as Owner, your name in Requested by, today in Created, the time now in Updated, and the same Notes as WI-0001 in step 7 with this Brief's link.
 7. Add a row to the Activity Log: the time now, your name, the user, the project name, `Setup`, "Added the <Project> project: its folder with Plans, Decisions and Specs, and its Brief.", the new work item's ID, the Brief link, and "<the lead>: complete the <Project> Brief (<the ID>)."
 
 ## Connect a repository
